@@ -1,0 +1,1 @@
+export const DEFAULT_USER='主角',GROUP_SEPARATOR='、';

@@ -1,0 +1,22 @@
+import {t} from '../../../shared/language.mjs'
+import React,{useEffect,useState} from 'react'
+import {X,ShieldCheck,Sparkles,LoaderCircle,ArrowLeft} from 'lucide-react'
+import {request} from './api'
+import {reportError} from './notification-store.mjs'
+const statusLabels:Record<string,string>={passed:'已通过',remaining:'仍需完善',fixed:'本轮已修复',regressed:'出现退化',unchecked:'未检查'}
+export function PreparationReport({projectId,jobId,refreshKey,embedded=false,busy=false,onClose,onImprove,onReparse}:any){
+ const [report,setReport]=useState<any>(null),[tab,setTab]=useState('remaining'),[failed,setFailed]=useState(false)
+ useEffect(()=>{let alive=true;setReport(null);setFailed(false);request('workflow.inspect',{projectId,query:{jobId,preparationReport:true}}).then(value=>{if(alive)setReport(value)}).catch(error=>{if(alive){setFailed(true);reportError(error)}});return()=>{alive=false}},[projectId,jobId,refreshKey])
+ useEffect(()=>{if(embedded)return;const escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented){event.preventDefault();onClose()}};document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape)},[embedded,onClose])
+ const rows=report?.rows.filter((row:any)=>tab==='all'||(tab==='changes'?row.changed||row.status==='unchecked':['remaining','regressed','unchecked'].includes(row.status)))??[]
+ const content=<><header><div><span className="eyebrow">EVERY DETAIL, SAFELY KEPT</span><h2>{t("候选复核报告")}</h2><p>{t("一次展示全部检查项；字数为非空白 Unicode 字符，标点计入，最低值已按 50% 计算。")}</p></div><button className="icon-button" aria-label={t("关闭复核报告")} onClick={onClose}><X size={19}/></button></header>
+ {!report?<div className="gentle-empty">{!failed&&<LoaderCircle className="spin"/>}{failed?t("报告暂时无法读取，请关闭后重试。"):t("正在检查保留结果…")}</div>:<><div className="preparation-report-summary"><span><ShieldCheck size={17}/>{t("已通过")} <strong>{report.counts.passed}</strong></span><span>{t("剩余问题")} <strong>{report.counts.remaining}</strong></span><span>{t("本轮修复")} <strong>{report.counts.fixed}</strong></span>{report.counts.regressed>0&&<span className="report-warning">{t("退化")} {report.counts.regressed}</span>}{report.counts.unchecked>0&&<span>{t("未检查")} {report.counts.unchecked}</span>}</div>
+ {report.repairing&&<p className="notice">{t("正在修复，当前展示上次保留结果；本轮完成后可查看变化。")}</p>}
+ {report.canReparse&&<p className="notice">{t("保留结果已通过当前校验，可直接恢复候选，无需再次调用模型。")}</p>}
+ {report.candidateEdits&&<p className="notice">{t("候选已有手动修改，报告展示修改前的生成结果；请在候选编辑器继续完善。")}</p>}
+ <div className="segment-control" aria-label={t("复核报告筛选")}>{[['remaining','剩余问题'],['changes','本轮变化'],['all','全部检查项']].map(([id,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{t(label)}</button>)}</div>
+ <div className="preparation-report-table"><table><thead><tr><th>{t("卡片 / 检查项")}</th><th>{t("修复前")}</th><th>{t("当前")}</th><th>{t("最低值")}</th><th>{t("结果")}</th></tr></thead><tbody>{rows.map((row:any)=><tr key={row.key}><td><small>{row.card}</small><strong>{row.field}</strong>{row.message&&!row.valid&&<p>{row.message}</p>}</td><td>{row.beforeActual??(row.beforeValid===undefined?'—':row.beforeValid?t("通过"):t("未通过"))}</td><td>{!row.checked?t("未检查"):row.actual??(row.valid?t("通过"):t("未通过"))}</td><td>{row.minimum??'—'}</td><td><span className={`badge report-${row.status}`}>{statusLabels[row.status]}</span></td></tr>)}</tbody></table>{!rows.length&&<div className="gentle-empty">{tab==='changes'?(report.baselineVersion?t("本轮没有检查项状态变化。"):t("尚无复核前记录可供对比。")):tab==='remaining'?t("当前检查项全部通过。"):t("暂无检查项。")}</div>}</div>
+ {!report.canImprove&&report.counts.remaining>0&&<p className="hint">{report.reason||t("当前任务无法继续局部修复；可返回候选查看或编辑。")}</p>}</>}
+ <footer className="modal-actions"><button className="button secondary" onClick={onClose}><ArrowLeft size={14}/>{t("返回候选")}</button>{report?.canReparse&&onReparse?<button className="button primary" disabled={busy} onClick={()=>onReparse(report.version)}>{t("重新检查并恢复候选")}</button>:<button className="button primary" disabled={busy||!report?.canImprove} onClick={()=>onImprove(report.version)}><Sparkles size={14}/>{t("继续修复剩余项")}</button>}</footer></>
+ return embedded?<div className="preparation-report embedded" data-preparation-report>{content}</div>:<div className="modal-scrim"><section className="modal wide preparation-report" role="dialog" aria-modal="true" aria-label={t("候选复核报告")} data-preparation-report>{content}</section></div>
+}

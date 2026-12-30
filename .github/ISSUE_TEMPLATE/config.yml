@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞私密报告 / Report a Security Vulnerability
+    url: https://github.com/shengxiao101/dragon-novel/security/advisories/new
+    about: 请通过私密通道报告安全问题，切勿在公开 Issue 中披露 / Please report security issues privately
+  - name: 贡献指南 / Contributing Guide
+    url: https://github.com/shengxiao101/dragon-novel/blob/main/CONTRIBUTING.md
+    about: 查看开发环境、共享规则同步与 PR 规范 / Read setup, sync rules, and PR guidelines

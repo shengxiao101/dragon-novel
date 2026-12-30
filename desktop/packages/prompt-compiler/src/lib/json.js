@@ -1,0 +1,1 @@
+import {createHash} from 'node:crypto';export {canonicalJson,parse as parseJson,dumps as jsonDumps,text as jsonText,JsonSyntaxError,formatFloat,formatInt,quoteString} from './python-json.js';import {canonicalJson} from './python-json.js';export const digestJson=(v,o)=>createHash('sha256').update(canonicalJson(v,o),'utf8').digest('hex');

@@ -1,0 +1,36 @@
+const labels = new Map([
+  ["创作引擎未及时响应",["創作引擎未及時響應","The writing engine did not respond in time"]],
+  ["创作引擎暂未响应",["創作引擎暫未響應","Writing engine unavailable"]],
+  ["暂时无法确认任务状态，仍要退出吗？",["暫時無法確認任務狀態，仍要退出嗎？","Task status is unknown. Quit anyway?"]],
+  ["强制退出会中止当前请求；已写入磁盘的内容保留，尚未保存的进度可能丢失。",["強制退出會中止當前請求；已寫入磁盤的內容保留，尚未儲存的進度可能丟失。","Force quitting stops active requests. Saved files are kept, but unsaved changes may be lost."]],
+  ["返回等待",["返回等待","Wait"]],
+  ["强制退出",["強制退出","Force quit"]],
+  ["龙娘还有操作正在进行",["龍娘還有操作正在進行","Work in progress"]],
+  ["关闭窗口后继续在后台完成？",["關閉窗口後繼續在後臺完成？","Keep working in the background?"]],
+  ["选择“退出应用”会停止创作请求，并等待保存与备份写入完成；已保存内容会保留。",["選擇“退出應用”會停止創作請求，並等待儲存與備份寫入完成；已儲存內容會保留。","Quitting stops writing requests and waits for saves and backups to finish."]],
+  ["继续后台运行",["繼續後臺運行","Keep running"]],
+  ["退出应用",["退出應用","Quit"]],
+  ["返回",["返回","Back"]],
+  ["正在等待创作引擎退出",["正在等待創作引擎退出","Waiting for the writing engine"]],
+  ["引擎尚未完成退出。",["引擎尚未完成退出。","The engine is still closing."]],
+  ["可以继续等待保存完成，或强制退出。强制退出会中止请求，尚未保存的进度可能丢失。",["可以繼續等待儲存完成，或強制退出。強制退出會中止請求，尚未儲存的進度可能丟失。","Wait for saves to finish or force quit. Unsaved changes may be lost."]],
+  ["继续等待",["繼續等待","Keep waiting"]],
+  ["龙娘代写暂未响应",["龍娘代寫暫未響應","Dragon Novel is not responding"]],
+  ["页面暂时没有响应。",["頁面暫時沒有響應。","The window is not responding."]],
+  ["可以等待页面恢复，或通过主进程退出应用。",["可以等待頁面恢復，或通過主進程退出應用。","Wait for recovery or quit the app."]],
+  ["等待恢复",["等待恢復","Wait"]],
+  ["打开龙娘代写",["打開龍娘代寫","Open Dragon Novel"]],
+  ["退出",["退出","Quit"]],
+  ["导入小说工坊作品（复制到资料库）",["導入小說工坊作品（複製到資料庫）","Import a book into the library"]],
+  ["备份作品与本地草稿",["備份作品與本地草稿","Back up book and drafts"]],
+  ["作品备份",["作品備份","Book backup"]],
+  ["龙娘代写-作品备份.zip",["龍娘代寫-作品備份.zip","Dragon-Novel-Backup.zip"]],
+  ["ComfyUI API 工作流",["ComfyUI API 工作流","ComfyUI API workflow"]],
+  ["世界书",["世界書","Lorebook"]],
+  ["角色卡",["角色卡","Character card"]],
+  ["预设",["預設","Preset"]],
+  ["龙娘代写",["龍娘代寫","Dragon Novel"]]
+])
+
+export const nativeText = (language, value) => language === 'zh-CN' ? value :
+  labels.get(value)?.[language === 'zh-TW' ? 0 : 1] ?? value

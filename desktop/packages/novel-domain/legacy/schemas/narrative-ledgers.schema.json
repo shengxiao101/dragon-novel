@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/narrative-ledgers.schema.json",
+  "title": "Narrative Ledger Contract",
+  "type": "object",
+  "required": ["id", "type", "status"],
+  "$defs": {
+    "status": {
+      "type": "string",
+      "enum": ["seeded", "active", "revealed", "paid", "deferred", "cancelled"]
+    },
+    "foreshadowing_status": {
+      "type": "string",
+      "enum": ["planned", "planted", "reinforced", "suspected", "revealed", "paid_off", "abandoned", "invalidated"]
+    },
+    "lifecycle_status": {
+      "type": "string",
+      "enum": ["introduced", "reinforced", "transformed", "dormant", "reactivated", "resolved", "aftermath"]
+    },
+    "information_visibility": {
+      "type": "string",
+      "enum": ["author", "character", "reader"]
+    },
+    "event_reward": {
+      "type": "string",
+      "enum": ["recognition", "discovery", "victory", "sacrifice", "reunion", "revenge", "intimacy"]
+    },
+    "text_list": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "mechanism_profile_value": {
+      "type": "string",
+      "enum": [
+        "resource-economy",
+        "public-milestone",
+        "contingency-strategy",
+        "epistemic-mystery",
+        "relationship-serial",
+        "romance-network",
+        "cultivation-romance",
+        "public-romance-milestone",
+        "scarcity-compound-survival",
+        "public-proof-countdown",
+        "adversarial-identity-mystery",
+        "relationship-network-serial",
+        "scarcity_compound_survival",
+        "public_proof_countdown",
+        "adversarial_identity_mystery",
+        "relationship_network_serial",
+        "cultivation_romance",
+        "public_romance_milestone"
+      ]
+    },
+    "mechanism_profile": {
+      "anyOf": [
+        { "$ref": "#/$defs/mechanism_profile_value" },
+        { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/mechanism_profile_value" } }
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text_or_list": {
+      "anyOf": [
+        { "$ref": "#/$defs/text" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/text" }
+        }
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(SB|WB|CHAR|FAC|LOC|ITEM|ARC|VOL)-[A-Z0-9\\u4e00-\\u9fff]+(?:-[A-Z0-9\\u4e00-\\u9fff]+)*$"
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source"],
+      "properties": {
+        "source": { "$ref": "#/$defs/text" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "reader-promise",
+        "plot-tracking",
+        "mystery-ledger",
+        "mystery",
+        "progression-ledger",
+        "progression",
+        "conflict-ledger",
+        "multi-party-conflict",
+        "episode-ledger",
+        "foreshadowing-ledger",
+        "resource-loop",
+        "relationship-ledger"
+      ]
+    },
+    "mechanism_profile": { "$ref": "#/$defs/mechanism_profile" },
+    "status": { "$ref": "#/$defs/status" },
+    "promise_id": { "$ref": "#/$defs/id" },
+    "mystery_id": { "$ref": "#/$defs/id" },
+    "progression_id": { "$ref": "#/$defs/id" },
+    "conflict_id": { "$ref": "#/$defs/id" },
+    "episode_id": { "$ref": "#/$defs/id" },
+    "foreshadowing_id": { "$ref": "#/$defs/id" },
+    "resource_id": { "$ref": "#/$defs/id" },
+    "relationship_id": { "$ref": "#/$defs/id" },
+    "content": { "$ref": "#/$defs/text" },
+    "establish_position": { "$ref": "#/$defs/text" },
+    "payoff_window": { "$ref": "#/$defs/text" },
+    "core_question": { "$ref": "#/$defs/text" },
+    "known": { "$ref": "#/$defs/text_or_list" },
+    "unknown": { "$ref": "#/$defs/text_or_list" },
+    "gate": { "$ref": "#/$defs/text" },
+    "resource": { "$ref": "#/$defs/text" },
+    "cost": { "$ref": "#/$defs/text" },
+    "limit": { "$ref": "#/$defs/text" },
+    "rank_ladder": { "$ref": "#/$defs/text_or_list" },
+    "prep_time": { "$ref": "#/$defs/text" },
+    "failure_modes": { "$ref": "#/$defs/text_or_list" },
+    "failure_probability": { "$ref": "#/$defs/text" },
+    "cross_rank_risk": { "$ref": "#/$defs/text" },
+    "evidence_scene": { "$ref": "#/$defs/text" },
+    "time_budget": { "$ref": "#/$defs/text" },
+    "axes": { "$ref": "#/$defs/text_or_list" },
+    "build_components": { "$ref": "#/$defs/text_or_list" },
+    "public_status": { "$ref": "#/$defs/text" },
+    "public_milestone": { "$ref": "#/$defs/text" },
+    "rank_delta": { "$ref": "#/$defs/text" },
+    "social_proof": { "$ref": "#/$defs/text" },
+    "next_threshold": { "$ref": "#/$defs/text" },
+    "maintenance_cost": { "$ref": "#/$defs/text" },
+    "synergy_and_conflict": { "$ref": "#/$defs/text" },
+    "opportunity_cost": { "$ref": "#/$defs/text" },
+    "formula_or_recipe": { "$ref": "#/$defs/text" },
+    "ritual_preconditions": { "$ref": "#/$defs/text_or_list" },
+    "loss_of_control_trigger": { "$ref": "#/$defs/text" },
+    "corruption_risk": { "$ref": "#/$defs/text" },
+    "identity_cost": { "$ref": "#/$defs/text" },
+    "stabilizer": { "$ref": "#/$defs/text" },
+    "countermeasure": { "$ref": "#/$defs/text" },
+    "participants": { "$ref": "#/$defs/text_or_list" },
+    "objective": { "$ref": "#/$defs/text" },
+    "constraints": { "$ref": "#/$defs/text_or_list" },
+    "information": { "$ref": "#/$defs/text_or_list" },
+    "plan": { "$ref": "#/$defs/text" },
+    "utility_priority": { "$ref": "#/$defs/text" },
+    "contingencies": { "$ref": "#/$defs/text_or_list" },
+    "fallbacks": { "$ref": "#/$defs/text_or_list" },
+    "fallback_cost": { "$ref": "#/$defs/text" },
+    "irreversible_commitment": { "$ref": "#/$defs/text" },
+    "incentives": { "$ref": "#/$defs/text_or_list" },
+    "dependency": { "$ref": "#/$defs/text" },
+    "defection_cost": { "$ref": "#/$defs/text" },
+    "public_commitment": { "$ref": "#/$defs/text" },
+    "reputation_delta": { "$ref": "#/$defs/text" },
+    "opponent_initiative": { "$ref": "#/$defs/text" },
+    "counterplay_window": { "$ref": "#/$defs/text" },
+    "identity_stake": { "$ref": "#/$defs/text" },
+    "exposure_consequence": { "$ref": "#/$defs/text" },
+    "retreat_option": { "$ref": "#/$defs/text" },
+    "hidden_card_cost": { "$ref": "#/$defs/text" },
+    "opening_hook": { "$ref": "#/$defs/text" },
+    "turning_point": { "$ref": "#/$defs/text" },
+    "result": { "$ref": "#/$defs/text" },
+    "next_hook": { "$ref": "#/$defs/text" },
+    "protagonist_action": { "$ref": "#/$defs/text" },
+    "opponent_response": { "$ref": "#/$defs/text" },
+    "state_change": { "$ref": "#/$defs/text" },
+    "new_decision": { "$ref": "#/$defs/text" },
+    "action_hook": { "$ref": "#/$defs/text" },
+    "daily": { "type": "boolean" },
+    "daily_function": { "$ref": "#/$defs/text_or_list" },
+    "primary_payoff": { "$ref": "#/$defs/text" },
+    "secondary_payoff": { "$ref": "#/$defs/text" },
+    "payoff_cost": { "$ref": "#/$defs/text" },
+    "information_exposure": { "$ref": "#/$defs/text" },
+    "first_appearance": { "$ref": "#/$defs/text" },
+    "reinforcement": { "$ref": "#/$defs/text" },
+    "true_meaning": { "$ref": "#/$defs/text" },
+    "reveal_layer": { "$ref": "#/$defs/text" },
+    "false_hypothesis": { "$ref": "#/$defs/text" },
+    "clue_chain": { "$ref": "#/$defs/text_or_list" },
+    "reveal_gate": { "$ref": "#/$defs/text" },
+    "reinterpretation": { "$ref": "#/$defs/text" },
+    "knowledge_cost": { "$ref": "#/$defs/text" },
+    "interpretation_confidence": { "$ref": "#/$defs/text" },
+    "misinterpretation_cost": { "$ref": "#/$defs/text" },
+    "payoff": { "$ref": "#/$defs/text" },
+    "foreshadowing_status": { "$ref": "#/$defs/foreshadowing_status" },
+    "lifecycle_status": { "$ref": "#/$defs/lifecycle_status" },
+    "last_advanced_chapter": { "type": "integer", "minimum": 1 },
+    "lifecycle_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "chapter", "evidence"],
+        "properties": {
+          "from": { "$ref": "#/$defs/lifecycle_status" },
+          "to": { "$ref": "#/$defs/lifecycle_status" },
+          "chapter": { "type": "integer", "minimum": 1 },
+          "evidence": { "$ref": "#/$defs/text" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "resource_name": { "$ref": "#/$defs/text" },
+    "flow_and_use": { "$ref": "#/$defs/text" },
+    "consumption": { "$ref": "#/$defs/text" },
+    "scarcity_and_price": { "$ref": "#/$defs/text" },
+    "controller": { "$ref": "#/$defs/text" },
+    "abuse_consequence": { "$ref": "#/$defs/text" },
+    "narrative_function": { "$ref": "#/$defs/text" },
+    "relationship_type": { "$ref": "#/$defs/text" },
+    "relationship_state": { "$ref": "#/$defs/text" },
+    "relationship_axes": { "$ref": "#/$defs/text_or_list" },
+    "trigger_event": { "$ref": "#/$defs/text" },
+    "mutual_agency": { "$ref": "#/$defs/text" },
+    "boundary_and_consent": { "$ref": "#/$defs/text" },
+    "new_contract": { "$ref": "#/$defs/text" },
+    "unresolved_debt": { "$ref": "#/$defs/text" },
+    "next_pressure_test": { "$ref": "#/$defs/text" },
+    "sources": { "$ref": "#/$defs/text_or_list" },
+    "sinks": { "$ref": "#/$defs/text_or_list" },
+    "conversion_loss": { "$ref": "#/$defs/text" },
+    "recovery_time": { "$ref": "#/$defs/text" },
+    "substitution_cost": { "$ref": "#/$defs/text" },
+    "resource_tax": { "$ref": "#/$defs/text" },
+    "layer_gate": { "$ref": "#/$defs/text" },
+    "local_rule_delta": { "$ref": "#/$defs/text" },
+    "power_reset_reason": { "$ref": "#/$defs/text" },
+    "exit_debt": { "$ref": "#/$defs/text" },
+    "reveal_impact": { "$ref": "#/$defs/text" },
+    "new_obligation": { "$ref": "#/$defs/text" },
+    "relationship_contract": { "$ref": "#/$defs/text" },
+    "trust_delta": { "$ref": "#/$defs/text" },
+    "romance_state": { "$ref": "#/$defs/text" },
+    "bond_mode": { "$ref": "#/$defs/text" },
+    "independent_objectives": { "$ref": "#/$defs/text_or_list" },
+    "independent_arc": { "$ref": "#/$defs/text" },
+    "attraction_basis": { "$ref": "#/$defs/text_or_list" },
+    "mutual_choice": { "$ref": "#/$defs/text" },
+    "non_instrumental_choice": { "$ref": "#/$defs/text" },
+    "reciprocal_vulnerability": { "$ref": "#/$defs/text" },
+    "private_care_scene": { "$ref": "#/$defs/text" },
+    "repair_after_harm": { "$ref": "#/$defs/text" },
+    "public_relationship_state": { "$ref": "#/$defs/text" },
+    "private_relationship_state": { "$ref": "#/$defs/text" },
+    "power_asymmetry": { "$ref": "#/$defs/text" },
+    "exit_or_repair_path": { "$ref": "#/$defs/text" },
+    "mainline_interface": { "$ref": "#/$defs/text" },
+    "nonromantic_validity": { "$ref": "#/$defs/text" },
+    "relationship_edge_id": { "$ref": "#/$defs/id" },
+    "relationship_function": { "$ref": "#/$defs/text" },
+    "public_or_private_scene": { "$ref": "#/$defs/text" },
+    "participant_choices": { "$ref": "#/$defs/text_or_list" },
+    "intimacy_reward": { "$ref": "#/$defs/text" },
+    "intimacy_reward_cost": { "$ref": "#/$defs/text" },
+    "consent_checkpoint": { "$ref": "#/$defs/text" },
+    "ambiguity_budget_delta": { "$ref": "#/$defs/text" },
+    "relationship_state_delta": { "$ref": "#/$defs/text" },
+    "rejection_or_pause_path": { "$ref": "#/$defs/text" },
+    "cultivation_gap": { "$ref": "#/$defs/text" },
+    "absence_stress": { "$ref": "#/$defs/text" },
+    "reunion_cost": { "$ref": "#/$defs/text" },
+    "recontract_required": { "$ref": "#/$defs/text" },
+    "public_commitment": { "$ref": "#/$defs/text" },
+    "deadline": { "$ref": "#/$defs/text" },
+    "witnesses": { "$ref": "#/$defs/text_or_list" },
+    "co_growth_payoff": { "$ref": "#/$defs/text" },
+    "age_since_establish": { "type": "integer", "minimum": 0 },
+    "last_payoff": { "$ref": "#/$defs/text" },
+    "next_window": { "$ref": "#/$defs/text" },
+    "staleness_threshold": { "type": "integer", "minimum": 1 },
+    "redefinition_trigger": { "$ref": "#/$defs/text" },
+    "first_payoff_window": { "$ref": "#/$defs/text" },
+    "mid_payoff_window": { "$ref": "#/$defs/text" },
+    "terminal_window": { "$ref": "#/$defs/text" },
+    "escalation_after_payoff": { "$ref": "#/$defs/text" },
+    "humiliation_or_debt_origin": { "$ref": "#/$defs/text" },
+    "type_profile": { "$ref": "#/$defs/text" },
+    "driver_axes": { "$ref": "#/$defs/text_or_list" },
+    "power_inflation_budget": { "$ref": "#/$defs/text" },
+    "reader_knowledge": { "$ref": "#/$defs/information_visibility" },
+    "character_knowledge": { "$ref": "#/$defs/information_visibility" },
+    "information_visibility": { "$ref": "#/$defs/information_visibility" },
+    "event_reward": { "$ref": "#/$defs/event_reward" },
+    "source": { "$ref": "#/$defs/text" },
+    "evidence": { "$ref": "#/$defs/evidence" }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        { "required": ["source"] },
+        { "required": ["evidence"] }
+      ]
+    },
+    {
+      "if": { "properties": { "type": { "const": "reader-promise" } } },
+      "then": {
+        "required": ["promise_id", "content", "establish_position", "payoff_window", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "plot-tracking" } } },
+      "then": {
+        "required": ["promise_id", "content", "establish_position", "payoff_window", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mystery-ledger" } } },
+      "then": {
+        "required": ["mystery_id", "core_question", "known", "unknown", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "mystery" } } },
+      "then": {
+        "required": ["mystery_id", "core_question", "known", "unknown", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "progression-ledger" } } },
+      "then": {
+        "required": ["progression_id", "gate", "resource", "cost", "limit", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "progression" } } },
+      "then": {
+        "required": ["progression_id", "gate", "resource", "cost", "limit", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "conflict-ledger" } } },
+      "then": {
+        "required": ["conflict_id", "participants", "objective", "constraints", "information", "plan", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "multi-party-conflict" } } },
+      "then": {
+        "required": ["conflict_id", "participants", "objective", "constraints", "information", "plan", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "episode-ledger" } } },
+      "then": {
+        "required": ["episode_id", "objective", "opening_hook", "turning_point", "cost", "result", "next_hook", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "foreshadowing-ledger" } } },
+      "then": {
+        "required": ["foreshadowing_id", "first_appearance", "reinforcement", "true_meaning", "payoff", "foreshadowing_status", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "resource-loop" } } },
+      "then": {
+        "required": ["resource_id", "resource_name", "flow_and_use", "consumption", "scarcity_and_price", "controller", "abuse_consequence", "narrative_function", "status"]
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "relationship-ledger" } } },
+      "then": {
+        "required": ["relationship_id", "participants", "relationship_type", "relationship_state", "trigger_event", "mutual_agency", "boundary_and_consent", "status"]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,10 @@
+.portrait-panel,.portrait-draft{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow-wrap:anywhere}
+.portrait-character{display:flex;align-items:center;gap:14px;color:var(--purple);background:var(--surface);border-radius:16px;padding:14px}
+.portrait-character img{width:38%;max-height:42dvh;object-fit:contain;border-radius:10px}
+.portrait-panel :is(h3,p){margin:0}
+.portrait-panel small{color:var(--muted)}
+.portrait-style{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;background:var(--surface);border-radius:14px}
+.portrait-style button{background:transparent;border:0;color:var(--muted);min-height:44px;padding:5px;font-size:.9rem;border-radius:11px}
+.portrait-style button[aria-pressed=true]{background:var(--paper);color:var(--purple);font-weight:650;box-shadow:var(--shadow)}
+.portrait-draft{background:var(--surface);padding:14px;border:1px solid var(--line);border-radius:16px;gap:9px}
+.portrait-draft summary{color:var(--purple);padding-block:8px}

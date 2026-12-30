@@ -1,0 +1,1 @@
+export const CHARACTER_FIELDS = Object.freeze(['name', 'aliases', 'identity', 'appearance', 'personality', 'motivation', 'abilities', 'resources', 'relationships', 'pastEvents', 'currentCondition', 'knowledge', 'customFields'])

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/branch-state.schema.json",
+  "title": "BranchState 契约",
+  "description": "候选或分支的血缘、正文路径和独立 memory overlay。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "branch_id",
+    "parent_branch_id",
+    "parent_version",
+    "fork_chapter",
+    "fork_message_index",
+    "candidate_text_path",
+    "memory_overlay",
+    "status"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "branch_id": { "type": "string", "minLength": 1 },
+    "parent_branch_id": { "type": ["string", "null"], "minLength": 1 },
+    "parent_version": { "$ref": "#/$defs/hash" },
+    "fork_chapter": { "type": "integer", "minimum": 1 },
+    "fork_message_index": { "type": "integer", "minimum": 0 },
+    "candidate_text_path": { "type": "string", "minLength": 1 },
+    "memory_overlay": {
+      "type": "object",
+      "description": "只属于本分支、尚未提升到正式 memory 的派生状态。",
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "selected", "promoted", "abandoned"]
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}

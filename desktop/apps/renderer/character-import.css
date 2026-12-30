@@ -1,0 +1,559 @@
+.modal.wide.character-import-dialog {
+  width: min(1040px, 94vw);
+  height: min(730px, 92vh);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.character-import-dialog {
+  & > header,
+  & > .modal-actions {
+    flex: none;
+    align-items: center;
+    margin: 0;
+    padding: 18px 24px;
+    gap: 10px;
+  }
+  & > header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  & > header h2 {
+    margin: 0;
+    font: 500 22px var(--serif);
+    color: var(--purple-dark);
+  }
+  &
+    :is(
+      .ci-title,
+      .ci-tools,
+      .ci-history,
+      nav,
+      nav button,
+      .ci-caption,
+      .ci-book,
+      .ci-task,
+      .ci-profile,
+      .ci-tags,
+      .ci-pair,
+      .ci-compare-row label,
+      .import-candidate-row
+    ) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  & .ci-tools {
+    justify-content: flex-end;
+  }
+  & .ci-history {
+    position: relative;
+    color: var(--purple);
+  }
+  & .ci-history > svg {
+    position: absolute;
+    left: 10px;
+    pointer-events: none;
+  }
+  & .ci-history > button {
+    padding: 8px 10px 8px 31px;
+    font-size: 12px;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    min-height: 32px;
+    gap: 6px;
+  }
+  & nav {
+    gap: 3px;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  & nav button {
+    gap: 7px;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 13px;
+    border-radius: 9px;
+  }
+  & nav span {
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 19px;
+    min-width: 19px;
+    border-radius: 50%;
+    background: var(--lavender);
+    color: var(--purple-dark);
+  }
+  & nav button.active {
+    background: var(--paper);
+    color: var(--purple-dark);
+    box-shadow: 0 2px 8px #59427512;
+    opacity: 1;
+  }
+  & nav button.active span {
+    background: var(--purple);
+    color: white;
+  }
+  & input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    accent-color: var(--purple);
+    margin: 0;
+  }
+  & .field {
+    min-width: 0;
+    margin: 0;
+    gap: 7px;
+  }
+  & .field > span,
+  & .ci-caption {
+    color: var(--purple-dark);
+    font-size: 12px;
+  }
+  & :is(input:not([type='checkbox']), textarea, [role='combobox']) {
+    font-size: 13px;
+    min-width: 0;
+  }
+  & textarea {
+    resize: vertical;
+    line-height: 1.75;
+  }
+  & fieldset {
+    min-inline-size: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  & :is(.ci-pane, .ci-scroll) {
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+  & .ci-pane {
+    height: 100%;
+    padding: 24px 22px 24px 28px;
+  }
+  & .ci-pane > * + *,
+  & fieldset > * + *,
+  & details[open] > * + * {
+    margin-top: 18px;
+  }
+  & :is(h3, h4) {
+    margin-bottom: 0;
+    color: var(--purple-dark);
+  }
+  & h3 {
+    font: 600 19px/1.45 var(--serif);
+    margin-top: 0;
+  }
+  & h4 {
+    font-size: 13px;
+    margin-block: 12px 6px;
+  }
+  & small {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  & .ci-rail {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-right: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 75%, var(--paper));
+    padding: 20px 16px;
+  }
+  & .ci-rail > .button {
+    color: var(--purple-dark);
+  }
+  & .ci-scroll {
+    margin: 0 -8px 0 -4px;
+    padding: 0 3px 3px;
+  }
+  & .ci-caption {
+    padding: 2px 5px;
+    font-weight: 500;
+  }
+  & .ci-caption span {
+    margin-left: auto;
+    color: var(--purple);
+  }
+  & .ci-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+  }
+  & .ci-search input {
+    width: 100%;
+    padding: 8px;
+  }
+  & .ci-source,
+  & .import-candidate-row {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 12px 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  & :is(.ci-source, .import-candidate-row):hover {
+    background: var(--paper);
+  }
+  & :is(.ci-source, .import-candidate-row).active {
+    background: var(--lavender);
+    border-color: color-mix(in srgb, var(--purple) 22%, transparent);
+    color: var(--purple-dark);
+  }
+  & .ci-source > span:last-child,
+  & .import-candidate-row > button {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+  & .import-candidate-row > button {
+    border: 0;
+    background: transparent;
+    text-align: left;
+    padding: 0;
+    color: inherit;
+  }
+  & :is(.ci-source, .import-candidate-row) :is(strong, small) {
+    font-size: 13px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  & :is(.ci-source, .import-candidate-row) small {
+    font-size: 11px;
+  }
+  & .ci-initial,
+  & .ci-symbol,
+  & .ci-upload > span:first-child {
+    width: 36px;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--purple);
+    font: 500 17px var(--serif);
+  }
+  & .ci-symbol,
+  & .ci-upload > span:first-child {
+    width: 56px;
+    background: var(--lavender);
+    border-radius: 16px;
+  }
+  & .ci-upload,
+  & .ci-empty {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--purple-dark);
+    font-size: 14px;
+  }
+  & .ci-upload {
+    background: radial-gradient(ellipse at 50% 45%, var(--paper), var(--bg));
+    border: 1px dashed color-mix(in srgb, var(--purple) 45%, var(--paper));
+    border-radius: 14px;
+  }
+  & .ci-upload:hover {
+    border-color: var(--purple);
+  }
+  & .ci-upload > span:first-child {
+    width: 74px;
+    margin-bottom: 8px;
+    border-radius: 22px;
+  }
+  & .ci-upload strong {
+    font: 500 22px var(--serif);
+  }
+  & .ci-upload .button {
+    margin-top: 14px;
+    padding: 12px 24px;
+  }
+  & .ci-preview {
+    overflow-wrap: anywhere;
+  }
+  & .ci-preview > * + * {
+    margin-top: 14px;
+  }
+  & .ci-preview .ci-book + section {
+    border-top: none;
+  }
+  & .ci-source.active:not(button) {
+    cursor: default;
+  }
+  & .ci-split:has(.ci-reference) > .ci-pane {
+    display: flex;
+    flex-direction: column;
+  }
+  & .ci-split:has(.ci-reference) > .ci-pane > label:last-child {
+    flex: 1;
+  }
+  & textarea[data-field='card-requirements'] {
+    flex: 1;
+    min-height: 100px;
+    max-height: 260px;
+    resize: none;
+  }
+  & .ci-profile {
+    gap: 15px;
+  }
+  & .ci-profile img {
+    width: 80px;
+    height: 102px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 12px;
+  }
+  & .ci-profile .badge {
+    margin-left: auto;
+    flex: none;
+  }
+  & .ci-book {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 12px;
+    color: var(--purple-dark);
+    cursor: pointer;
+  }
+  & .ci-book small {
+    margin-left: auto;
+  }
+  & .ci-tags {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  & .ci-tags span {
+    padding: 4px 9px;
+    font-size: 11px;
+    color: var(--purple-dark);
+    background: var(--lavender);
+    border-radius: 8px;
+  }
+  & .ci-preview section {
+    border-top: 1px solid var(--line);
+    padding-top: 3px;
+  }
+  & .markdown-content {
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  & .ci-reference .markdown-content {
+    font-size: 12px;
+  }
+  & .ci-reference h3 {
+    overflow-wrap: anywhere;
+    font-size: 17px;
+  }
+  & :is(.ci-grid, .ci-modes, .ci-identity, .ci-compare-row) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  & .ci-modes button {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 17px 14px;
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+    text-align: left;
+    align-items: center;
+    color: var(--text);
+    font-size: 14px;
+  }
+  & .ci-modes small {
+    grid-column: 1/-1;
+  }
+  & .ci-modes svg {
+    color: var(--purple);
+  }
+  & .ci-modes button.active {
+    background: color-mix(in srgb, var(--lavender) 68%, var(--paper));
+    border-color: var(--purple);
+    color: var(--purple-dark);
+  }
+  & .ci-task {
+    font-size: 12px;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    flex: none;
+  }
+  & .ci-task strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--purple-dark);
+    font-size: 14px;
+  }
+  & .ci-task span {
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  & .ci-task .button {
+    padding: 8px 12px;
+  }
+  & .ci-identity {
+    grid-template-columns: 1fr 1.15fr minmax(84px, 0.5fr);
+  }
+  & .ci-pair > *:first-child {
+    width: 32%;
+  }
+  & .ci-pair textarea {
+    flex: 1;
+  }
+  & details {
+    border-top: 1px solid var(--line);
+    padding-top: 15px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  & summary {
+    cursor: pointer;
+    color: var(--purple-dark);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  & .ci-failure {
+    max-height: 35%;
+    overflow: auto;
+    padding: 10px 24px;
+  }
+  & .ci-failure summary,
+  & .ci-warning {
+    color: #bc6075;
+    font-size: 12px;
+  }
+  & .ci-compare-row {
+    grid-template-columns: 128px 1fr 1fr;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 0 !important;
+  }
+  & .ci-compare-row:nth-child(2) {
+    border: 0;
+    color: var(--muted);
+    margin-top: 8px !important;
+  }
+  & .ci-compare-row pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    max-height: 120px;
+    overflow: auto;
+    font: inherit;
+    line-height: 1.65;
+    margin: 0;
+    padding: 8px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  & .ci-compare-row:has(:checked) pre:last-child {
+    background: var(--lavender);
+    color: var(--purple-dark);
+  }
+  & .ci-status,
+  & .ci-alert {
+    flex: 1;
+    min-width: 0;
+    color: var(--purple-dark);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  & > .modal-actions .button {
+    padding: 10px 15px;
+  }
+}
+.character-import-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ci-split,
+.ci-single {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(210px, 25%) minmax(0, 1fr);
+}
+.ci-single {
+  grid-template-columns: 1fr;
+}
+@media (max-height: 650px), (max-width: 960px) {
+  .modal.wide.character-import-dialog > header,
+  .character-import-dialog > .modal-actions {
+    padding: 11px 16px;
+  }
+  .character-import-dialog > header h2 {
+    font-size: 18px;
+  }
+  .character-import-dialog nav button {
+    padding: 7px 8px;
+  }
+  .character-import-dialog .ci-pane {
+    padding: 16px;
+  }
+  .character-import-dialog .ci-rail {
+    padding: 14px;
+  }
+  .character-import-dialog .ci-modes button {
+    padding: 12px;
+  }
+  .character-import-dialog > .modal-actions .button {
+    padding: 9px 11px;
+  }
+}
+@media (max-width: 840px) {
+  .ci-title .badge,
+  .ci-history > svg {
+    display: none;
+  }
+  .character-import-dialog .ci-history > button {
+    padding: 7px;
+  }
+  .character-import-dialog .ci-grid {
+    grid-template-columns: 1fr;
+  }
+  .character-import-dialog nav button {
+    font-size: 11px;
+    padding: 6px;
+  }
+}

@@ -1,0 +1,14 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {normalizeError,safeText} from '../packages/app-errors/index.mjs'
+import {createErrorNotifications} from '../apps/renderer/notification-store.mjs'
+function clock(){let time=0,serial=0;const timers=new Map();return {now:()=>time,schedule(fn,ms){const id=++serial;timers.set(id,{at:time+ms,fn});return id},cancel:id=>timers.delete(id),advance(ms){const end=time+ms;for(;;){const [id,timer]=[...timers.entries()].sort((a,b)=>a[1].at-b[1].at)[0]??[];if(!timer||timer.at>end)break;time=timer.at;timers.delete(id);timer.fn()}time=end}}}
+test('errors expose concise safe messages with stable identifiers',()=>{const record=normalizeError(Object.assign(Error('Bearer secret-value api_key=hidden-value sk-thisIsASecretKey'),{code:'TRANSPORT',reconnects:4,errorId:'logical-request'}),{kind:'preparation',phase:'P0'});assert.equal(record.title,'龙娘构思失败');assert.match(record.summary,/重连4次/);assert.ok(record.summary.length<=26);assert.doesNotMatch(JSON.stringify(record),/secret-value|hidden-value|sk-thisIsASecretKey/);assert.equal(normalizeError(record).id,record.id);assert.equal(normalizeError(record).title,record.title)})
+test('three cards, oldest replacement and independent 30 second expiry',()=>{const c=clock(),queue=createErrorNotifications(c);queue.report({id:'one',message:'一'});c.advance(5000);queue.report({id:'two',message:'二'});c.advance(5000);queue.report({id:'three',message:'三'});c.advance(5000);queue.report({id:'four',message:'四'});assert.deepEqual(queue.getSnapshot().map(c=>c.id),['two','three','four']);c.advance(20000);assert.deepEqual(queue.getSnapshot().map(c=>c.id),['three','four']);c.advance(5000);assert.deepEqual(queue.getSnapshot().map(c=>c.id),['four']);c.advance(5000);assert.equal(queue.getSnapshot().length,0);queue.dispose()})
+test('duplicate deliveries do not reset expiry; cancellation does not create a card',()=>{const c=clock(),queue=createErrorNotifications(c);queue.report({id:'same',message:'一次失败'});c.advance(20000);queue.report({id:'same',message:'重复投递'});queue.report({code:'CANCELLED'});assert.equal(queue.getSnapshot().length,1);c.advance(10000);assert.equal(queue.getSnapshot().length,0);queue.report({id:'same',message:'历史投递'});assert.equal(queue.getSnapshot().length,0);queue.dispose()})
+test('quoted JSON credentials are also removed from copied details',()=>{assert.doesNotMatch(safeText('{"apiKey":"custom-secret", "authorization": "private-value"}'),/custom-secret|private-value/)})
+
+test('chapter start failures use the requested start chapter and precise round errors keep their chapter',()=>{
+ assert.equal(normalizeError(Error('人物状态待确认'),{kind:'prose',action:'start',start:13}).title,'第13章正文生成失败')
+ assert.equal(normalizeError(Error('本章失败'),{kind:'prose',number:14,start:13}).title,'第14章正文生成失败')
+})

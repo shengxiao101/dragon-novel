@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/generation-record.schema.json",
+  "title": "GenerationRecord 契约",
+  "description": "一次章节生成的可复现、可审计生命周期记录。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "generation_id",
+    "chapter",
+    "context_request_hash",
+    "context_packet_hash",
+    "prompt_hash",
+    "model",
+    "sampling",
+    "started_at",
+    "ended_at",
+    "status",
+    "retry_count",
+    "error",
+    "output_text",
+    "truncated",
+    "finish_reason",
+    "review",
+    "selected",
+    "saved",
+    "delta_committed"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "generation_id": { "type": "string", "minLength": 1 },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "context_request_hash": { "$ref": "#/$defs/hash" },
+    "context_packet_hash": { "$ref": "#/$defs/hash" },
+    "prompt_hash": { "$ref": "#/$defs/hash" },
+    "model": { "type": "string", "minLength": 1 },
+    "sampling": { "type": "object", "additionalProperties": true },
+    "started_at": { "type": "string", "minLength": 1 },
+    "ended_at": { "type": ["string", "null"], "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "designed",
+        "context_ready",
+        "prompt_ready",
+        "generating",
+        "draft_ready",
+        "reviewed",
+        "selected",
+        "saved",
+        "delta_proposed",
+        "memory_committed",
+        "failed",
+        "cancelled"
+      ]
+    },
+    "retry_count": { "type": "integer", "minimum": 0 },
+    "error": { "type": ["string", "null"] },
+    "output_text": { "type": "string" },
+    "truncated": { "type": "boolean" },
+    "finish_reason": { "type": ["string", "null"] },
+    "review": {
+      "anyOf": [
+        { "$ref": "#/$defs/review" },
+        { "type": "null" }
+      ]
+    },
+    "selected": { "type": "boolean" },
+    "saved": { "type": "boolean" },
+    "delta_committed": { "type": "boolean" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_id", "status", "hard_failure_count", "soft_finding_count"],
+      "properties": {
+        "review_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["pending", "pass", "fail"] },
+        "hard_failure_count": { "type": "integer", "minimum": 0 },
+        "soft_finding_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

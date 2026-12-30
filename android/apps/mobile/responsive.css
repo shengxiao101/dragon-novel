@@ -1,0 +1,51 @@
+@media (max-width: 359px) {
+  :root { --gutter: 12px; }
+  .topbar { gap: 2px; }
+  .topbar .brand-mark { display: none; }
+  .shelf-hero { padding-inline: 15px; }
+  .shelf-intro { width: 66%; }
+  .tool-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 500px) {
+  :root { --gutter: 24px; }
+  .books { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .shelf-hero { min-height: 228px; padding-inline: 28px; }
+  .shelf-intro h1 { font-size: 2.15rem; }
+  .shelf-portrait { width: min(46%, 315px); }
+}
+
+@media (min-width: 650px) {
+  .phase-strip { grid-template-columns: repeat(auto-fit,minmax(74px,1fr)); }
+  .sheet { border-radius: 18px; overflow: hidden; height: calc(var(--viewport-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - 28px); }
+  .scrim { align-items: center; padding-bottom: var(--safe-bottom); }
+}
+
+@media (min-width: 740px) {
+  .writing-room:not(.focused) .writing-layout { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+  .writing-tools .assistant-jump { display: none; }
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .topbar { padding-block: calc(2px + var(--safe-top)) 2px; }
+  .shelf-hero { min-height: 168px; }
+  .sheet { height: calc(var(--viewport-height, 100dvh) - var(--safe-top) - var(--safe-bottom) - 6px); }
+}
+
+[data-keyboard=true] .bottom-nav { display: none; }
+[data-keyboard=true] .workspace-app > main { padding-bottom: 16px; }
+[data-keyboard=true] .app .toast { bottom: 12px; }
+[data-keyboard=true] .prose-editor { min-height: 10rem; }
+[data-keyboard=true] .sheet > .sheet-actions { display: none; }
+[data-keyboard=true] .writing-room.focused .prose-editor {
+  min-height: max(8rem, calc(var(--viewport-height, 100dvh) - 135px));
+}
+
+@media (hover: hover) {
+  .icon:hover:not(:disabled), .text-button:hover:not(:disabled), .button.secondary:hover:not(:disabled) { background: var(--soft); }
+  .book-card:hover, .journal-card:hover, .material-card:hover { border-color: var(--purple); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,11 @@
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import {App} from './App'
+import {AppErrorBoundary,ErrorNotifications} from './ErrorNotifications'
+import './style.css'
+import './language.css'
+import './workspace.css'
+import './portraits.css'
+import './character-import.css'
+import './character-details.css'
+createRoot(document.getElementById('root')!).render(<React.StrictMode><AppErrorBoundary><App/></AppErrorBoundary><ErrorNotifications/></React.StrictMode>)

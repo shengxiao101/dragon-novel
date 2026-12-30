@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" preserveAspectRatio="none">
+ <g fill="#fff5d9"><circle cx="26" cy="46" r="1.5"/><circle cx="143" cy="82" r="1"/><circle cx="144" cy="28" r="1.5"/><circle cx="69" cy="23" r="1"/><path d="M18 67l1 5 3 1-3 1-1 5-1-5-3-1 3-1Z M162 46l1 3 3 1-3 1-1 4-1-4-3-1 3-1Z"/></g>
+ 
+ <defs>
+  <linearGradient id="ray"><stop stop-color="#fff6dc" stop-opacity=".68"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#fff9d9"/><stop offset="1" stop-color="#fff9d9" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g fill="none" stroke="#f9dabc" opacity=".7" stroke-width=".7"><circle cx="90" cy="108" r="83"/><circle cx="90" cy="108" r="79" stroke-dasharray="140 15 2 5 20 110"/></g>
+ <path fill="#fff3e3" opacity=".35" d="M0 155L18 162L34 158L55 167L85 173L124 162L144 164L180 142V185H0Z"/>
+ <path fill="#4c427b" d="M0 175H180V220H0Z"/>
+ <path fill="#e0d7f3" d="M0 178L61 176L136 178L83 179L135 181L55 182L89 185L43 183ZM180 190L109 191L148 193L85 196L160 197Z"/>
+ <path fill="url(#ray)" d="M48 141L165 121V165L48 144Z"/>
+ <path fill="#25234c" d="M33 188L38 150L35 149V146H38V139H34L42 133L43 127L44 133L52 139H48V146H51V149L48 150L53 188Z"/>
+ <path fill="#ffe4be" d="M40 140H46V146H40ZM41 154H43V159H41ZM41 165H43V170H41Z"/>
+ <circle cx="44" cy="143" r="16" fill="url(#halo)"/>
+ <path fill="#302851" d="M0 179L14 172L24 180L48 178L62 183L69 192L89 193L112 204L157 203L180 194V220H0Z"/>
+ <path stroke="#352952" stroke-width="1.8" fill="none" d="M90 150Q96 149 99 154Q100 149 106 148M127 143Q130 141 133 144Q135 139 139 139"/>
+
+</svg>

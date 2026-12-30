@@ -1,0 +1,16 @@
+node_modules/
+dist/
+artifacts/
+.tools/
+.dev-data/
+test-results/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.keystore
+*.jks
+
+
+# The locked compiler distribution is an input to mobile tests.
+!vendor/shared/packages/prompt-compiler/dist/
+!vendor/shared/packages/prompt-compiler/dist/**

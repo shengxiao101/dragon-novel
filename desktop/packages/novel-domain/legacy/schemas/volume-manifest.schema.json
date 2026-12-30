@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/volume-manifest.schema.json",
+  "title": "Volume Manifest（分卷清单）",
+  "x-contract-version": 3,
+  "x-authority": "_meta/分卷清单/volume-NN.json 是本卷采用与有效对象选择的权威。characters_ready 之类的自报字段不作数：就绪状态必须能从文件系统实际重新校验。",
+  "x-rules": [
+    "每个 entity_id 在本卷只允许一条有效条目（candidate 可以多条，因为候选不等于正式设定依赖）",
+    "required 全部就位前不得确认 P6a；未采用的候选 draft 不阻塞其他 required 角色",
+    "同一实体同卷出现两个有效状态对象时报 ROLE_SNAPSHOT_AMBIGUOUS，不按路径顺序选首项"
+  ],
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "volume", "roles"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "contract_version": { "type": "integer", "minimum": 1 },
+    "volume": { "type": "string", "pattern": "^volume-[0-9]{2,}$" },
+    "state_basis": {
+      "enum": ["initial", "volume-start", "volume-range-start", "committed-ending", "planned-ending"],
+      "description": "committed-ending=上一卷已提交正文的卷末状态；planned-ending=预规划草案，明确是计划、不能作为正文事实。"
+    },
+    "source": {
+      "type": "object",
+      "description": "本卷对象的来源证据（上一卷/分支/提交 ID/状态包摘要）。",
+      "additionalProperties": true
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["entity_id", "object_id", "path", "role_state", "adoption", "state_basis"],
+        "properties": {
+          "entity_id": { "type": "string", "minLength": 1 },
+          "object_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "本卷**唯一**有效对象 ID（如 CHAR-A-V01）。每卷不复用同一个 id，避免按唯一 ID 建表的索引互相覆盖。"
+          },
+          "path": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 },
+          "card_tier": { "enum": ["primary", "secondary"] },
+          "role_state": { "enum": ["required", "candidate", "excluded"] },
+          "adoption": { "enum": ["candidate", "compatible", "adopted", "excluded"] },
+          "state_basis": {
+            "enum": ["initial", "volume-start", "volume-range-start", "committed-ending", "planned-ending"]
+          },
+          "source_volume": { "type": ["string", "null"], "pattern": "^volume-[0-9]{2,}$" },
+          "commit_id": { "type": ["string", "null"] },
+          "object_digest": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "preparation": { "enum": ["ready", "pending", "missing"] },
+          "illustration": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "description": "尚未解决的项（如 required 集合尚未建立）。保留它们，不为了清空待办而虚构确认。",
+      "items": { "type": "object", "additionalProperties": true }
+    }
+  }
+}

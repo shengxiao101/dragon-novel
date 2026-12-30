@@ -1,0 +1,8 @@
+# Snapshots, the compiler and import tests use exact byte hashes.
+* -text
+*.png binary
+*.ico binary
+*.webp binary
+*.jar binary
+android/vendor/shared/** linguist-vendored
+desktop/packages/novel-domain/legacy/** linguist-vendored

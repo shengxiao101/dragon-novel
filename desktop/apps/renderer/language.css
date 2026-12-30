@@ -1,0 +1,20 @@
+.settings-dialog .settings-tabs { min-height:0; overflow-y:auto; scrollbar-width:thin }
+.settings-dialog .settings-storage { margin-top:16px; padding-top:16px }
+:lang(en) .sidebar .brand span { font-size:16px; letter-spacing:-.02em; white-space:nowrap }
+:lang(en) .sidebar .brand small { font-size:8px; letter-spacing:1.4px }
+:lang(en) .sidebar .nav-item { letter-spacing:0; gap:10px; padding-inline:12px }
+:lang(en) .hero .hero-text h1 { letter-spacing:-.025em; line-height:1.25; font-size:clamp(29px,3.4vw,45px) }
+:lang(en) .hero .hero-buttons { flex-wrap:wrap; gap:6px }
+:lang(en) .hero .hero-buttons button { padding-inline:12px }
+:lang(en) .settings-tabs button { font-size:12px; padding-inline:10px }
+:lang(en) .modal .button { white-space:normal; line-height:1.35 }
+:lang(en) .phase-step { overflow-wrap:anywhere }
+@media (max-height:710px) {
+  .settings-dialog .settings-storage { display:none }
+}
+
+.history-dialog .history-summary {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.history-summary>div {margin-right:auto}
+.history-summary h3 {font-size:16px;color:var(--purple-dark);margin:0 0 5px}
+.history-dialog .history-reason {font-size:13px;line-height:1.8;overflow-wrap:anywhere;color:var(--muted)}
+.history-dialog .stream-output {font:14px/2 var(--serif);font-family:inherit;color:var(--text);background:var(--bg);border-color:var(--line);padding:18px 22px;max-height:clamp(140px,calc(90vh - 320px),540px);overflow:auto;overscroll-behavior:contain;margin:16px 0 0}

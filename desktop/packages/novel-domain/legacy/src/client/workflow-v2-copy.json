@@ -1,0 +1,3378 @@
+{
+  "unverifiedEvidence": ["未定位的模型引文", "Unlocated model quotations"],
+  "unverifiedEvidenceHint": ["这些引文未能在来源中定位，已保留供查看，不计入来源证据。候选保留了可定位的原文依据，可继续查看和采纳；引号与空白的格式差异已还原为来源原文。", "These quotations could not be located and remain available for inspection, but do not count as source evidence. The candidates retain verified source quotations and can be reviewed and adopted. Quote and whitespace formatting differences use the original source text."],
+  "retryPreparation": ["重试未完成候选", "Retry unfinished candidates"],
+  "partialCandidate": ["查看与编辑已接收片段", "View and edit received fragment"],
+  "partialCandidateHint": ["这段响应尚未完整结束。重试会重新生成未完成的候选请求，旧片段保留在任务历史；已完成的任务结果保持保留。手动补全后可保存，只有通过候选校验的完整结果才能采纳。", "This response did not finish. Retrying regenerates the unfinished candidate request and keeps this fragment in task history. Completed results are retained. You may complete it manually and save; only a full result passing candidate validation can be adopted."],
+  "providerRejection": ["提供方拒绝详情", "Provider rejection details"],
+  "providerRejectionHint": ["这段内容是提供方返回的拒绝说明，不能作为角色候选保存或采纳。请检查角色来源、预设与作者要求后重新生成。", "This is the provider's rejection notice and cannot be saved or adopted as a character candidate. Review the source, preset and author instructions before generating again."],
+  "editor.profile": [
+    "基础资料",
+    "Profile"
+  ],
+  "editor.state": [
+    "状态与关系",
+    "State & relationships"
+  ],
+  "editor.author": [
+    "卷卡管理",
+    "Volume card settings"
+  ],
+  "editor.ai": [
+    "AI 共创",
+    "AI assistance"
+  ],
+  "editor.portrait": [
+    "角色立绘",
+    "Portrait"
+  ],
+  "editor.profileHint": [
+    "先写清角色是谁，再补充外貌、性格和行动动机。未知资料可以留空。",
+    "Start with identity, then appearance, personality and motivation. Unknown details may stay empty."
+  ],
+  "editor.stateHint": [
+    "记录本卷开始前的能力、经历和人际关系。列表资料每行一项。",
+    "Record abilities, history and relationships before this volume begins. Enter one list item per line."
+  ],
+  "editor.authorHint": [
+    "管理本卷首次登场、实际退场与回归。完整资料属于这一卷，后续发展用于准备下一卷卡。",
+    "Manage first entry, actual exit and return. This profile belongs to this volume; subsequent development prepares the next volume card."
+  ],
+  "editor.aiHint": [
+    "结合当前角色资料生成、补全或润色，查看候选后再应用。",
+    "Generate, complete or polish the current profile. Review the candidate before applying."
+  ],
+  "editor.portraitHint": [
+    "先完善绘图提示词，再调用设置屏中配置的 ComfyUI。生成立绘前会保存角色卡。",
+    "Prepare the portrait prompt, then use ComfyUI configured in Settings. The character card is saved before generating a portrait."
+  ],
+  "editor.selectFields": [
+    "选择要补全或润色的资料",
+    "Select fields to complete or polish"
+  ],
+  "editor.instructionsHint": [
+    "例如：保留谨慎的性格，让动机更具体；不要改变身份与既有经历。",
+    "For example: keep the cautious personality, clarify motivation, and preserve identity and history."
+  ],
+  "editor.unsaved": [
+    "有修改待保存",
+    "Unsaved changes"
+  ],
+  "editor.nameRequired": [
+    "请先填写角色姓名，再保存角色卡。",
+    "Enter a character name before saving."
+  ],
+  "editor.customName": [
+    "新资料的名称",
+    "New detail name"
+  ],
+  "editor.addCustom": [
+    "添加资料",
+    "Add detail"
+  ],
+  "type.character": [
+    "角色卡",
+    "Character card"
+  ],
+  "planningSource": [
+    "生成依据",
+    "Planning source"
+  ],
+  "planningSourceReady": [
+    "已保存，将据此展开",
+    "Saved and ready to expand"
+  ],
+  "upstreamOutlineStatus": [
+    "P4 卷纲",
+    "P4 volume outline"
+  ],
+  "upstreamUnitsStatus": [
+    "P5 单元卡",
+    "P5 unit cards"
+  ],
+  "upstreamLoaded": [
+    "已载入",
+    "Loaded"
+  ],
+  "upstreamMissing": [
+    "未载入",
+    "Missing"
+  ],
+  "outlineRequired": [
+    "请先在 P4 保存当前卷的卷纲卡。P5 将沿卷纲拆分为每 15 章一个单元。",
+    "Save this volume’s outline in P4 first. P5 expands it into units of 15 chapters."
+  ],
+  "unitsRequired": [
+    "请先在 P5 保存当前卷全部单元卡。P6 将逐单元细化，每张包含对应的 15 章设定。",
+    "Save every unit card for this volume in P5 first. P6 expands each unit into its 15 chapter plans."
+  ],
+  "openPlanningSource": [
+    "查看上游规划",
+    "Open planning source"
+  ],
+  "savedCharacterCards": [
+    "已保存的角色卡",
+    "Saved character cards"
+  ],
+  "characterCreateHint": [
+    "分区编辑完整人物档案，复核后保存为本卷角色卡。",
+    "Edit a complete profile by section, then review and save it for this volume."
+  ],
+  "incrementalHint": [
+    "仅排除已保存卡片；其他任务未采纳的候选可以再次生成。修改已保存内容，请点击已有卡片进入编辑。",
+    "Exclude saved cards only; unadopted candidates in other tasks may be generated again. Open a saved card to edit it."
+  ],
+  "worldStudio": [
+    "世界资料库",
+    "World library"
+  ],
+  "worldReviewLatest": [
+    "复核最新条目",
+    "Review latest entry"
+  ],
+  "worldReviewFields": [
+    "最新条目参数",
+    "Latest entry fields"
+  ],
+  "worldReviewHint": [
+    "下方为最新保存内容，你的编辑草稿仍保留。比较并调整表单后，确认使用当前修订继续编辑，再保存。",
+    "The latest saved content is shown below; your draft is retained. Compare it and adjust the form, then confirm this revision before saving."
+  ],
+  "worldUseReviewedRevision": [
+    "已复核，使用当前修订继续编辑",
+    "Reviewed: continue with this revision"
+  ],
+  "worldStudioHint": [
+    "作品世界条目与外部世界书，分别整理、按需使用。",
+    "Organize story world entries and external worldbooks separately."
+  ],
+  "worldCatalog": [
+    "世界条目",
+    "World entries"
+  ],
+  "worldManagement": [
+    "世界书管理",
+    "Book management"
+  ],
+  "worldBooksCount": [
+    "世界书",
+    "Books"
+  ],
+  "worldBrowseAll": [
+    "全部条目",
+    "All entries"
+  ],
+  "worldBranches": [
+    "设定目录",
+    "World directory"
+  ],
+  "worldSearchHint": [
+    "搜索名称或设定内容",
+    "Search names or content"
+  ],
+  "worldRoot": [
+    "根条目",
+    "Root entry"
+  ],
+  "worldParent": [
+    "所属条目",
+    "Parent entry"
+  ],
+  "worldUnlinked": [
+    "层级待整理",
+    "Hierarchy needs review"
+  ],
+  "worldEmptyTitle": [
+    "从一条世界设定开始",
+    "Start with a world entry"
+  ],
+  "worldEmptyHint": [
+    "手动添加世界设定，或在创作屏 P3 生成并采纳。",
+    "Add story settings here, or generate and adopt them in P3."
+  ],
+  "worldNoMatch": [
+    "没有匹配的世界条目",
+    "No matching world entries"
+  ],
+  "worldViewEntry": [
+    "查看世界条目",
+    "View world entry"
+  ],
+  "worldSyncHint": [
+    "这里保存作品的世界设定。外部世界书请前往「世界书管理」导入、启用和编辑。",
+    "These are story settings. Import, enable and edit external books in Book management."
+  ],
+  "duplicatesSkipped": [
+    "已过滤重复卡片，原回复仍保留",
+    "Duplicate cards filtered; original response retained"
+  ],
+  "unitSummary": [
+    "单元摘要",
+    "Unit summary"
+  ],
+  "unitSummaryHint": [
+    "此处编辑单元摘要；逐章设定与摘要保存在同一张单元章节卡中。",
+    "Edit the unit summary here. Chapter plans are saved inside the same collection card."
+  ],
+  "chapterCollectionContents": [
+    "本单元15章设定",
+    "The 15 chapter plans in this unit"
+  ],
+  "chapterPrefix": [
+    "第",
+    "Chapter "
+  ],
+  "chapterSuffix": [
+    "章",
+    ""
+  ],
+  "legacyChapterCollectionHint": [
+    "旧章节子卡仅兼容读取；保存后会转换为集合卡内部章节。",
+    "Legacy chapter cards are read for compatibility; saving converts them into embedded plans."
+  ],
+  "type.world": [
+    "世界条目",
+    "World entry"
+  ],
+  "fixedCardCount": [
+    "本阶段固定生成",
+    "Fixed generation count"
+  ],
+  "cards": [
+    "张卡",
+    "cards"
+  ],
+  "chapters": [
+    "章",
+    "chapters"
+  ],
+  "type.chapter-collection": [
+    "单元章节卡",
+    "Unit chapter card"
+  ],
+  "workLength": [
+    "作品篇幅",
+    "Book length"
+  ],
+  "chaptersPerVolume": [
+    "每卷章节数",
+    "Chapters per volume"
+  ],
+  "workLengthHint": [
+    "默认8卷、每卷120章；章数自动向上取整为15的倍数",
+    "Default: 8 volumes × 120 chapters. Chapter counts round up to a multiple of 15."
+  ],
+  "unitsOf15": [
+    "每单元15章",
+    "15 chapters per unit"
+  ],
+  "unitProgress": [
+    "单元生成进度",
+    "Unit generation progress"
+  ],
+  "characterBrief.identity": [
+    "身份",
+    "Identity"
+  ],
+  "characterBrief.personality": [
+    "性格",
+    "Traits"
+  ],
+  "characterBrief.motivation": [
+    "动机",
+    "Goals"
+  ],
+  "characterBrief.currentCondition": [
+    "状态",
+    "Condition"
+  ],
+  "characterCandidate": [
+    "角色候选",
+    "Character candidate"
+  ],
+  "viewCharacterCandidate": [
+    "查看角色详情",
+    "View character details"
+  ],
+  "characterKeyInfo": [
+    "角色档案",
+    "Character profile"
+  ],
+  "characterCompleteCandidate": [
+    "完整候选资料",
+    "Complete candidate text"
+  ],
+  "characterCandidateEvidence": [
+    "来源与依据",
+    "Sources and evidence"
+  ],
+  "characterCandidateReview": [
+    "关联与采纳",
+    "Link and adopt"
+  ],
+  "characterCandidateReviewHint": [
+    "新角色可直接创建；同名或已有角色请先关联，再选择要更新的字段。",
+    "Create a new character directly, or link an existing character and choose the fields to update."
+  ],
+  "characterCandidateDraft": [
+    "候选资料 · 采纳后进入本卷角色库",
+    "Candidate · adopt to add to this volume’s library"
+  ],
+  "viewSettingCard": [
+    "查看卡牌",
+    "View card"
+  ],
+  "deleteSettingCard": [
+    "删除卡牌",
+    "Delete card"
+  ],
+  "deleteSettingAsk": [
+    "确认删除这张卡牌？",
+    "Delete this card?"
+  ],
+  "deleteSettingHint": [
+    "卡牌会从设定库移除，原件与关联记录会自动备份。已有正文不会删除；章节卡在单元与章节集合中的链接会同步移除。",
+    "The card will be removed from the library. Its original and references will be backed up. Prose stays intact; links from units and chapter collections will be removed."
+  ],
+  "cancelDeleteSetting": [
+    "暂不删除",
+    "Keep card"
+  ],
+  "confirmDeleteSetting": [
+    "确认删除并备份",
+    "Back up and delete"
+  ],
+  "backToSetting": [
+    "返回详情",
+    "Back to details"
+  ],
+  "settingDraftHint": [
+    "关闭弹窗会保留编辑草稿；点击保存后才会更新卡牌。",
+    "Closing preserves your editing draft. The card changes only when you save."
+  ],
+  "settingSaved": [
+    "卡牌已保存，可以返回详情查看。",
+    "Card saved. Return to details to review it."
+  ],
+  "settingDeleted": [
+    "卡牌已删除，原件备份保存在：",
+    "Card deleted. Original backup:"
+  ],
+  "settingMissing": [
+    "这张卡牌已不存在，请关闭弹窗并刷新设定库。",
+    "This card no longer exists. Close the dialog and refresh the library."
+  ],
+  "cardSource": [
+    "原件位置",
+    "Source location"
+  ],
+  "misplacedCandidates": [
+    "回复中混入了其他阶段的资料",
+    "The reply includes material for other stages"
+  ],
+  "misplacedCandidatesHint": [
+    "这些条目不属于本阶段候选，不会采纳成当前类型的卡牌。内容已保留，可展开查看，或在完整回复中编辑后重新解析。",
+    "These entries are excluded from this stage's candidates. Their content is retained below and in the full reply for review and editing."
+  ],
+  "retainedMaterials": [
+    "保留的其他资料",
+    "Other retained material"
+  ],
+  "homeStudio": [
+    "小说工坊 · 创作总览",
+    "Novel workshop · Overview"
+  ],
+  "bookVolumes": [
+    "全书卷目",
+    "Book volumes"
+  ],
+  "workSettings": [
+    "作品设定",
+    "Story settings"
+  ],
+  "homeHint": [
+    "翻开一卷，继续你的故事。人物、设定与每一章的进度，都在这里。",
+    "Open a volume and continue your story. Your characters, setting and chapter progress are all here."
+  ],
+  "refreshOverview": [
+    "刷新概览",
+    "Refresh overview"
+  ],
+  "adoptedChapters": [
+    "已采纳章节",
+    "Adopted chapters"
+  ],
+  "plannedChapters": [
+    "全书规划",
+    "Planned chapters"
+  ],
+  "characterArchives": [
+    "角色卷卡",
+    "Character volume cards"
+  ],
+  "byVolume": [
+    "按卷记录人物状态",
+    "Character states by volume"
+  ],
+  "worldEntries": [
+    "世界设定",
+    "World setting"
+  ],
+  "worldEntryHint": [
+    "故事共用的世界资料",
+    "Shared world material"
+  ],
+  "pendingTasks": [
+    "待处理任务",
+    "Tasks needing attention"
+  ],
+  "pendingTaskHint": [
+    "失败、暂停或中断的任务",
+    "Failed, paused or interrupted tasks"
+  ],
+  "currentVolume": [
+    "当前卷",
+    "Current volume"
+  ],
+  "volumeWritten": [
+    "本卷正文已齐",
+    "All chapters adopted"
+  ],
+  "writingInProgress": [
+    "创作进行中",
+    "Writing in progress"
+  ],
+  "preparingVolume": [
+    "正在准备",
+    "In preparation"
+  ],
+  "nextWriting": [
+    "接下来可以写",
+    "Next chapter to write"
+  ],
+  "nextWritingHint": [
+    "先检查本卷人物与章节规划，再进入正文工作区。",
+    "Review this volume's characters and chapter plans, then open the prose workspace."
+  ],
+  "volumeWrittenHint": [
+    "回顾这一卷的故事",
+    "Review this volume's story"
+  ],
+  "chapterPlans": [
+    "章节规划卡",
+    "Chapter plans"
+  ],
+  "viewVolumeProse": [
+    "查看本卷正文",
+    "View volume prose"
+  ],
+  "noVolumes": [
+    "当前作品还没有卷，请先配置作品篇幅。",
+    "No volumes yet. Configure the work's structure first."
+  ],
+  "recentTasks": [
+    "最近的创作任务",
+    "Recent writing tasks"
+  ],
+  "proseTask": [
+    "正文创作",
+    "Prose writing"
+  ],
+  "viewTask": [
+    "查看任务",
+    "View task"
+  ],
+  "noRecentTasks": [
+    "还没有生成任务。从本卷准备开始，逐步建立你的故事。",
+    "No generation tasks yet. Start with preparation for this volume."
+  ],
+  "storyDesk": [
+    "故事工作台",
+    "Story desk"
+  ],
+  "storyDeskHint": [
+    "把构思整理好，让下一章更从容。",
+    "Organize your ideas before the next chapter."
+  ],
+  "deskSettingsHint": [
+    "方向、构想与卷章规划",
+    "Direction, premise and chapter plans"
+  ],
+  "deskWorldHint": [
+    "规则、地点、势力与世界书",
+    "Rules, places, factions and worldbooks"
+  ],
+  "deskPreferencesHint": [
+    "模型连接与本机 ComfyUI",
+    "Model connections and local ComfyUI"
+  ],
+  "failureReason": [
+    "失败原因",
+    "Failure reason"
+  ],
+  "settingTypeFilter": [
+    "资料类型",
+    "Material type"
+  ],
+  "allSettingTypes": [
+    "全部类型",
+    "All types"
+  ],
+  "settingLibrary": [
+    "作品资料库",
+    "Story library"
+  ],
+  "settingTitle": [
+    "作品设定",
+    "Work settings"
+  ],
+  "settingHint": [
+    "按全书与各卷整理创作方向、故事构想和卷章规划。点击卡牌打开详情，编辑与删除都在弹窗中完成。",
+    "Organize direction, story ideas and plans by book and volume. Open a card to read, edit or delete it in its dialog."
+  ],
+  "settingSearchHint": [
+    "搜索卡片名称或正文…",
+    "Search card titles or content…"
+  ],
+  "globalSettingsHint": [
+    "全书共用的方向、构想与设定",
+    "Direction, ideas and settings shared by the whole book"
+  ],
+  "volumeSettingsHint": [
+    "当前卷的卷纲、单元与章节规划",
+    "Outline, units and chapter plans for this volume"
+  ],
+  "structureHint": [
+    "调整全书卷数或当前卷的章数；已有资料超出新范围时会提示先迁移。",
+    "Adjust the number of volumes or chapters. Existing material beyond the new range must be moved first."
+  ],
+  "planNoContent": [
+    "尚未填写内容，点击名称开始编辑。",
+    "No content yet. Select the title to start editing."
+  ],
+  "planEmpty": [
+    "这里还没有匹配的卡片",
+    "No matching cards here yet"
+  ],
+  "planEmptyHint": [
+    "点击右上角“新增卡片”填写资料，或在创作屏生成候选后采纳。",
+    "Use New card at the top right to add an entry, or generate and adopt candidates in Preparation."
+  ],
+  "preparationStudio": [
+    "创作工作台",
+    "Preparation studio"
+  ],
+  "preparationTitle": [
+    "把构想写成故事",
+    "Shape your story"
+  ],
+  "generationModel": [
+    "生成模型",
+    "Generation model"
+  ],
+  "generationResults": [
+    "候选与任务结果",
+    "Candidates and task results"
+  ],
+  "candidateWorkflow": [
+    "生成候选 → 复核内容 → 采纳为正式卡片",
+    "Generate candidates → Review → Adopt as saved cards"
+  ],
+  "resultsEmpty": [
+    "生成后，候选、任务进度和具体错误会显示在这里。",
+    "Candidates, task progress and any error details will appear here after generation."
+  ],
+  "phaseHint.P0": [
+    "固定生成四张全书方向卡：作品定位、阅读体验、叙事风格、作者要求。说明你的想法和偏好，未确定的内容可以留白。",
+    "Generate four book direction cards: positioning, reading experience, narrative style and author requirements. Keep open questions undecided."
+  ],
+  "phaseHint.P1": [
+    "固定生成五张全书故事卡：核心构想、推进机制、主线走向、成长关系、支线布局。只规划粗略方向，具体卷章稍后细化。",
+    "Generate five book story cards: premise, engine, mainline, growth and relationships, and subplots. Plan broad directions; refine volumes and chapters later."
+  ],
+  "phaseHint.P2": [
+    "描述本卷需要的人物、登场位置和人物关系；候选对应本卷开始前的角色状态。",
+    "Describe the characters, entrances and relationships needed in this volume. Candidates reflect their state before the volume starts."
+  ],
+  "phaseHint.P3": [
+    "生成世界规则、势力、地点、资源与历史的世界书条目；人物档案和关系在 P2 准备。",
+    "Create worldbook entries for rules, factions, places, resources and history. Prepare characters and relationships in P2."
+  ],
+  "phaseHint.P4": [
+    "固定生成一张当前卷卷纲卡，结合前卷实际结尾与本卷角色状态，规划冲突、转折和结局。",
+    "Generate exactly one outline for the current volume, using the previous actual ending and current cast."
+  ],
+  "phaseHint.P5": [
+    "按每15章一个单元拆分当前卷，固定生成每卷章数÷15张单元卡，安排阶段目标、关键事件与节奏。",
+    "Generate chapter count ÷ 15 unit cards for this volume, with goals, key events and pacing for each 15-chapter unit."
+  ],
+  "phaseHint.P6": [
+    "按 P5 单元逐批生成同等数量的单元章节卡；每张完整包含本单元15章的具体设定，完成后统一审阅采纳。",
+    "Generate one chapter collection per P5 unit, in durable batches. Each contains detailed plans for all 15 chapters. Review and adopt when complete."
+  ],
+  "insufficientRoles": [
+    "来源材料不足，不会复制人物或伪造证据",
+    "Insufficient source material; people and evidence will not be fabricated"
+  ],
+  "continueDraft": [
+    "接着片段续写",
+    "Continue this fragment"
+  ],
+  "plotCandidates": [
+    "关键情节候选",
+    "Plot candidates"
+  ],
+  "plotStatus": [
+    "情节分类",
+    "Plot classification"
+  ],
+  "plotStatus.background": [
+    "背景",
+    "Background"
+  ],
+  "plotStatus.material": [
+    "参考素材",
+    "Reference material"
+  ],
+  "plotStatus.planned": [
+    "加入本卷计划",
+    "Add to this volume's plans"
+  ],
+  "adoptPlot": [
+    "保存情节分类",
+    "Save plot classification"
+  ],
+  "operationFailed": [
+    "操作失败，请重试",
+    "Operation failed; please retry"
+  ],
+  "searchTruncated": [
+    "已显示前100项，请缩小搜索范围",
+    "Showing the first 100 results; refine your search"
+  ],
+  "volume": [
+    "当前卷",
+    "Current volume"
+  ],
+  "global": [
+    "全书设定",
+    "Whole work"
+  ],
+  "jobHistory": [
+    "已保存任务与候选",
+    "Saved jobs and candidates"
+  ],
+  "readingSettings": [
+    "排版与阅读偏好",
+    "Reading preferences"
+  ],
+  "fontSize": [
+    "字号",
+    "Font size"
+  ],
+  "lineHeight": [
+    "行距",
+    "Line height"
+  ],
+  "fontFamily": [
+    "字体",
+    "Font family"
+  ],
+  "serif": [
+    "宋体 / 衬线",
+    "Serif"
+  ],
+  "sans": [
+    "无衬线",
+    "Sans serif"
+  ],
+  "unsaved": [
+    "有修改，正在等待自动保存",
+    "Edits waiting for autosave"
+  ],
+  "draftSaved": [
+    "草稿已保存或没有新修改",
+    "Draft saved or unchanged"
+  ],
+  "improveCandidates": [
+    "复核并改进",
+    "Review and improve"
+  ],
+  "resumeCurrentContext": [
+    "复核后使用当前设定恢复",
+    "Resume with current settings"
+  ],
+  "intentional": [
+    "作者确认：有意安排",
+    "Intentional exception"
+  ],
+  "falsePositive": [
+    "作者确认：误报",
+    "False positive"
+  ],
+  "extractedFacts": [
+    "待采纳的事实与原文证据",
+    "Provisional facts and source quotes"
+  ],
+  "model": [
+    "生成模型",
+    "Model"
+  ],
+  "preset": [
+    "生成预设",
+    "Preset"
+  ],
+  "sessionApi": [
+    "沿用会话 API",
+    "Session API"
+  ],
+  "defaultBinding": [
+    "使用当前任务绑定",
+    "Use task binding"
+  ],
+  "editCard": [
+    "编辑设定卡",
+    "Edit card"
+  ],
+  "newCard": [
+    "新增卡片",
+    "New card"
+  ],
+  "staleCard": [
+    "卡片已在其他位置修改。当前编辑仍保留，请刷新后合并。",
+    "This card changed elsewhere. Your edits are retained; reload and merge."
+  ],
+  "title": [
+    "卡片名称",
+    "Card title"
+  ],
+  "parent": [
+    "世界树父节点",
+    "Parent node"
+  ],
+  "treeRoot": [
+    "世界树根节点",
+    "Tree root"
+  ],
+  "associatedVolumes": [
+    "角色关联卷",
+    "Associated volumes"
+  ],
+  "cardContent": [
+    "设定内容（自由 Markdown）",
+    "Card content (Markdown)"
+  ],
+  "saveCard": [
+    "保存并同步卡片",
+    "Save shared card"
+  ],
+  "task": [
+    "生成任务",
+    "Generation task"
+  ],
+  "pause": [
+    "写完当前章后暂停",
+    "Pause after chapter"
+  ],
+  "stop": [
+    "立即停止并保留片段",
+    "Stop and keep partial"
+  ],
+  "resume": [
+    "从未完成处恢复",
+    "Resume unfinished"
+  ],
+  "needsReview": [
+    "需要复核",
+    "Review needed"
+  ],
+  "editDraft": [
+    "载入编辑器修改",
+    "Load draft into editor"
+  ],
+  "adoptThrough": [
+    "采纳至此章的连续前缀",
+    "Adopt through this chapter"
+  ],
+  "provisional": [
+    "本批草稿与临时状态在采纳前不会写入正式记忆。",
+    "Batch drafts remain provisional until adopted."
+  ],
+  "adopted": [
+    "已采纳",
+    "Adopted"
+  ],
+  "adoptCard": [
+    "采纳这张卡",
+    "Adopt this card"
+  ],
+  "rawCandidate": [
+    "查看与编辑完整候选",
+    "Inspect and edit candidate"
+  ],
+  "saveCandidate": [
+    "保存候选修改",
+    "Save candidate edits"
+  ],
+  "reparseCandidate": [
+    "重新解析保留结果",
+    "Parse retained result again"
+  ],
+  "staleCandidate": [
+    "候选回复已更新。你的未保存修改已保留，请核对后重新编辑。",
+    "The candidate reply has changed. Your unsaved edits are preserved; review before editing again."
+  ],
+  "reloadCandidate": [
+    "放弃修改，加载最新回复",
+    "Discard edits and load latest reply"
+  ],
+  "adoptAllCards": [
+    "采纳其余候选卡片",
+    "Adopt remaining cards"
+  ],
+  "contextReview": [
+    "模型、预设、世界书与预算详情",
+    "Model, preset, worldbook and budget"
+  ],
+  "openSettings": [
+    "打开作品设定",
+    "Open work settings"
+  ],
+  "openProse": [
+    "开始本卷正文",
+    "Write this volume"
+  ],
+  "preparationHint": [
+    "从创作方向到章节规划，逐步生成、审阅并保存你的故事。",
+    "Generate, review and save each part of your story, from the first idea to chapter plans."
+  ],
+  "phases": [
+    "准备阶段",
+    "Preparation stages"
+  ],
+  "P0": [
+    "创作方向",
+    "Direction"
+  ],
+  "P1": [
+    "故事构想与主线",
+    "Concept and main story"
+  ],
+  "P2": [
+    "本卷角色准备",
+    "Prepare this volume’s cast"
+  ],
+  "P3": [
+    "世界条目",
+    "World entries"
+  ],
+  "P4": [
+    "本卷卷纲",
+    "Volume outline"
+  ],
+  "P5": [
+    "单元规划",
+    "Units"
+  ],
+  "P6": [
+    "单元章节卡",
+    "Unit chapter cards"
+  ],
+  "chapterRange": [
+    "本轮细化的章节范围",
+    "Chapters to refine"
+  ],
+  "instructions": [
+    "本轮创作要求",
+    "Writing instructions"
+  ],
+  "generatePreparation": [
+    "AI 生成准备候选",
+    "Generate preparation candidates"
+  ],
+  "createUnits": [
+    "建立每15章的单元与章节卡结构",
+    "Create 15-chapter unit structure"
+  ],
+  "savedCards": [
+    "已保存的设定卡",
+    "Saved cards"
+  ],
+  "searchCards": [
+    "搜索设定卡",
+    "Search cards"
+  ],
+  "structure": [
+    "调整作品规模",
+    "Work structure"
+  ],
+  "volumeCount": [
+    "卷数（默认8卷）",
+    "Volumes (default 8)"
+  ],
+  "chapterCount": [
+    "当前卷计划章数",
+    "Planned chapters in volume"
+  ],
+  "saveStructure": [
+    "保存结构",
+    "Save structure"
+  ],
+  "cardType": [
+    "卡片类型",
+    "Card type"
+  ],
+  "legacyOutline": [
+    "卷纲目录、章节排序与旧大纲资料",
+    "Outline directory, ordering and legacy plans"
+  ],
+  "importRoles": [
+    "导入角色",
+    "Import characters"
+  ],
+  "characterWithWorldbook": ["同时导入世界书", "Also import worldbook"],
+  "characterNoWorldbook": ["此角色卡没有附带世界书。", "This character card has no embedded worldbook."],
+  "characterWorldbookEntries": ["个世界书条目", "worldbook entries"],
+  "characterWorldbookSaved": ["世界书已保存到外部世界书 · 条目", "Worldbook saved to external library · entries"],
+  "characterWorldbookHint": ["勾选后保存到当前项目的外部世界书，保留原始条目及扩展字段；已有同一世界书会直接复用。", "Save to this project's external worldbook library, preserving original entries and extensions. Reuse an already imported copy."],
+  "characterImportHeading": ["确认来源与改编方式", "Choose source and adaptation"],
+  "characterImportSource": ["选择角色来源", "Choose a character source"],
+  "characterImportConvert": ["转换为项目角色", "Convert to project characters"],
+  "characterImportReview": ["编辑与采纳候选", "Edit and adopt candidates"],
+  "characterImportInstructions": ["本次改编要求", "Adaptation instructions"],
+  "characterImportInstructionsHint": ["可指定角色在当前故事中的身份、与已有角色的关系，以及需要保留或调整的细节……", "Describe their role in this story, relationships, and details to preserve or adapt…"],
+  "characterSourcesFailed": ["无法读取已导入角色来源，请重新打开弹窗。", "Could not load character sources. Reopen this dialog."],
+  "characterVolumeUnavailable": ["本卷角色资料暂时无法读取，请重试。", "Character data for this volume could not be loaded. Please retry."],
+  "characterReload": ["重新加载本卷", "Reload this volume"],
+  "source": [
+    "酒馆角色卡来源",
+    "Tavern card source"
+  ],
+  "chooseSource": [
+    "选择已导入的 JSON / PNG 来源",
+    "Choose imported JSON / PNG"
+  ],
+  "importMode": [
+    "角色提取方式",
+    "Character import mode"
+  ],
+  "adapt": [
+    "允许改编和补充配角",
+    "Extract and adapt"
+  ],
+  "extract": [
+    "只提取来源已有角色",
+    "Extract existing people only"
+  ],
+  "roleCount": [
+    "目标项目角色卡数量",
+    "Project character count"
+  ],
+  "userMap": [
+    "将 {{user}} 映射为项目角色",
+    "Map {{user}} to a project character"
+  ],
+  "importRoleHint": [
+    "保留原件，人物与相关关键情节生成可编辑候选。新增人物标记为改编；备用开场保留为分支，情节素材不会冒充正文事实。",
+    "Keep the original. Review people and shared plot material before adoption. Added people are attributed as adaptations; alternative openings remain branches."
+  ],
+  "extractRoles": [
+    "生成项目角色候选",
+    "Generate project characters"
+  ],
+  "characterAdvanced": [
+    "人物详情、状态、画像与旧角色资料",
+    "Character details and legacy tools"
+  ],
+  "worldTree": [
+    "小说世界树与设定卡",
+    "World tree and cards"
+  ],
+  "searchProse": [
+    "检索正文",
+    "Search prose"
+  ],
+  "search": [
+    "搜索",
+    "Search"
+  ],
+  "chapterDirectory": [
+    "卷内计划章节目录",
+    "Planned chapter directory"
+  ],
+  "unit": [
+    "单元",
+    "Unit"
+  ],
+  "planned": [
+    "计划中",
+    "Planned"
+  ],
+  "chapter": [
+    "章节",
+    "Chapter"
+  ],
+  "needsReviewHint": [
+    "前文或相关草稿已修改。本章原文保留，需要复核连续性后再采纳修订。",
+    "Earlier text changed. This chapter is retained and needs a continuity review."
+  ],
+  "proseText": [
+    "小说正文",
+    "Novel prose"
+  ],
+  "visibleCharacters": [
+    "可见非空白字符",
+    "visible non-whitespace characters"
+  ],
+  "saveDraft": [
+    "保存草稿",
+    "Save draft"
+  ],
+  "adoptProse": [
+    "采纳当前正文",
+    "Adopt prose"
+  ],
+  "versions": [
+    "正文版本",
+    "Prose versions"
+  ],
+  "modifySelection": [
+    "AI 改写选段",
+    "AI revise selection"
+  ],
+  "rewriteChapter": [
+    "生成本章修订候选",
+    "Generate chapter revision"
+  ],
+  "cardNumber": [
+    "卷内章节 / 单元编号",
+    "Chapter / unit number"
+  ],
+  "volumeRolePlan": [
+    "当前卷角色计划（准备意图）",
+    "Character plan for this volume"
+  ],
+  "export": [
+    "导出正文",
+    "Export prose"
+  ],
+  "exportFormat": [
+    "导出格式",
+    "Export format"
+  ],
+  "exportScope": [
+    "导出范围",
+    "Export scope"
+  ],
+  "export.work": [
+    "全书",
+    "Whole work"
+  ],
+  "export.volume": [
+    "当前卷",
+    "Current volume"
+  ],
+  "export.range": [
+    "章节范围",
+    "Chapter range"
+  ],
+  "throughChapter": [
+    "导出至第几章",
+    "Export through chapter"
+  ],
+  "startChapter": [
+    "起始章",
+    "Starting chapter"
+  ],
+  "batchCount": [
+    "连续生成章数",
+    "Chapters per batch"
+  ],
+  "proseWordUnit": [
+    "字",
+    "words"
+  ],
+  "targetLength": [
+    "每章目标字数",
+    "Target length per chapter"
+  ],
+  "generateBatch": [
+    "开始连续生成",
+    "Start sequential batch"
+  ],
+  "batchHint": [
+    "逐章生成并按所选轮数自动修订；仅缺少完整正文时暂停。切屏不会停止任务。",
+    "Generate and revise each chapter using the chosen rounds. Pause only for missing complete prose. Switching screens keeps the task running."
+  ],
+  "state.running": [
+    "生成中",
+    "Generating"
+  ],
+  "state.completed": [
+    "已完成",
+    "Completed"
+  ],
+  "state.failed": [
+    "失败，内容已保留",
+    "Failed, content retained"
+  ],
+  "state.paused": [
+    "已暂停",
+    "Paused"
+  ],
+  "state.interrupted": [
+    "已中断，可恢复",
+    "Interrupted, resumable"
+  ],
+  "state.pending": [
+    "等待生成",
+    "Pending"
+  ],
+  "state.incomplete": [
+    "未完成，片段已保留",
+    "Incomplete, partial retained"
+  ],
+  "state.review-pending": [
+    "正文已保存，等待检查",
+    "Prose saved, awaiting review"
+  ],
+  "workOverview": [
+    "全书与分卷进度",
+    "Work and volume progress"
+  ],
+  "projectManagement": [
+    "作品创建、切换与管理",
+    "Create, switch and manage works"
+  ],
+  "prepareVolume": [
+    "准备本卷",
+    "Prepare volume"
+  ],
+  "recover": [
+    "恢复本章采纳事务",
+    "Recover chapter adoption"
+  ],
+  "finishDraft": [
+    "作者确认草稿已补完",
+    "Mark author-finished draft complete"
+  ],
+  "reloadCard": [
+    "重新读取卡片（替换当前编辑缓冲）",
+    "Reload card (replace editor buffer)"
+  ],
+  "recheck": [
+    "校验改进本章",
+    "Check and improve chapter"
+  ],
+  "continueWriting": [
+    "继续写作",
+    "Continue writing"
+  ],
+  "nextVolume": [
+    "准备下一卷",
+    "Prepare next volume"
+  ],
+  "linkCharacter": [
+    "关联已有角色并追加来源补充",
+    "Link existing character and append source details"
+  ],
+  "createCharacter": [
+    "创建项目角色（同名时需关联）",
+    "Create project character (link duplicate names)"
+  ],
+  "supplement": [
+    "只补齐缺少的人物",
+    "Supplement missing people only"
+  ],
+  "settingSuggestions": [
+    "正文中的新设定建议（可新增、关联或忽略）",
+    "New setting suggestions (create, link or ignore)"
+  ],
+  "linkSetting": [
+    "关联已有资料",
+    "Link existing setting"
+  ],
+  "actualState": [
+    "按章节查看实际状态",
+    "Actual state at chapter"
+  ],
+  "noFacts": [
+    "此时点还没有带正文证据的状态记录",
+    "No quoted state facts at this chapter"
+  ],
+  "searchKind.adopted": [
+    "已采纳正文",
+    "Adopted prose"
+  ],
+  "searchKind.draft": [
+    "手写草稿",
+    "Manual draft"
+  ],
+  "searchKind.candidate": [
+    "AI候选",
+    "AI candidate"
+  ],
+  "syncWorld": [
+    "同步世界书条目（可重试失败）",
+    "Sync worldbook entry (retry failures)"
+  ],
+  "assistantMessage": [
+    "创作助手",
+    "Writing assistant"
+  ],
+  "discussionHistory": [
+    "本阶段讨论记录",
+    "Preparation discussion history"
+  ],
+  "authorMessage": [
+    "作者",
+    "Author"
+  ],
+  "knowledgePoint": [
+    "纳入正文上下文的起点（可选）",
+    "First chapter allowed in prose context (optional)"
+  ],
+  "availableChapter": [
+    "起始章（0表示按首次归属卷）",
+    "First chapter (0 uses first associated volume)"
+  ],
+  "origin.extracted": [
+    "原卡提取",
+    "Extracted from source"
+  ],
+  "type.volume-outline": [
+    "本卷卷纲",
+    "Volume outline"
+  ],
+  "origin.generated": [
+    "生成候选",
+    "Generated candidate"
+  ],
+  "origin.adapted": [
+    "改编或新增",
+    "Adapted or added"
+  ],
+  "type.story": [
+    "故事构想与主线卡",
+    "Story and mainline"
+  ],
+  "type.unit": [
+    "单元卡",
+    "Unit plan"
+  ],
+  "type.chapter": [
+    "章节卡",
+    "Chapter plan"
+  ],
+  "type.plot-material": [
+    "情节素材卡",
+    "Plot material"
+  ],
+  "type.setting": [
+    "自由设定卡",
+    "Freeform setting"
+  ],
+  "type.direction": [
+    "全书方向卡",
+    "Book direction"
+  ],
+  "draft": [
+    "草稿",
+    "Draft"
+  ],
+  "actualPreviousEnding": [
+    "上一卷已采纳的实际结尾",
+    "Adopted ending of the previous volume"
+  ],
+  "preparationImpact": [
+    "前文正式版本已修订，请核对本卷计划及衔接",
+    "Earlier adopted prose was revised. Review the current volume plan and continuity."
+  ],
+  "impactReviewHint": [
+    "先查看修订来源，逐阶段检查已保存资料与衔接；全部核对后再完成整卷复核。正文和卡片会保留原件。",
+    "Review the revised sources and each saved preparation stage before completing the volume review. Original prose and cards are preserved."
+  ],
+  "impactSources": [
+    "查看本次修订来源",
+    "View revised sources"
+  ],
+  "impactReviewed": [
+    "已核对",
+    "Reviewed"
+  ],
+  "impactPending": [
+    "待核对",
+    "Awaiting review"
+  ],
+  "impactRepairFirst": [
+    "先修复资料",
+    "Repair sources first"
+  ],
+  "impactRemoved": [
+    "已从本卷资料中移除",
+    "Removed from this volume’s preparation"
+  ],
+  "impactRepairHint": [
+    "这一阶段有缺卡、来源变化或未完成的保存确认。先查看并修复资料，再确认其与修订正文一致。",
+    "This stage has missing cards, changed sources, or incomplete saving. Repair and complete the stage before acknowledging its relevance."
+  ],
+  "impactViewPhase": [
+    "查看该阶段资料",
+    "View this stage’s cards"
+  ],
+  "impactReviewPhase": [
+    "确认该阶段与修订仍一致",
+    "Confirm this stage still fits the revision"
+  ],
+  "localStudio": [
+    "LOCAL STUDIO · 本机绘图",
+    "LOCAL STUDIO"
+  ],
+  "machineSettings": [
+    "本机共享配置",
+    "Machine preferences"
+  ],
+  "comfyTitle": [
+    "ComfyUI 立绘工作室",
+    "ComfyUI portrait studio"
+  ],
+  "comfyHint": [
+    "在这台电脑上启动 ComfyUI，填写地址并测试连接。标准工作流适用于 SD / SDXL Checkpoint；其他模型请配置自定义 API 工作流。保存后，各作品的角色编辑窗都可使用。",
+    "Start ComfyUI on this computer, enter its address and test the connection. The standard workflow supports SD / SDXL checkpoints; use a custom API workflow for other models. Saved preferences are shared across works."
+  ],
+  "comfyURL": [
+    "本机服务地址",
+    "Local server address"
+  ],
+  "comfyTest": [
+    "测试连接 / 读取模型",
+    "Test connection / load models"
+  ],
+  "comfyCheckpoint": [
+    "Checkpoint 模型",
+    "Checkpoint model"
+  ],
+  "comfyChooseModel": [
+    "测试连接后选择模型，或填写完整文件名",
+    "Test to select a model, or enter its filename"
+  ],
+  "comfywidth": [
+    "宽度",
+    "Width"
+  ],
+  "comfyheight": [
+    "高度",
+    "Height"
+  ],
+  "comfysteps": [
+    "采样步数",
+    "Sampling steps"
+  ],
+  "comfycfg": [
+    "CFG 引导系数",
+    "CFG scale"
+  ],
+  "comfyNegative": [
+    "负向提示词",
+    "Negative prompt"
+  ],
+  "comfyAdvanced": [
+    "高级 · 自定义 API 工作流",
+    "Advanced · custom API workflow"
+  ],
+  "comfyWorkflow": [
+    "API 工作流 JSON（留空使用标准工作流）",
+    "API workflow JSON (leave blank for the standard workflow)"
+  ],
+  "comfyWorkflowHint": [
+    "粘贴 ComfyUI 导出的 API 格式 JSON。在正向提示词节点中用 {{prompt}} 表示角色提示词，可用 {{negative}} 和 {{seed}} 替换负向提示词和种子；须包含 SaveImage 节点。自定义工作流的尺寸和采样参数使用 JSON 中的设置。",
+    "Paste an API-format export from ComfyUI. Use {{prompt}} in the positive text node, and optionally {{negative}} and {{seed}}. Include a SaveImage node. Custom workflows use the dimensions and sampling settings in their JSON."
+  ],
+  "comfySave": [
+    "保存本机配置",
+    "Save machine preferences"
+  ],
+  "comfySaved": [
+    "本机配置已保存，可在角色编辑窗生成立绘。",
+    "Preferences saved. Generate portraits from a character editor."
+  ],
+  "comfyConnected": [
+    "连接成功，模型列表已更新。",
+    "Connected. Model list refreshed."
+  ],
+  "comfyOpenSettings": [
+    "配置 ComfyUI",
+    "Configure ComfyUI"
+  ],
+  "loading": [
+    "正在加载…",
+    "Loading…"
+  ],
+  "portraitEmpty": [
+    "等待一张角色立绘",
+    "A portrait awaits"
+  ],
+  "portraitTitle": [
+    "角色立绘",
+    "Character portrait"
+  ],
+  "portraitPrompt": [
+    "立绘提示词（建议使用模型熟悉的语言）",
+    "Portrait prompt (use a language your model supports)"
+  ],
+  "portraitNegative": [
+    "负向提示词（仅本次立绘）",
+    "Negative prompt (this portrait only)"
+  ],
+  "portraitNegativeHint": [
+    "默认沿用设置屏的负向提示词，可为本角色调整；自定义 API 工作流的负向节点须使用 {{negative}} 才能接收。",
+    "Starts with the negative prompt from Settings and can be edited for this character. Custom API workflows must use {{negative}} in the negative node to receive it."
+  ],
+  "portraitAI": [
+    "AI 立绘提示词",
+    "AI portrait prompts"
+  ],
+  "portraitAIHint": [
+    "结合当前卷角色表单生成；沿用上方选择的语言模型与预设。候选确认后才应用，不会自动出图。",
+    "Generate from this volume's character form using the language model and preset selected above. Review and apply the candidate before rendering."
+  ],
+  "portraitArtInstructions": [
+    "画面要求（画风、姿态、构图、背景）",
+    "Art direction (style, pose, composition, background)"
+  ],
+  "portraitAIGenerate": [
+    "AI 生成立绘提示词",
+    "Generate portrait prompts"
+  ],
+  "portraitAIPolish": [
+    "AI 润色立绘提示词",
+    "Polish portrait prompts"
+  ],
+  "portraitAIApply": [
+    "应用正向与负向提示词",
+    "Apply positive and negative prompts"
+  ],
+  "portraitAIStale": [
+    "角色资料、提示词或画面要求已变化。请基于当前内容重新生成或润色，避免覆盖最新编辑。",
+    "The character, prompts, or art direction have changed. Generate or polish again to preserve your latest edits."
+  ],
+  "portraitAIInterrupted": [
+    "提示词任务已停止，原始回复已保留。",
+    "Prompt generation stopped. The raw response was retained."
+  ],
+  "portraitHint": [
+    "描述外貌、服装、姿态与画风。点击生成会先保存当前角色资料，再调用已保存的本机配置；成功后立绘会自动保存并显示在角色卡上。",
+    "Describe appearance, clothing, pose and style. Generation saves the character first, uses the saved local configuration, then stores and displays the portrait on the card."
+  ],
+  "portraitGenerate": [
+    "保存并生成立绘",
+    "Save and generate portrait"
+  ],
+  "portraitGenerating": [
+    "正在生成立绘…",
+    "Generating portrait…"
+  ],
+  "portraitStop": [
+    "停止等待",
+    "Stop waiting"
+  ],
+  "portraitReady": [
+    "立绘已生成并保存。",
+    "Portrait generated and saved."
+  ],
+  "characterLibrary": [
+    "CHARACTER LIBRARY · 角色档案",
+    "CHARACTER LIBRARY"
+  ],
+  "characterTitle": [
+    "角色档案",
+    "Character dossiers"
+  ],
+  "characterHint": [
+    "按卷查看完整人物资料，保留每个阶段的状态与立绘。",
+    "Browse complete character snapshots and portraits by volume."
+  ],
+  "characterDossier": [
+    "角色档案",
+    "Character dossier"
+  ],
+  "characterIntroduction": [
+    "角色介绍",
+    "Introduction"
+  ],
+  "characterEdit": [
+    "编辑角色",
+    "Edit character"
+  ],
+  "characterView": [
+    "查看档案 →",
+    "View dossier →"
+  ],
+  "characterNoIntro": [
+    "还没有角色介绍，进入编辑窗补充吧。",
+    "Add an introduction in the editor."
+  ],
+  "characterEmpty": [
+    "角色档案还是空的。新建角色，或从下方导入酒馆角色卡。",
+    "Your library is empty. Create a character or import a Tavern card below."
+  ],
+  "characterNoMatch": [
+    "没有找到匹配的角色。",
+    "No characters match your search."
+  ],
+  "close": [
+    "关闭",
+    "Close"
+  ],
+  "confirmPreparation": [
+    "完成整卷影响复核",
+    "Complete this volume’s impact review"
+  ],
+  "volumeCardHint": [
+    "让人物随故事成长。每一卷，保存开卷前的完整人物档案。",
+    "Let characters grow with the story. Keep a complete starting snapshot for every volume."
+  ],
+  "firstVolume": [
+    "第一卷",
+    "Volume 1"
+  ],
+  "volumeNavigation": [
+    "卷目录",
+    "Volumes"
+  ],
+  "volumeCharacters": [
+    "本卷人物",
+    "Characters in this volume"
+  ],
+  "volumeStart": [
+    "开卷前的人物状态",
+    "State before this volume begins"
+  ],
+  "completeSnapshot": [
+    "完整人物档案",
+    "Complete character snapshot"
+  ],
+  "confirmed": [
+    "已确认",
+    "Confirmed"
+  ],
+  "emptyVolumeTitle": [
+    "这一卷的人物，尚待登场",
+    "This volume is waiting for its cast"
+  ],
+  "emptyVolumeHint": [
+    "新增人物，导入酒馆角色卡，或从前卷继承完整资料。",
+    "Create a character, import a Tavern card, or inherit the previous volume’s state."
+  ],
+  "characterSearchHint": [
+    "搜索姓名、身份或资料",
+    "Search name, identity, or details"
+  ],
+  "cardFilter": [
+    "卡片状态",
+    "Card status"
+  ],
+  "filter.all": [
+    "全部状态",
+    "All statuses"
+  ],
+  "filter.draft": [
+    "草稿",
+    "Draft"
+  ],
+  "filter.candidate": [
+    "候选",
+    "Candidate"
+  ],
+  "filter.confirmed": [
+    "已确认",
+    "Confirmed"
+  ],
+  "filter.review": [
+    "需复核",
+    "Needs review"
+  ],
+  "cardStatus.draft": [
+    "草稿",
+    "Draft"
+  ],
+  "cardStatus.candidate": [
+    "待确认",
+    "Candidate"
+  ],
+  "cardStatus.confirmed": [
+    "已确认",
+    "Confirmed"
+  ],
+  "identityGroup": [
+    "身份与背景",
+    "Identity and background"
+  ],
+  "appearanceGroup": [
+    "形象与内心",
+    "Appearance and personality"
+  ],
+  "stateGroup": [
+    "能力与当前状态",
+    "Abilities and current state"
+  ],
+  "plansGroup": [
+    "本卷计划与作者备注",
+    "Volume plans and author notes"
+  ],
+  "onePerLine": [
+    "每行一项，未知可留空",
+    "One item per line; leave unknown values empty"
+  ],
+  "existingIdentity": [
+    "人物身份",
+    "Character identity"
+  ],
+  "unknown": [
+    "未确定",
+    "Unknown"
+  ],
+  "unknownAllowed": [
+    "未知资料可以留空。确认后保留快照版本。",
+    "Unknown details may stay empty. Confirmation preserves a snapshot."
+  ],
+  "relationTarget": [
+    "关系对象",
+    "Related character"
+  ],
+  "relationDescription": [
+    "关系描述",
+    "Relationship description"
+  ],
+  "removeRelation": [
+    "移除关系",
+    "Remove relationship"
+  ],
+  "addRelation": [
+    "添加关系",
+    "Add relationship"
+  ],
+  "customValue": [
+    "自定义资料",
+    "Custom detail"
+  ],
+  "customName": [
+    "输入字段名称后按 Enter 添加",
+    "Type a field name and press Enter"
+  ],
+  "authorSecrets": [
+    "作者掌握的秘密",
+    "Author secrets"
+  ],
+  "authorNotes": [
+    "作者备注",
+    "Author notes"
+  ],
+  "revisionMode": [
+    "修改生效方式",
+    "Revision timing"
+  ],
+  "chooseRevision": [
+    "请选择修改方式",
+    "Choose revision timing"
+  ],
+  "historicalRevision": [
+    "追溯修订并复核后文",
+    "Historical correction; review later dependencies"
+  ],
+  "aiSelect": [
+    "AI 选中",
+    "Select for AI"
+  ],
+  "aiForm": [
+    "AI 共创表单",
+    "AI form assistance"
+  ],
+  "aiFormHint": [
+    "生成完整构思，或勾选字段进行补全、润色。结果先预览，再应用。",
+    "Generate a concept or select fields to complete or polish. Preview before applying."
+  ],
+  "aiGenerate": [
+    "生成角色表单",
+    "Generate character form"
+  ],
+  "aiComplete": [
+    "补全选中字段",
+    "Complete selected fields"
+  ],
+  "aiPolish": [
+    "润色选中字段",
+    "Polish selected fields"
+  ],
+  "aiCandidate": [
+    "AI 候选对照",
+    "Compare AI candidate"
+  ],
+  "aiCandidateStale": [
+    "角色卡版本或生效章节已变化。请基于当前表单重新生成候选。",
+    "The character card version or effective chapter has changed. Generate a new candidate from the current form."
+  ],
+  "aiCandidateHint": [
+    "左侧为当前输入，右侧为候选。应用只修改候选中的字段；若继续编辑，请先核对差异。",
+    "Current input is on the left; candidate on the right. Only returned fields will change. Review differences if you edited meanwhile."
+  ],
+  "applyCandidate": [
+    "应用候选到表单",
+    "Apply candidate to form"
+  ],
+  "discardCandidate": [
+    "放弃候选",
+    "Discard candidate"
+  ],
+  "aiApplied": [
+    "候选已应用，请检查并保存。",
+    "Candidate applied. Review and save."
+  ],
+  "confirmSnapshot": [
+    "保存并确认角色卡",
+    "Save and confirm snapshot"
+  ],
+  "otherVolumeCards": [
+    "分卷角色卡",
+    "Cards by volume"
+  ],
+  "effectiveFrom": [
+    "生效章节",
+    "Effective chapter"
+  ],
+  "characterNeedsReview": [
+    "资料依据需要复核，原版本已保留。",
+    "The source needs review. The previous version is preserved."
+  ],
+  "actualExit": [
+    "确认实际退场与回归",
+    "Confirm actual exit or return"
+  ],
+  "exitNeedsReview": [
+    "退场依据已变化或缺少版本记录。请核实对应正文，并在创作备忘的人物出入记录中重新确认。",
+    "The exit source changed or has no recorded version. Review the source prose and confirm it again under Exits and returns in Creative notes."
+  ],
+  "exitHint": [
+    "只记录已确认的实际退场。未来计划请写在本卷计划中。",
+    "Record only an actual confirmed exit. Keep future intentions in volume plans."
+  ],
+  "confirmExit": [
+    "确认实际退场",
+    "Confirm actual exit"
+  ],
+  "confirmReturn": [
+    "确认回归生效点",
+    "Confirm return point"
+  ],
+  "inheritHint": [
+    "确认前卷收尾后，AI依据有效记忆与前两单元正文更新本卷角色状态。查看原文依据、核对缺口，再确认保存；新人物使用新增角色卡。",
+    "After confirming the previous ending, AI updates profiles using valid memories and the previous two units’ prose. Review evidence and gaps before saving; use New character for new arrivals."
+  ],
+  "inheritanceTasks": [
+    "角色继承任务",
+    "Character inheritance tasks"
+  ],
+  "inheritanceEvidence": [
+    "查看实际变化的原文依据",
+    "View source evidence for actual changes"
+  ],
+  "inheritanceReview": [
+    "保存前需要核对",
+    "Review before saving"
+  ],
+  "inheritanceConfirmGap": [
+    "已核对这些依据缺口，确认候选的卷初状态",
+    "I reviewed these gaps and confirm this starting profile"
+  ],
+  "inheritanceRaw": [
+    "查看已保留的模型返回",
+    "View retained model response"
+  ],
+  "inheritanceCancel": [
+    "取消此角色继承",
+    "Cancel this inheritance task"
+  ],
+  "inheritanceRetry": [
+    "重新核对并生成",
+    "Recheck and regenerate"
+  ],
+  "inheritanceDiscard": [
+    "放弃此继承候选",
+    "Discard this inheritance proposal"
+  ],
+  "inheritCharacters": [
+    "准备本卷角色卡",
+    "Prepare volume cards"
+  ],
+  "rebuildCharacters": [
+    "重新整理候选",
+    "Rebuild proposals"
+  ],
+  "viewVolumeCharacters": [
+    "查看本卷角色",
+    "View this volume’s cards"
+  ],
+  "newVolumeSnapshot": [
+    "本卷尚无角色卡",
+    "No card in this volume yet"
+  ],
+  "pendingChanges": [
+    "以下变化仍有歧义，尚未自动写入资料。",
+    "These changes are ambiguous and have not been applied."
+  ],
+  "confirmUnresolved": [
+    "已核对：这些项保留原值或未知，其他变化可以确认",
+    "Reviewed: keep these values unchanged or unknown; confirm other changes"
+  ],
+  "migrateCharacters": [
+    "旧角色资料迁移",
+    "Migrate legacy character data"
+  ],
+  "migrateHint": [
+    "先预览人物关联。原件会备份；缺少历史依据的卷卡保留为草稿。",
+    "Preview identity mapping first. Originals are backed up; cards without historical evidence stay drafts."
+  ],
+  "migratePreview": [
+    "预览迁移",
+    "Preview migration"
+  ],
+  "migrateConfirm": [
+    "按此映射迁移并保留原件",
+    "Migrate with this mapping and preserve originals"
+  ],
+  "importTargetHint": [
+    "本次导入目标卷已固定。浏览其他卷不会改变本次候选的归属。",
+    "This import’s target volume is fixed. Browsing another volume does not move its candidates."
+  ],
+  "closeVolume": [
+    "结算本卷人物状态",
+    "Close volume and settle character state"
+  ],
+  "closeVolumeHint": [
+    "以当前已采纳章节作为本卷实际结束点。确认后可准备下一卷角色。",
+    "Use the current adopted chapter as the actual ending. Then prepare the next volume’s cast."
+  ],
+  "closedVolume": [
+    "本卷已结算",
+    "Volume settled"
+  ],
+  "unclosedVolume": [
+    "本卷尚未结算",
+    "Volume not yet settled"
+  ],
+  "characterField.name": [
+    "姓名",
+    "Name"
+  ],
+  "characterField.aliases": [
+    "别名",
+    "Aliases"
+  ],
+  "characterField.identity": [
+    "身份与背景",
+    "Identity and background"
+  ],
+  "characterField.appearance": [
+    "外貌与衣着",
+    "Appearance and clothing"
+  ],
+  "characterField.personality": [
+    "性格与习惯",
+    "Personality and habits"
+  ],
+  "characterField.motivation": [
+    "动机与信念",
+    "Motivation and beliefs"
+  ],
+  "characterField.abilities": [
+    "能力",
+    "Abilities"
+  ],
+  "characterField.resources": [
+    "装备与资源",
+    "Equipment and resources"
+  ],
+  "characterField.relationships": [
+    "人物关系",
+    "Relationships"
+  ],
+  "characterField.pastEvents": [
+    "既往经历",
+    "Past events"
+  ],
+  "characterField.currentCondition": [
+    "当前状态",
+    "Current condition"
+  ],
+  "characterField.knowledge": [
+    "角色已知信息",
+    "What the character knows"
+  ],
+  "characterField.customFields": [
+    "自定义资料",
+    "Custom details"
+  ],
+  "compareImportFields": [
+    "比较并选择导入字段",
+    "Compare and select imported fields"
+  ],
+  "reusePortrait": [
+    "沿用这张立绘",
+    "Reuse this portrait"
+  ],
+  "confirmCharacterFacts": [
+    "确认人物事实",
+    "Confirm character facts"
+  ],
+  "confirmCharacterFactsHint": [
+    "核对原句、人物身份与字段。无法确认的项可排除，原记录仍保留。",
+    "Check quotes, identities, and fields. Exclude uncertain items while preserving their source records."
+  ],
+  "useCharacterFact": [
+    "将此项作为确认变化",
+    "Use this item as a confirmed change"
+  ],
+  "stateField": [
+    "状态字段",
+    "State field"
+  ],
+  "changeOperation": [
+    "变化方式",
+    "Change operation"
+  ],
+  "change.set": [
+    "更新为此值",
+    "Set value"
+  ],
+  "change.add": [
+    "增加",
+    "Add"
+  ],
+  "change.remove": [
+    "移除",
+    "Remove"
+  ],
+  "restoreMigrationPreview": [
+    "预览恢复旧角色资料",
+    "Preview restoring legacy data"
+  ],
+  "restoreMigrationHint": [
+    "恢复前会归档这些新版资料，包括迁移后的作者修改，再恢复原角色文件。",
+    "Archive these new cards, including subsequent author edits, before restoring the originals."
+  ],
+  "restoreMigration": [
+    "归档新版修改并恢复原件",
+    "Archive new edits and restore originals"
+  ],
+  "newCharacterCard": [
+    "新增角色卡",
+    "New character card"
+  ],
+  "inheritRoster": [
+    "本卷登场名单",
+    "Cast for this volume"
+  ],
+  "includeExited": [
+    "包含已退场人物（返场准备）",
+    "Include exited characters for a return"
+  ],
+  "removeCustomField": [
+    "删除此字段",
+    "Remove this field"
+  ],
+  "relevantCharacters": [
+    "本批涉及人物",
+    "Characters in this batch"
+  ],
+  "relevantCharactersHint": [
+    "不勾选时按章节计划自动选择；没有明确人物引用时使用本章有效人物。",
+    "Leave empty to use the chapter plan; without explicit references, use the effective roster."
+  ],
+  "blueprintPlan": [
+    "本阶段的全部卡片",
+    "All cards for this stage"
+  ],
+  "blueprintHint": [
+    "每种用途一张；独立生成新的完整候选，审阅采纳后更新正式卡。润色只处理已保存卡片。",
+    "One card per purpose. Generate a complete independent proposal, then review and adopt. Polishing refines only saved cards."
+  ],
+  "blueprintSaved": [
+    "基础卡已保存",
+    "Base cards saved"
+  ],
+  "blueprintReady": [
+    "已保存",
+    "Saved"
+  ],
+  "blueprintPending": [
+    "待生成与确认",
+    "Awaiting generation and approval"
+  ],
+  "blueprintTarget": [
+    "采纳到哪张全书卡",
+    "Target book card"
+  ],
+  "blueprintAutoTarget": [
+    "按用途自动更新／新建",
+    "Update or create by purpose"
+  ],
+  "blueprintPolish": [
+    "润色已保存卡片",
+    "Polish saved cards"
+  ],
+  "blueprintTitle.positioning": [
+    "作品定位卡",
+    "Book positioning"
+  ],
+  "blueprintHint.positioning": [
+    "题材、目标读者、预计规模、作品特色与一句话定位",
+    "Genre, readers, scale, distinctive qualities and a one-sentence premise"
+  ],
+  "blueprintTitle.experience": [
+    "核心阅读体验卡",
+    "Reading experience"
+  ],
+  "blueprintHint.experience": [
+    "主要吸引力、核心情绪、持续阅读动力与主题议题",
+    "Core appeal, emotions, reading motivation and thematic questions"
+  ],
+  "blueprintTitle.style": [
+    "叙事风格卡",
+    "Narrative style"
+  ],
+  "blueprintHint.style": [
+    "叙述视角、语言特点、描写与对话倾向、节奏与整体氛围",
+    "Viewpoint, language, description, dialogue, pacing and atmosphere"
+  ],
+  "blueprintTitle.boundaries": [
+    "作者要求与创作边界卡",
+    "Author requirements"
+  ],
+  "blueprintHint.boundaries": [
+    "必须保留的想法、不希望出现的内容、可发挥范围与待定问题",
+    "Ideas to preserve, unwanted content, creative freedom and open questions"
+  ],
+  "blueprintTitle.premise": [
+    "故事核心构想卡",
+    "Story premise"
+  ],
+  "blueprintHint.premise": [
+    "故事前提、开局处境、人物初步身份、目标、阻力与独特之处",
+    "Opening situation, core characters, goals, obstacles and distinctiveness"
+  ],
+  "blueprintTitle.engine": [
+    "故事推进机制卡",
+    "Story engine"
+  ],
+  "blueprintHint.engine": [
+    "冲突来源、持续行动的原因、行动与后果的联系、局面变化与升级",
+    "Conflict sources, sustained action, consequences and escalation"
+  ],
+  "blueprintTitle.mainline": [
+    "全书主线走向卡",
+    "Main story direction"
+  ],
+  "blueprintHint.mainline": [
+    "开局方向、重要发展阶段、可能的转折、结局方向与待定部分",
+    "Opening, broad stages, possible turns, ending direction and open questions"
+  ],
+  "blueprintTitle.growth": [
+    "人物成长与关系方向卡",
+    "Growth and relationships"
+  ],
+  "blueprintHint.growth": [
+    "成长议题、价值观变化、重要关系倾向与需要事件检验的选择",
+    "Growth questions, values, relationships and choices to test through events"
+  ],
+  "blueprintTitle.subplots": [
+    "支线布局卡",
+    "Subplot layout"
+  ],
+  "blueprintHint.subplots": [
+    "支线主题、涉及人物、与主线的联系、展开及收束方向；没有明确支线时记录待定与留白",
+    "Themes, people, links to the main story, development and resolution; keep undefined threads open"
+  ],
+  "blueprintFixed": [
+    "本阶段固定全书卡牌",
+    "Fixed book cards for this stage"
+  ],
+  "blueprintCompare": [
+    "对照当前已保存内容",
+    "Compare with the saved card"
+  ],
+  "blueprintLegacy": [
+    "这是旧版任务，原候选继续保留；新生成的 P0/P1 使用固定用途卡牌。",
+    "This is a legacy task. Its candidates are preserved; new P0/P1 tasks use fixed card purposes."
+  ],
+  "volumeCard.profile": [
+    "本卷角色卡",
+    "Volume character card"
+  ],
+  "volumeCard.overview": [
+    "人物概况",
+    "Profile"
+  ],
+  "volumeCard.personality": [
+    "性格与目标",
+    "Personality and goals"
+  ],
+  "volumeCard.condition": [
+    "能力与处境",
+    "Abilities and situation"
+  ],
+  "volumeCard.background": [
+    "关系与经历",
+    "Relationships and background"
+  ],
+  "volumeCard.beforeVolume": [
+    "本卷开始前的完整状态",
+    "Complete state before this volume"
+  ],
+  "volumeCard.beforeEntry": [
+    "标注章节生效的完整资料",
+    "Complete profile effective at the stated chapter"
+  ],
+  "volumeCard.snapshotHint": [
+    "这一卷使用独立角色卡。正文里的发展会作为下一卷角色卡的准备依据。",
+    "This volume uses its own character card. Developments in adopted prose inform the next volume card."
+  ],
+  "volumeCard.entryHint": [
+    "保存这一生效点前的资料，供本卷后续创作使用；新增角色使用首次登场章。",
+    "Stores the profile before the effective point for this volume. New arrivals use their debut chapter."
+  ],
+  "volumeCard.manageCast": [
+    "编辑登场与退场",
+    "Edit entry and exit"
+  ],
+  "volumeCard.lifecycle": [
+    "退场与回归",
+    "Exit and return"
+  ],
+  "volumeCard.lifecycleHint": [
+    "实际退场按已确认正文登记；下一卷默认不再生成这个人物的卡。回归时先建立对应卷卡，再在这里确认。",
+    "Record actual exits against confirmed prose. Future volumes omit exited characters by default. Create the return volume card before confirming a return here."
+  ],
+  "volumeCard.exitChapter": [
+    "实际退场章",
+    "Actual exit chapter"
+  ],
+  "volumeCard.castSaved": [
+    "人物出入安排已保存",
+    "Entry and exit saved"
+  ],
+  "volumeCard.reviewExit": [
+    "定位待复核退场",
+    "Select exit for review"
+  ],
+  "volumeCard.returnHint": [
+    "回归需要晚于退场的本卷角色卡；已经回归的人物无需重复登记。",
+    "Returning requires a card that takes effect after the exit. Already returned characters need no duplicate registration."
+  ],
+  "volumeCard.saveForLifecycle": [
+    "保存这张卷卡后，可登记人物退场或回归。",
+    "Save this card before recording an exit or return."
+  ],
+  "volumeCard.candidateTitle": [
+    "本卷角色卡候选",
+    "Volume card proposal"
+  ],
+  "volumeCard.candidateHint": [
+    "由已确认的前卷角色资料和正文整理，确认后保存为本卷独立卡片。",
+    "Prepared from confirmed earlier profiles and prose. Confirm to save an independent card for this volume."
+  ],
+  "volumeCard.castHint": [
+    "勾选本卷登场人物。未勾选者仍保留其他卷卡，本卷不强制准备卡片，也不加入正文生成名单。",
+    "Choose who appears in this volume. Others retain their earlier cards without needing a card or entering the generation cast here."
+  ],
+  "volumeCard.saveCast": [
+    "保存本卷登场名单",
+    "Save volume cast"
+  ],
+  "volumeCard.saveCastFirst": [
+    "名单尚未保存。先保存，再准备本卷角色卡。",
+    "Save the cast before preparing volume cards."
+  ],
+  "volumeCard.closureHint": [
+    "确认前卷最后一章已采纳正文作为收尾，才能准备本卷人物状态。",
+    "Confirm the last adopted chapter as the previous ending before preparing this volume’s profiles."
+  ],
+  "volumeCard.closePrevious": [
+    "确认前卷收尾",
+    "Confirm previous ending"
+  ],
+  "volumeCard.editHint": [
+    "这张卡描述卷初或首次登场前的状态，生效点保持固定。本卷已写正文后的设定纠错需选择追溯修订；正常成长通过正文承接到下一卷。登场人物在本卷准备区的名单中统一选择。",
+    "This card describes the volume start or first entry, with a fixed effective point. Corrections after prose require a retrospective revision. Ordinary development carries into the next volume through prose. Select the cast in the volume preparation list."
+  ],
+  "volumeCard.optionalNotes": [
+    "可选作者说明",
+    "Optional author notes"
+  ],
+  "volumeCard.optionalHint": [
+    "保留已有计划、秘密和备注，可按需编辑；这些内容不参与正文事实结算。",
+    "Existing plans, secrets and notes remain editable. They do not enter prose fact settlement."
+  ],
+  "volumeCard.inCast": [
+    "本卷登场",
+    "Appears in this volume"
+  ],
+  "volumeCard.notInCast": [
+    "本卷不登场",
+    "Absent from this volume"
+  ],
+  "characterFacts": [
+    "正文事实确认",
+    "Confirm prose facts"
+  ],
+  "characterFactsHint": [
+    "确认已采纳正文中的人物事实，供连续性检查和下一卷完整角色卡使用；不会把本卷卡改成变化记录。",
+    "Confirm character facts from adopted prose for continuity and the next volume card. This does not turn the current card into a change log."
+  ],
+  "volumeCard.castChanged": [
+    "本卷登场名单已调整，原候选已保留。请按当前名单重新生成，再查看并采纳。",
+    "The volume cast changed. The original proposal is retained; regenerate for the current cast before adoption."
+  ],
+  "cancelGeneration": [
+    "取消生成",
+    "Cancel generation"
+  ],
+  "generationSummary": [
+    "本轮生成说明",
+    "Generation summary"
+  ],
+  "generatingUnits": [
+    "正在生成单元",
+    "Generating units"
+  ],
+  "unitProgressHint": [
+    "每张单元卡包含完整15章；完成单元会保留。",
+    "Each unit contains 15 chapter plans. Completed units are retained."
+  ],
+  "editor.entryChapter": [
+    "首次登场章节",
+    "First entry chapter"
+  ],
+  "generateAlternative": [
+    "AI 重新构思一套",
+    "AI: create another proposal"
+  ],
+  "p0RegenerationHint": [
+    "每次从空白独立生成一套新候选；润色只完善本阶段已保存的卡片，没有已保存卡片时不可用。审阅采纳后才更新正式卡片。",
+    "Each generation starts a new proposal from scratch. Polishing refines only saved cards and is unavailable when none exist. Review and adopt to update saved cards."
+  ],
+  "pendingAdoption": [
+    "新候选待审阅与采纳",
+    "New candidates await review and adoption"
+  ],
+  "candidatesNotSaved": [
+    "生成结果尚未写入正式卡片。请在候选区查看详情，点击“采纳这张卡”或“采纳全部卡片”；采纳成功后，下方已保存区域才会更新。",
+    "Generation has not updated saved cards. Review the candidates and adopt one or all; the saved library updates after successful adoption."
+  ],
+  "savedFormalHint": [
+    "这里展示已保存的正式卡片；重新生成只产生候选，采纳后才更新。",
+    "These are saved cards. Regeneration creates candidates; adoption updates the saved library."
+  ],
+  "reviewCandidates": [
+    "查看并采纳新候选",
+    "Review and adopt new candidates"
+  ],
+  "loreLibrary": [
+    "外部资料库",
+    "External library"
+  ],
+  "loreSearchBooks": [
+    "搜索世界书",
+    "Search worldbooks"
+  ],
+  "loreAllBooks": [
+    "全部",
+    "All"
+  ],
+  "loreEnabledBooks": [
+    "本项目已启用",
+    "Enabled for project"
+  ],
+  "loreEnableProject": [
+    "在本项目启用",
+    "Enable for this project"
+  ],
+  "loreEnabled": [
+    "项目已启用",
+    "Project enabled"
+  ],
+  "loreNoBooks": [
+    "导入一本世界书，开始整理外部资料。",
+    "Import a worldbook to start your library."
+  ],
+  "loreImportNotEnabled": [
+    "导入只加入书库。勾选「在本项目启用」后，生成时才会使用这本书。",
+    "Import adds books to the library. Enable a book for this project to use it during generation."
+  ],
+  "loreNewBookHint": [
+    "创建独立世界书，再添加可触发的条目。",
+    "Create a separate book and add triggerable entries."
+  ],
+  "loreCopySuffix": [
+    "副本",
+    "copy"
+  ],
+  "loreEntryFilter": [
+    "条目类型",
+    "Entry filter"
+  ],
+  "loreEntrySort": [
+    "排序",
+    "Sort"
+  ],
+  "loreFilter.all": [
+    "全部条目",
+    "All entries"
+  ],
+  "loreFilter.enabled": [
+    "已启用",
+    "Enabled"
+  ],
+  "loreFilter.disabled": [
+    "已停用",
+    "Disabled"
+  ],
+  "loreFilter.constant": [
+    "常驻条目",
+    "Constant entries"
+  ],
+  "loreSort.source": [
+    "书内顺序",
+    "Book order"
+  ],
+  "loreSort.priority": [
+    "优先级",
+    "Priority"
+  ],
+  "loreSort.name": [
+    "名称",
+    "Name"
+  ],
+  "loreSelectEntry": [
+    "选择条目",
+    "Select entry"
+  ],
+  "loreMode.disabled": [
+    "已停用",
+    "Disabled"
+  ],
+  "loreMode.constant": [
+    "常驻",
+    "Constant"
+  ],
+  "loreMode.vector": [
+    "向量",
+    "Vector"
+  ],
+  "loreMode.keyword": [
+    "关键词",
+    "Keyword"
+  ],
+  "loreNoKeywords": [
+    "未设置关键词",
+    "No keywords"
+  ],
+  "loreEnableEntry": [
+    "启用",
+    "Enable"
+  ],
+  "loreDisableEntry": [
+    "停用",
+    "Disable"
+  ],
+  "loreEntryStateSaved": [
+    "条目启用状态已保存",
+    "Entry state saved"
+  ],
+  "loreManagerTitle": [
+    "管理可复用的世界书",
+    "Manage reusable worldbooks"
+  ],
+  "loreManagerHint": [
+    "导入多本资料书，选择项目要使用的书，逐条调整触发规则与内容。",
+    "Import multiple books, enable the ones your project needs, and edit content and activation rules."
+  ],
+  "loreImportedBooks": [
+    "已入库",
+    "Imported"
+  ],
+  "loreCurrentBook": [
+    "当前世界书",
+    "Current worldbook"
+  ],
+  "lorePickBook": [
+    "选择一本世界书",
+    "Select a worldbook"
+  ],
+  "loreStored": [
+    "仅保存在书库",
+    "Stored in library"
+  ],
+  "loreBookActions": [
+    "书籍操作",
+    "Book actions"
+  ],
+  "loreInherit": [
+    "沿用全局设置",
+    "Inherit global settings"
+  ],
+  "loreYes": [
+    "开启",
+    "On"
+  ],
+  "loreNo": [
+    "关闭",
+    "Off"
+  ],
+  "loreUnspecified": [
+    "未指定",
+    "Unspecified"
+  ],
+  "loreCharacter.names": [
+    "角色头像文件名（每行一个）",
+    "Avatar filenames (one per line)"
+  ],
+  "loreCharacter.tags": [
+    "角色标签（每行一个）",
+    "Character tags (one per line)"
+  ],
+  "loreCharacter.exclude": [
+    "排除匹配的角色",
+    "Exclude matching characters"
+  ],
+  "loreCharacter.hint": [
+    "沿用酒馆的角色过滤格式，名字填写头像文件名，不是角色显示名称。留空则不限制。",
+    "Tavern character filters use avatar filenames, not display names. Leave empty for no restriction."
+  ],
+  "loreTriggersHint": [
+    "留空表示不限制生成类型。",
+    "Leave empty to allow any generation type."
+  ],
+  "loreKeywordHint": [
+    "每行一个词；支持 /表达式/flags 正则。",
+    "One keyword per line; /pattern/flags regex is supported."
+  ],
+  "loreVectorHint": [
+    "保留向量检索设置；是否可触发取决于运行环境的向量检索能力。",
+    "Preserves vector settings; activation depends on the runtime vector search capability."
+  ],
+  "loreFileSize": [
+    "文件不能为空，且每本不超过 8 MiB。",
+    "Each file must be nonempty and no larger than 8 MiB."
+  ],
+  "loreChooseFiles": [
+    "选择世界书文件",
+    "Choose worldbook files"
+  ],
+  "loreFileHint": [
+    "可一次选择多本 JSON 世界书 · 先预览，再确认导入",
+    "Select multiple JSON books · Preview before importing"
+  ],
+  "loreImportStatus.loading": [
+    "正在检查",
+    "Checking"
+  ],
+  "loreImportStatus.ready": [
+    "可导入",
+    "Ready"
+  ],
+  "loreImportStatus.error": [
+    "需要处理",
+    "Needs attention"
+  ],
+  "loreImportStatus.saved": [
+    "已导入",
+    "Imported"
+  ],
+  "loreRemoveFile": [
+    "移除此文件",
+    "Remove file"
+  ],
+  "loreImportReady": [
+    "导入已通过检查的文件",
+    "Import ready files"
+  ],
+  "loreEditEntry": [
+    "编辑条目",
+    "Edit entry"
+  ],
+  "loreReadEntry": [
+    "阅读条目",
+    "Read entry"
+  ],
+  "loreCompatibility": [
+    "格式与兼容情况",
+    "Format and compatibility"
+  ],
+  "scaleLocked": [
+    "作品规模已锁定",
+    "Book scale is locked"
+  ],
+  "scaleConfirm": [
+    "确认作品规模并锁定",
+    "Confirm and lock book scale"
+  ],
+  "scaleConfirmHint": [
+    "默认8卷，每卷120章。章数向上取整到15的倍数；确认后不可更改。",
+    "Default: 8 volumes, 120 chapters each. Chapter counts round up to multiples of 15 and are locked after confirmation."
+  ],
+  "scaleMigrationHint": [
+    "旧作品保留各卷实际章数，请逐卷确认异常值。不会移动或覆盖正文原件。",
+    "Existing volumes retain their chapter counts. Confirm invalid values individually; original prose is preserved."
+  ],
+  "workflowLocked": [
+    "当前步骤尚未解锁",
+    "This step is locked"
+  ],
+  "workflowRoute": [
+    "解锁路径",
+    "Unlock path"
+  ],
+  "phaseGateHint": [
+    "保存并完成前一阶段后继续；后续卷须等待前一卷正文与单元记忆完成。",
+    "Save and finish the previous step. Later volumes require the previous volume’s prose and unit memories."
+  ],
+  "proseGateHint": [
+    "完成本卷创作准备并保存所有规划卡后，才能开始写正文。",
+    "Finish this volume’s preparation and save all planning cards before generating prose."
+  ],
+  "completePhase": [
+    "本阶段已准备完成",
+    "Finish this stage"
+  ],
+  "discardCandidates": [
+    "放弃本批未保存候选",
+    "Discard unsaved candidates"
+  ],
+  "skipPhase": [
+    "无需新增，确认跳过本阶段",
+    "No new cards needed; skip this stage"
+  ],
+  "saved": [
+    "已保存",
+    "Saved"
+  ],
+  "pending": [
+    "待完成",
+    "Pending"
+  ],
+  "unitMemories": [
+    "已完成单元的记忆卡",
+    "Completed unit memories"
+  ],
+  "unitMemoryHint": [
+    "每个单元15章全部采纳后自动生成。记忆卡用于后续生成；正文修订后需要复核或重新生成，实际注入内容不超过1000字。",
+    "Generated automatically after adopting all 15 chapters. Memories support future generation and require review after prose revisions. Injected content is limited to 1,000 characters."
+  ],
+  "memoryValid": [
+    "有效记忆",
+    "Valid memory"
+  ],
+  "memoryMissing": [
+    "记忆待生成或复核",
+    "Memory pending generation or review"
+  ],
+  "memorySourceReview": [
+    "本单元15章已正式采纳。请核对实际正文后修复记忆；保存会检查正文来源是否仍一致。",
+    "All 15 chapters are adopted. Review the actual prose before repairing this memory; saving verifies that its sources are unchanged."
+  ],
+  "newWorkAIAudit": [
+    "本次书名与想法生成详情",
+    "Title and idea generation details"
+  ],
+  "bindingScope.project": [
+    "全书启用",
+    "Project binding"
+  ],
+  "bindingScope.volume": [
+    "本卷绑定",
+    "Volume binding"
+  ],
+  "bindingScope.character": [
+    "角色绑定",
+    "Character binding"
+  ],
+  "bindingScope.task": [
+    "本次选择",
+    "Task selection"
+  ],
+  "bindingScope.session": [
+    "会话绑定",
+    "Session binding"
+  ],
+  "bindingScope.persona": [
+    "身份绑定",
+    "Persona binding"
+  ],
+  "memorySourceIncomplete": [
+    "本单元正文尚未完整采纳、原件缺失或需要复核。来源修复后才能生成或保存有效记忆。",
+    "This unit has incomplete, missing, or unreviewed prose. Repair its sources before generating or saving a valid memory."
+  ],
+  "memoryLengthIncludesHeading": [
+    "标题也计入注入长度",
+    "The injected heading also counts toward the limit"
+  ],
+  "regenerateMemory": [
+    "重新生成单元记忆",
+    "Regenerate unit memory"
+  ],
+  "auditBeforeSend": [
+    "发送前检查",
+    "Before sending"
+  ],
+  "auditPreviewHint": [
+    "此处显示本次实际编译的消息与预算。发送时使用这份结果；修改要求或资料后需要重新预览。",
+    "Inspect the compiled messages and budget. Sending reuses this result; changed instructions or sources require a new preview."
+  ],
+  "auditPreviewDetails": [
+    "请求详情与提示词",
+    "Request details and prompt"
+  ],
+  "auditSendPrepared": [
+    "按此预览发送生成",
+    "Send this prepared request"
+  ],
+  "previewBatch": [
+    "预览正文生成请求",
+    "Preview prose request"
+  ],
+  "auditBudget": [
+    "请求预算与实际用量",
+    "Budget and actual usage"
+  ],
+  "auditEstimated": [
+    "发送前估算",
+    "Estimated before sending"
+  ],
+  "auditInput": [
+    "估算输入 token",
+    "Estimated input tokens"
+  ],
+  "auditOutputReserve": [
+    "输出预留 token",
+    "Reserved output tokens"
+  ],
+  "auditContextLimit": [
+    "上下文上限 token",
+    "Context limit tokens"
+  ],
+  "auditEstimateHint": [
+    "输入为发送前估算；服务返回的实际 token 单独显示。",
+    "Input is estimated before sending; actual provider usage is shown separately."
+  ],
+  "auditActualInput": [
+    "实际输入 token",
+    "Actual input tokens"
+  ],
+  "auditActualOutput": [
+    "实际输出 token",
+    "Actual output tokens"
+  ],
+  "auditCacheHit": [
+    "缓存命中 token",
+    "Cached input tokens"
+  ],
+  "auditCacheMiss": [
+    "未缓存输入 token",
+    "Uncached input tokens"
+  ],
+  "auditCacheRate": [
+    "实际缓存命中率",
+    "Actual cache hit rate"
+  ],
+  "auditCacheHint": [
+    "未缓存输入只表示本次请求中没有复用的部分；命中率大于 0% 即表示已命中缓存。",
+    "Uncached input is only the portion that was not reused; a hit rate above 0% means the cache was used."
+  ],
+  "auditUnavailable": [
+    "服务未返回",
+    "Not returned by provider"
+  ],
+  "auditConfiguration": [
+    "模型、预设与世界书",
+    "Model, preset and worldbooks"
+  ],
+  "auditModel": [
+    "模型",
+    "Model"
+  ],
+  "auditConnection": [
+    "连接",
+    "Connection"
+  ],
+  "auditPresetRevision": [
+    "预设版本",
+    "Preset revision"
+  ],
+  "auditSnapshot": [
+    "资料快照",
+    "Source snapshot"
+  ],
+  "auditConfig": [
+    "配置快照",
+    "Configuration snapshot"
+  ],
+  "auditTaskContract": [
+    "任务合同",
+    "Task contract"
+  ],
+  "auditWorldbooks": [
+    "外部世界书",
+    "External worldbooks"
+  ],
+  "auditActivated": [
+    "激活条目",
+    "Activated entries"
+  ],
+  "auditExcluded": [
+    "排除资料",
+    "Excluded sources"
+  ],
+  "auditPlacement": [
+    "注入策略",
+    "Placement strategy"
+  ],
+  "auditModelParameters": [
+    "模型参数详情",
+    "Model parameter details"
+  ],
+  "auditContextBlocks": [
+    "提示词组成与来源",
+    "Prompt blocks and sources"
+  ],
+  "auditStable": [
+    "稳定内容",
+    "Stable content"
+  ],
+  "auditDynamic": [
+    "动态内容",
+    "Dynamic content"
+  ],
+  "auditCharacters": [
+    "字",
+    "characters"
+  ],
+  "auditSources": [
+    "来源",
+    "sources"
+  ],
+  "auditFirstChange": [
+    "与上次请求相比，首次变化发生在此处。",
+    "The first change from the previous request occurs here."
+  ],
+  "auditPromptText": [
+    "查看实际发送内容",
+    "View actual message content"
+  ],
+  "auditContextGap": [
+    "存在上下文缺口",
+    "Context gaps detected"
+  ],
+  "auditSubrequests": [
+    "逐单元请求预算",
+    "Per-unit request budgets"
+  ],
+  "auditTaskSummary": [
+    "本次任务与作者要求",
+    "Task and author instructions"
+  ],
+  "auditTaskType": [
+    "任务类型",
+    "Task type"
+  ],
+  "auditTarget": [
+    "目标范围",
+    "Target range"
+  ],
+  "auditMode": [
+    "生成模式",
+    "Generation mode"
+  ],
+  "auditCount": [
+    "卡片或章节数量",
+    "Card or chapter count"
+  ],
+  "auditLength": [
+    "目标长度",
+    "Target length"
+  ],
+  "auditDefaultInstructions": [
+    "依照已保存资料创作",
+    "Create from saved material"
+  ],
+  "auditNoExternalBooks": [
+    "本项目未启用外部世界书",
+    "No external worldbooks enabled for this project"
+  ],
+  "auditPartialUsage": [
+    "部分请求没有返回用量，无法确定完整实际消耗。",
+    "Some requests returned no usage; the complete actual usage is unavailable."
+  ],
+  "auditUsagePending": [
+    "等待服务返回",
+    "Awaiting provider usage"
+  ],
+  "auditUsageInProgress": [
+    "请求仍在生成，用量统计尚未完成。",
+    "Generation is in progress; usage statistics are not final."
+  ],
+  "auditRequests": [
+    "请求",
+    "requests"
+  ],
+  "auditBudgetBlocked": [
+    "必要资料超过当前模型预算。查看各区块占用，并调整模型配置后重新预览；本次请求尚未发送。",
+    "Required context exceeds the model budget. Inspect block usage and adjust model settings before previewing again; this request has not been sent."
+  ],
+  "cancel": [
+    "取消",
+    "Cancel"
+  ],
+  "volumes": [
+    "卷",
+    "volumes"
+  ],
+  "scaleDetails": [
+    "查看各卷篇幅",
+    "View volume scales"
+  ],
+  "taskType.preparation": [
+    "准备卡片",
+    "Preparation cards"
+  ],
+  "taskType.prose": [
+    "正文创作",
+    "Prose"
+  ],
+  "taskType.review": [
+    "正文复核",
+    "Prose review"
+  ],
+  "taskType.unit-memory": [
+    "单元记忆",
+    "Unit memory"
+  ],
+  "taskType.character-form": [
+    "角色表单",
+    "Character form"
+  ],
+  "taskType.portrait-prompt": [
+    "立绘提示词",
+    "Portrait prompt"
+  ],
+  "generationMode.generate": [
+    "独立生成",
+    "Independent generation"
+  ],
+  "generationMode.polish": [
+    "润色已保存资料",
+    "Polish saved material"
+  ],
+  "generationMode.extract": [
+    "提取来源",
+    "Extract source"
+  ],
+  "generationMode.adapt": [
+    "改编新增",
+    "Adapt and add"
+  ],
+  "generationMode.continue": [
+    "续写",
+    "Continue"
+  ],
+  "viewVolumeText": [
+    "查看本卷正文",
+    "View volume prose"
+  ],
+  "auditContextUsage": [
+    "预计上下文占用",
+    "Estimated context usage"
+  ],
+  "auditActualAfterResponse": [
+    "实际用量与缓存命中数据会在模型返回后显示。",
+    "Actual usage and cache statistics will appear after the model responds."
+  ],
+  "newScaleTitle": [
+    "作品篇幅",
+    "Book length"
+  ],
+  "newScaleHint": [
+    "章节数自动向上取整为15的倍数。创建时确认并锁定篇幅，之后只读。",
+    "Chapter counts round up to a multiple of 15. Creation confirms and locks this scale."
+  ],
+  "newScaleInvalid": [
+    "卷数须为1–99的整数，每卷章数须为1–1995。",
+    "Use 1–99 whole volumes and 1–1995 chapters per volume."
+  ],
+  "newScaleWillLock": [
+    "创建后锁定",
+    "Locked after creation"
+  ],
+  "unitsPerVolume": [
+    "单元/卷",
+    "units per volume"
+  ],
+  "viewProse": [
+    "查看本卷正文",
+    "View this volume"
+  ],
+  "conflictTitle": [
+    "已保存资料需要整理",
+    "Saved material needs repair"
+  ],
+  "conflictHint": [
+    "重复或越界资料会阻止完成判定。请打开下方卡片核对、修正或删除多余资料；原件会保留到你明确操作。",
+    "Duplicate or out-of-range material prevents completion. Inspect the saved cards and explicitly repair or remove extra material."
+  ],
+  "conflictIdentity": [
+    "卡片身份重复",
+    "Duplicate card identity"
+  ],
+  "conflictPurpose": [
+    "同一用途保存了多张卡",
+    "Multiple cards for one purpose"
+  ],
+  "conflictOutline": [
+    "本卷有多张卷纲",
+    "Multiple volume outlines"
+  ],
+  "conflictUnit": [
+    "单元编号重复",
+    "Duplicate unit number"
+  ],
+  "conflictUnitRange": [
+    "单元编号超出本卷范围",
+    "Unit number outside this volume"
+  ],
+  "conflictChapterRange": [
+    "正式正文章号超出本卷范围",
+    "Adopted chapter outside this volume"
+  ],
+  "phaseReviewTitle": [
+    "上游资料已变化",
+    "Prerequisites changed"
+  ],
+  "phaseReviewHint": [
+    "先查看上游与本阶段卡片，再编辑不适用的内容；已核对且仍然适用的卡片可明确确认。确认不会采纳未保存候选。",
+    "Review prerequisite changes and saved cards, edit anything that no longer applies, then confirm relevance. This does not adopt unsaved candidates."
+  ],
+  "phaseReviewConfirm": [
+    "确认本阶段资料仍适用",
+    "Confirm saved cards still apply"
+  ],
+  "blueprintPurpose": [
+    "卡片用途",
+    "Card purpose"
+  ],
+  "characterCoverageTitle": [
+    "本卷角色资料待补齐",
+    "Volume character profiles need attention"
+  ],
+  "characterCoverageHint": [
+    "在下方继承并确认仍在场角色的卷卡；本卷不登场的人物请在登场名单中明确取消。处理完这些角色后才能完成P2。",
+    "Prepare and confirm profiles below for returning characters, or explicitly exclude absent characters from this volume’s cast before completing P2."
+  ],
+  "characterCoverage.CHARACTER_CARD_MISSING": [
+    "缺少本卷角色卡",
+    "Missing volume profile"
+  ],
+  "characterCoverage.CHARACTER_CARD_UNCONFIRMED": [
+    "角色卡尚未确认或原件缺失",
+    "Profile is unconfirmed or its original is missing"
+  ],
+  "characterCoverage.CHARACTER_CARD_DUPLICATE": [
+    "同一角色存在多张本卷卡，请修复重复",
+    "Duplicate volume profiles need repair"
+  ],
+  "characterCoverage.CHARACTER_CARD_STALE": [
+    "角色依据已变化，请复核",
+    "Profile sources changed; review required"
+  ],
+  "characterCoverage.CHARACTER_START_CARD_MISSING": [
+    "仍在场角色需要卷初状态卡",
+    "Returning character needs a volume-start profile"
+  ],
+  "characterCoverage.CHARACTER_LIFECYCLE_STALE": [
+    "实际退场依据已变化，请复核登场范围",
+    "Exit evidence changed; review the character’s presence"
+  ],
+  "blueprintChoosePurpose": [
+    "请选择用途；旧卡可暂不关联",
+    "Choose a purpose; legacy cards may stay unassigned"
+  ],
+  "studioCompleted": [
+    "阶段已完成",
+    "Stages complete"
+  ],
+  "studioCurrent": [
+    "当前阶段",
+    "CURRENT STAGE"
+  ],
+  "studioLocked": [
+    "待解锁",
+    "Locked"
+  ],
+  "studioModelHint": [
+    "沿用默认，可按需调整",
+    "Defaults apply · customize as needed"
+  ],
+  "studioReady": [
+    "等待你的下一个构想",
+    "Ready for your next idea"
+  ],
+  "studioModelCustom": [
+    "使用自选模型或预设",
+    "Custom model or preset selected"
+  ],
+  "resultsShown": [
+    "显示",
+    "Showing"
+  ],
+  "clearFilters": [
+    "清空筛选",
+    "Clear filters"
+  ],
+  "noMatchingCards": [
+    "没有找到匹配的设定",
+    "No matching settings"
+  ],
+  "settingsEmptyTitle": [
+    "为故事留下一张设定卡",
+    "Create the first setting card"
+  ],
+  "settingsEmptyHint": [
+    "把作品的定位、故事构想与规划保存在这里，随时查阅和调整。",
+    "Keep the direction, story ideas and plans here to review and refine."
+  ],
+  "filterEmptyHint": [
+    "试试其他关键词，或清空筛选查看全部内容。",
+    "Try another keyword or clear the filters to see everything."
+  ],
+  "proseWorkspace": [
+    "写作与修订",
+    "WRITE & REVISE"
+  ],
+  "proseFocus": ["专注写作", "Focus writing"],
+  "exitProseFocus": ["退出专注", "Exit focus"],
+  "proseInstructionsHint": ["写下本次的叙事视角、情节推进和特别要求……", "Describe the viewpoint, plot progression and any special requirements…"],
+  "proseStudio": [
+    "正文工作台",
+    "Prose workspace"
+  ],
+  "proseStudioHint": [
+    "选择章节开始写作，在同一处完成编辑、生成、复核和采纳。",
+    "Choose a chapter to write, generate, review and adopt in one workspace."
+  ],
+  "proseSearchHint": [
+    "搜索正文或草稿中的内容",
+    "Search prose or draft content"
+  ],
+  "proseNoPlans": [
+    "当前卷还没有已规划的章节。",
+    "This volume has no planned chapters yet."
+  ],
+  "proseUntitled": [
+    "未命名章节",
+    "Untitled chapter"
+  ],
+  "prosePlaceholder": [
+    "写下这一章的开头，或使用写作助手生成草稿。",
+    "Start writing this chapter, or generate a draft with the writing assistant."
+  ],
+  "writingAssistant": [
+    "写作助手",
+    "WRITING ASSISTANT"
+  ],
+  "writingControls": [
+    "本次创作",
+    "Writing controls"
+  ],
+  "generateChapters": [
+    "生成新章节",
+    "Generate chapters"
+  ],
+  "scopeEmpty": [
+    "暂无可选内容",
+    "Nothing to select"
+  ],
+  "batchRange": [
+    "调整生成范围与篇幅",
+    "Adjust range and length"
+  ],
+  "reviseChapter": [
+    "修订当前章节",
+    "Revise this chapter"
+  ],
+  "validationSettings": [
+    "正文设置",
+    "Prose settings"
+  ],
+  "proseSettingsValidation": ["正文校验", "Validation"],
+  "proseExportTitle": ["正文导出", "Export prose"],
+  "proseExportHint": ["把正文合并为一个文件，按卷号、章号依次排列。导出不改变作品内容。", "Combine prose into one file, ordered by volume and chapter."],
+  "proseExportScope": ["导出范围", "Export scope"],
+  "proseExportScope.work": ["全书正文", "Entire work"],
+  "proseExportScope.volume": ["当前卷", "Current volume"],
+  "proseExportScope.chapter": ["当前章节", "Current chapter"],
+  "proseSettingsTitle": ["正文设置", "Prose settings"],
+  "proseDeleteTitle": ["删除正文", "Delete prose"],
+  "proseDeleteHint": ["按全书卷序、章序选择最新章节，每章只计一次。正文、草稿及相关章节事实和单元记忆卡会一并清理。", "Select the latest chapters by volume and chapter order, counting each chapter once. Prose, drafts, chapter facts and related unit memories are removed together."],
+  "proseDeleteScope": ["删除范围", "Deletion scope"],
+  "proseDeleteMode.latest": ["全书最新 N 章", "Latest N chapters in the work"],
+  "proseDeleteMode.all": ["全部正文", "All prose"],
+  "proseDeleteCount": ["最新章数", "Number of latest chapters"],
+  "proseDeleteCountInvalid": ["请输入大于零的整数章数。", "Enter a positive whole number of chapters."],
+  "proseDeleteRunning": ["作品有任务正在运行，请等待完成或停止任务后再删除。", "Wait for running tasks to finish, or stop them before deleting prose."],
+  "proseDeleteSummary": ["正文 {chapters} 章 · 章节事实 {chapterFacts} 条 · 单元记忆 {memoryCards} 张 · 记忆任务 {memoryJobs} 个", "{chapters} chapters · {chapterFacts} chapter facts · {memoryCards} unit memories · {memoryJobs} memory jobs"],
+  "proseDeleteRange": ["第 {from}–{to} 章", "Chapters {from}–{to}"],
+  "proseDeleteConsequence": ["直接删除，不保留恢复备份。章节规划和角色设定会保留。旧创作预览将失效，剩余旧任务仅供查看，请新建任务继续创作。", "Deletes directly without a recovery backup. Chapter plans and character settings are retained. Existing request previews expire; remaining old tasks become read-only. Start a new task to continue writing."],
+  "proseDeleteConfirm": ["我已核对范围，确认删除以上正文及相关记忆。", "I have checked the scope and confirm deletion of the prose and related memories."],
+  "proseDeleteEmpty": ["没有可删除的正文或相关记忆。", "No prose or related memories to delete."],
+  "proseDeletePreview": ["预览删除范围", "Preview deletion"],
+  "proseDeleteExecute": ["确认删除正文与记忆", "Delete prose and memories"],
+  "proseDeleteWorking": ["正在处理…", "Processing…"],
+  "proseDeleteChanged": ["本地草稿范围已变化，请重新预览后确认删除。", "Local draft scope changed. Preview the deletion again."],
+  "proseDeleteDone": ["正文与相关记忆已删除", "Prose and related memories deleted"],
+  "proseExportScope.range": ["指定章节范围", "Chapter range"],
+  "proseExportContent": ["导出内容", "Content to export"],
+  "proseExportFileOptions": ["文件选项", "File options"],
+  "proseExportAllVolumes": ["全部卷", "All volumes"],
+  "proseExportFrom": ["起始章节", "First chapter"],
+  "proseExportTo": ["结束章节", "Last chapter"],
+  "proseExportRangeHint": ["按当前卷章号选择，包含首尾章节。只导出范围内已有正文，空缺章节跳过。", "Use chapter numbers in the current volume, including both endpoints. Export existing prose only; missing chapters are skipped."],
+  "proseExportRangeInvalid": ["章号须为正整数，结束章节不能小于起始章节。", "Use positive whole chapter numbers. The last chapter must not precede the first."],
+  "proseExportRangePrompt": ["请填写有效的起止章节", "Enter a valid chapter range"],
+  "proseExportRangeSummary": ["第 {from}–{to} 章 · 共 {count} 章范围", "Chapters {from}–{to} · {count} chapter positions"],
+  "proseExportChapterSummary": ["第 {number} 章", "Chapter {number}"],
+  "proseExportSelection": ["本次导出", "Your selection"],
+  "proseExportFormat": ["文件格式", "File format"],
+  "proseExportDrafts": ["包含已保存草稿与完整生成稿", "Include saved drafts and complete generated prose"],
+  "proseExportDraftHint": ["默认只导出已采纳正文。勾选后优先使用已保存草稿，其次为各卷最新任务的完整正文；未保存编辑、旧任务候选和生成片段不导出。", "By default, export adopted prose only. Include saved drafts first, then complete chapters from the latest task in each volume. Unsaved edits, older candidates and incomplete responses are excluded."],
+  "proseExportDestination": ["选择导出文件夹", "Choose a destination folder"],
+  "proseExportDestinationHint": ["点击下方按钮打开系统文件夹选择器。导出为 UTF-8 编码的新文件，保留已有文件。", "Open the system folder picker using the button below. Save a new UTF-8 file without overwriting existing files."],
+  "proseExportChoose": ["选择文件夹并导出", "Choose folder & export"],
+  "proseExportPicking": ["正在选择文件夹并导出…", "Choosing folder and exporting…"],
+  "proseExportDone": ["正文已导出", "Prose exported"],
+  "proseExportCancelled": ["已取消导出，未创建文件。", "Export cancelled. No file created."],
+  "proseExportFailed": ["正文导出失败，请重试。", "Export failed. Please try again."],
+  "validationSettingsHint": [
+    "选择每章的自动改进次数。正文完成后自动衔接下一章，只有缺少完整正文时暂停。",
+    "Choose automatic revision rounds per chapter. Pause only when no complete prose is available."
+  ],
+  "validationRoundLabel": [
+    "校验轮数",
+    "Validation rounds"
+  ],
+  "validationRounds.0": [
+    "不校验",
+    "No validation"
+  ],
+  "validationRounds.1": [
+    "校验一次",
+    "One round"
+  ],
+  "validationRounds.2": [
+    "校验两次",
+    "Two rounds"
+  ],
+  "validationRoundHint.0": [
+    "直接生成正文 · 每章 1 次请求",
+    "Generate directly · 1 request per chapter"
+  ],
+  "validationRoundHint.1": [
+    "检查并修订一次 · 每章 2 次请求",
+    "Check and revise once · 2 requests per chapter"
+  ],
+  "validationRoundHint.2": [
+    "再检查修订后的版本 · 每章 3 次请求",
+    "Recheck the revised version · 3 requests per chapter"
+  ],
+  "validationAuthorFirst": [
+    "作者为准",
+    "Author first"
+  ],
+  "validationAuthorHint": [
+    "与既有情节、人物或设定冲突时，优先实现本次作者要求，不要求再次确认。",
+    "Prioritize your current explicit requirements when they conflict with existing story, characters or settings. No further confirmation."
+  ],
+  "chapterOutline": [
+    "生成章纲后再写正文",
+    "Generate an outline before prose"
+  ],
+  "chapterOutlineHint": [
+    "每章先调用一次 AI 生成四段章纲，再把它临时加入正文要求；章纲不会保存。",
+    "Make one AI call for a four-beat outline, then add it to the prose request temporarily. The outline is not saved."
+  ],
+  "autoRetry": [
+    "正文生成失败后自动重试",
+    "Automatically retry failed prose generation"
+  ],
+  "autoRetryOption.0": ["关闭", "Off"],
+  "autoRetryOption.1": ["重试一次", "Retry once"],
+  "autoRetryOption.2": ["重试两次", "Retry twice"],
+  "autoRetryOption.until-success": ["重试直到成功", "Retry until success"],
+  "validationContinuity": [
+    "连续性优先",
+    "Continuity first"
+  ],
+  "validationPlannedCalls": [
+    "基础计划请求",
+    "Planned requests"
+  ],
+  "validationPreviewHint": [
+    "校验会在正文生成后逐轮执行；未来正文尚未产生，此处展示计划，实际请求可在轮次记录中查看。",
+    "Validation runs after generation. This is a plan; actual messages are available in each round record."
+  ],
+  "validationCountHint": [
+    "字数按 Unicode 字符计数，排除空白，标点计入。重试次数只在正文明确失败时触发；“直到成功”没有固定请求上限。设置仅影响新任务。",
+    "Count Unicode codepoints excluding whitespace, including punctuation. Retries run only after a confirmed prose failure; retry-until-success has no fixed request limit. Settings apply to new tasks."
+  ],
+  "saveValidationSettings": [
+    "保存校验设置",
+    "Save validation settings"
+  ],
+  "validationMissing": [
+    "缺少完整正文 · 已暂停",
+    "No complete prose · paused"
+  ],
+  "validationFinished": [
+    "流程已结束",
+    "Process finished"
+  ],
+  "validationFirstRunning": [
+    "第 1 轮校验修订中",
+    "Validation round 1"
+  ],
+  "validationSecondRunning": [
+    "第 2 轮校验修订中",
+    "Validation round 2"
+  ],
+  "validationGenerating": [
+    "生成正文中",
+    "Generating prose"
+  ],
+  "validationBatchProgress": [
+    "正文批次进度",
+    "Prose batch progress"
+  ],
+  "validationRecorded": [
+    "已记录调用",
+    "Recorded calls"
+  ],
+  "validationUnknown": [
+    "状态未知",
+    "Unknown"
+  ],
+  "validationFailed": [
+    "失败回退",
+    "Failed / fallback"
+  ],
+  "validationSkipped": [
+    "预算跳过",
+    "Budget skips"
+  ],
+  "validationRecords": [
+    "校验记录与版本",
+    "Validation records & versions"
+  ],
+  "validationExistingFallback": [
+    "本次使用本章已有的完整版本作为回退。",
+    "Fell back to the existing complete chapter."
+  ],
+  "validationRound": [
+    "校验轮次",
+    "Validation round"
+  ],
+  "validationOriginal": [
+    "生成原稿",
+    "Original generation"
+  ],
+  "validationVersionBody": [
+    "查看该版本正文",
+    "View this version"
+  ],
+  "validationQualityHint": [
+    "流程结束不代表所有内容均已达标。字数、遗留问题和调用结果分别记录，不阻塞后续生成。",
+    "Completion does not guarantee content quality. Length, remaining issues and call outcomes are recorded separately."
+  ],
+  "validationReport.changes": [
+    "本轮修改",
+    "Changes"
+  ],
+  "validationReport.remaining": [
+    "遗留事项",
+    "Remaining issues"
+  ],
+  "validationReport.decisions": [
+    "自动取舍",
+    "Automatic decisions"
+  ],
+  "validationHistoryPending": [
+    "覆盖前的手改已保留在版本历史中，但持久化失败，请保持页面打开并重试保存。",
+    "Your edits are retained locally in history, but persistence failed. Keep this page open and retry saving."
+  ],
+  "validationStatus.completed": [
+    "完整返回",
+    "Complete"
+  ],
+  "validationStatus.imported": [
+    "已有底稿",
+    "Existing draft"
+  ],
+  "validationStatus.revised": [
+    "已修改",
+    "Revised"
+  ],
+  "validationStatus.unchanged": [
+    "保持原文",
+    "Unchanged"
+  ],
+  "validationStatus.failed": [
+    "失败回退",
+    "Failed / fallback"
+  ],
+  "validationStatus.skipped": [
+    "预算跳过",
+    "Budget skip"
+  ],
+  "validationStatus.unknown": [
+    "状态未知",
+    "Unknown"
+  ],
+  "validationStatus.running": [
+    "请求中",
+    "Running"
+  ],
+  "validationStatus.returned": [
+    "已返回",
+    "Returned"
+  ],
+  "validationStatus.cancelled": [
+    "已取消",
+    "Cancelled"
+  ],
+  "validationManualCalls": [
+    "本次改进请求数：",
+    "Improvement requests:"
+  ],
+  "validationLegacyReport": [
+    "旧版检查报告（未修订正文）",
+    "Legacy review (no revised prose)"
+  ],
+  "validationRequestDetails": [
+    "本轮请求与用量",
+    "Request & usage"
+  ],
+  "validationPreviousAttempts": [
+    "之前的尝试与片段",
+    "Previous attempts & fragments"
+  ],
+  "validationLegacyUsage": [
+    "旧版调用总数未知，此处只统计新机制记录的调用。",
+    "Legacy call total is unknown. Counts above cover the new pipeline only."
+  ]
+}

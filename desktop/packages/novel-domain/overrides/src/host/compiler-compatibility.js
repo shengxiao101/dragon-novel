@@ -1,0 +1,9 @@
+import {canonicalJson} from '../lib/json.js'
+import {sha256Text} from '../lib/hashing.js'
+// Only verified baselines may be recompiled with identical frozen inputs.
+// Recompile only verified versions with unchanged frozen inputs; prompt
+// projection or scope corrections never authorize mixing changed source data.
+const compatible=['dragon-compat-v2:914c55c6baf156e60057fb49860fca72f30c19050d11bc51b2326072c63d5198','dragon-compat-v2:0e309736a768564084f8e1ff5be8126c397cf241b9c75cb2d8480d6874d32571','dragon-compat-v2:dc9541b52f87988d16f8b6e6154bf33990ba4ca9491e39453f71b6c29cc1de5f','dragon-compat-v2:5af4f86c2f0de8082103b159a15d1544fc01db926f43809f18370f2e52623412','dragon-compat-v2:fffed07d75a99ae728f21e801f768c5e28363fba4016d101b6ebd813e10d2b07','dragon-compat-v2:68eea7fa0a24828d0d04152cd5c74096346eacc09f17d622f83ae9f290388517','dragon-compat-v2:1bb3ec859e7c00528e64423ead96ec70a07837c76b948b3c69ad2e6b7feb7f14','dragon-compat-v2:6d92928c8296dccf4a5e912b92761db1b9633d01b659c11bb0dfc22cae100421','dragon-compat-v2:7612cfe4159f53bab5f72640e022d46062728c031ca1b6ecb46abe2094d33f2f','dragon-compat-v1:5a2755644a7136284c5ba22cc9fd3a36c08a07bfd9c2b9fbfcea384f6d87e99d','dragon-compat-v2:432507424cfa245637cfc12eed078aced8b17d686053ff0790526e5e74771453','dragon-compat-v2:5842bd12e2a3de0fe72ba0022935ab755cf56a5bdcbd5a7082750518c63a1b96','dragon-compat-v2:f194c1672b18c291c5dbebaad73356719c6c36155ea8eb56772116140f9f4fb7','dragon-compat-v2:f18f3088b2a546637e95da7831adf24dd6d58bb9e5b04c316c1789b55544d6f2','dragon-compat-v2:198c78fec7258828d253f29ff2a38e28999baccec1addbfb3dbc69cfa195139d','dragon-compat-v2:76d81fb14626f677cd758ac0417828fcba6964bf1af32a25b30fa504469c913b']
+export function canRecompileFrozenRecord(record,input){
+  return compatible.some(compilerRevision=>sha256Text(canonicalJson({...input,compilerRevision}))===record.fingerprint)
+}

@@ -1,0 +1,41 @@
+name: Windows
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'shared/**', 'android/vendor/**', '.github/workflows/windows.yml']
+  pull_request:
+    paths: ['desktop/**', 'shared/**', 'android/vendor/**', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: node --test ../shared/language.test.mjs ../shared/updates.test.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: node --test tests/desktop-update.test.mjs
+      - run: node ../shared/verify.mjs --built
+      - run: node --test tests/desktop-credentials.test.mjs tests/core-boundaries.test.mjs tests/global-presets.test.mjs tests/usage-snapshot.test.mjs tests/reference-message-layout.test.mjs
+      - run: npx --no-install electron-builder --win nsis portable --publish never
+      - run: node tools/verify-icons.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: desktop/artifacts/*.exe
+          if-no-files-found: error

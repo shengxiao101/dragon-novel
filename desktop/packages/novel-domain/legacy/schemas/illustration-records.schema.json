@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/illustration-records.schema.json",
+  "title": "Illustration Work Items（立绘工作项）",
+  "x-contract-version": 3,
+  "x-state-machine": {
+    "main": "pending → ready → submitted → generated → verified",
+    "branches": ["failed", "needs-review"],
+    "input_change": "verified/generated → stale → ready",
+    "author_waiver": "pending/failed/stale → waived"
+  },
+  "x-blocking": {
+    "P6c": "允许文本继续推进（立绘不锁章节卡）",
+    "P6d_and_handoff": "required 角色必须有 verified 图片或作者明确批准的 waived；缺一不可",
+    "note": "『服务没开』『未配置』只能成为待处理或失败原因，不能自动等同于完成"
+  },
+  "x-non-guarantees": [
+    "脚本能检查的只是审阅证据是否完整；不能用『文件非空』证明性别、人数、服装和构图正确",
+    "视觉核验需要人或具备图像能力的审阅步骤"
+  ],
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "records"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "contract_version": { "type": "integer", "minimum": 1 },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["object_id", "volume", "state", "visual_fingerprint"],
+        "properties": {
+          "object_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "绑定到本卷**角色对象 ID**，不是文件显示名称。"
+          },
+          "entity_id": { "type": "string", "minLength": 1 },
+          "volume": { "type": "string", "pattern": "^volume-[0-9]{2,}$" },
+          "state": {
+            "enum": ["pending", "ready", "submitted", "generated", "verified", "failed", "needs-review", "stale", "waived"]
+          },
+          "visual_fingerprint": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "仅影响视觉的输入摘要。与整张卡摘要分开：目标/关系等非视觉文字更新不该必然浪费算力重画。"
+          },
+          "card_digest": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "prompt_id": {
+            "type": ["string", "null"],
+            "description": "已提交 ComfyUI 任务的实际标识，便于中断后先查历史再决定重提。"
+          },
+          "workflow_digest": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "image": { "type": ["string", "null"] },
+          "image_digest": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "verified_ref": { "type": ["string", "null"] },
+          "waiver_ref": { "type": ["string", "null"] },
+          "reused_from": { "type": ["string", "null"] },
+          "error_code": { "type": ["string", "null"] },
+          "retryable": { "type": ["boolean", "null"] },
+          "attempts": { "type": "integer", "minimum": 0 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "state": { "const": "verified" } } },
+            "then": { "required": ["image", "image_digest", "verified_ref"],
+                      "properties": { "verified_ref": { "type": "string", "minLength": 1 } } }
+          },
+          {
+            "if": { "properties": { "state": { "const": "waived" } } },
+            "then": { "required": ["waiver_ref"],
+                      "properties": { "waiver_ref": { "type": "string", "minLength": 1 } } }
+          },
+          {
+            "if": { "properties": { "state": { "const": "failed" } } },
+            "then": { "required": ["error_code"],
+                      "properties": { "error_code": { "type": "string", "minLength": 1 } } }
+          },
+          {
+            "if": { "properties": { "state": { "enum": ["generated", "stale", "needs-review"] } } },
+            "then": { "required": ["image", "image_digest"] }
+          }
+        ]
+      }
+    }
+  }
+}

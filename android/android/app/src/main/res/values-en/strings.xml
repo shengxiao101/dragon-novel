@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Dragon Novel</string>
+    <string name="title_activity_main">Dragon Novel</string>
+    <string name="startup_error_title">Dragon Novel could not start</string>
+    <string name="startup_error_message">Enable or update Android System WebView or Chrome and try again. Your books are still on this device.</string>
+    <string name="startup_retry">Retry</string>
+</resources>

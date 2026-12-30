@@ -1,0 +1,67 @@
+name: Prepare release draft
+on:
+  push:
+    tags: ['v[0-9]*']
+permissions:
+  contents: read
+jobs:
+  windows:
+    uses: ./.github/workflows/windows.yml
+  linux:
+    uses: ./.github/workflows/linux.yml
+  android:
+    uses: ./.github/workflows/android.yml
+  draft:
+    needs: [windows, linux, android]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-unsigned
+          path: unsigned
+      - name: Sign and verify Android
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9][A-Za-z0-9._-]*$ ]]
+          : "${KEYSTORE:?Missing Android signing key}" "${STORE_PASS:?}" "${KEY_ALIAS:?}" "${KEY_PASS:?}"
+          shopt -s nullglob
+          apks=(unsigned/*-unsigned.apk)
+          [[ ${#apks[@]} -eq 1 && -f "${apks[0]}" ]] || { echo 'Expected exactly one unsigned APK'; exit 1; }
+          unsigned_apk="${apks[0]}"
+          sdkmanager 'build-tools;36.0.0' < <(yes)
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          umask 077
+          key="$RUNNER_TEMP/dragon-release.jks"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE" | tr -d '[:space:]' | base64 -d > "$key"
+          test -s "$key"
+          android_version=$("$tools/aapt2" dump badging "$unsigned_apk" | sed -n "s/^package: .*versionName='\\([^']*\\)'.*/\\1/p")
+          [[ "$android_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          apk="release/DragonNovel-Android-$android_version.apk"
+          "$tools/zipalign" -P 16 -f 4 "$unsigned_apk" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" sign --ks "$key" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASS --key-pass env:KEY_PASS --out "$apk" "$RUNNER_TEMP/aligned.apk"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/zipalign" -c -P 16 4 "$apk"
+      - name: Create one draft with all three platforms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: release
+        run: |
+          sha256sum *.exe *.AppImage *.tar.gz *.apk > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes --title "龙娘代写 $GITHUB_REF_NAME" *.exe *.AppImage *.tar.gz *.apk SHA256SUMS.txt

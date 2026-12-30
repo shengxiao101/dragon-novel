@@ -1,0 +1,20 @@
+import {t} from '../../../shared/language.mjs'
+import React,{useEffect,useRef,useState} from 'react';
+import {Plus,Sparkles,X} from 'lucide-react';
+import {request,type RecordValue as R} from './bridge';
+export function NewBookModal({close,busy,create,onError}:{close:()=>void;busy:boolean;create:(v:R)=>void;onError:(s:string)=>void}){
+ const [value,setValue]=useState<R>({title:'',idea:'',genre:'未分类',volumeCount:1,chapterCount:120}),[thinking,setThinking]=useState(false),[message,setMessage]=useState('');const pending=useRef<string|null>(null),latest=useRef(value),alive=useRef(true);latest.current=value;
+ useEffect(()=>()=>{alive.current=false;if(pending.current)void request('settings.cancel',{requestId:pending.current}).catch(()=>{})},[]);
+ const ideate=async()=>{const id=crypto.randomUUID();pending.current=id;const snapshot:R={...value,chapterCount:rounded,requestId:id};setThinking(true);try{const result=await request('library.ideate',snapshot);if(alive.current&&latest.current.title===snapshot.title&&latest.current.idea===snapshot.idea&&latest.current.genre===snapshot.genre){setValue(old=>({...old,title:old.title.trim()?old.title:result.title,idea:result.idea}));setMessage(t('构思已填入，仍可自由修改。点击开始才创建作品。'))}}catch(e:any){if(alive.current&&e.code!=='CANCELLED')onError(e.message)}finally{pending.current=null;if(alive.current)setThinking(false)}};
+ const [customGenre,setCustomGenre]=useState(false);
+ const validChapters=Number.isInteger(value.chapterCount)&&value.chapterCount>0&&value.chapterCount<=1995;
+ const rounded=Math.ceil(value.chapterCount/15)*15;
+ const validVolumes=Number.isInteger(value.volumeCount)&&value.volumeCount>=1&&value.volumeCount<=99;
+ return <div className="scrim"><section className="sheet" role="dialog" aria-modal="true" aria-label={t("开启一个新故事")}><header><h2>{t("开启一个新故事")}</h2><button className="icon" aria-label={t("关闭")} onClick={close}><X/></button></header><div className="sheet-body new-story">
+ <label>{t("作品名称")}<input value={value.title} maxLength={80} onChange={e=>setValue({...value,title:e.target.value})} placeholder={t("为故事起个名字")}/></label><label>{t("最初的灵感")}<textarea rows={4} value={value.idea} onChange={e=>setValue({...value,idea:e.target.value})} placeholder={t("一个人物、一段相遇，或一个还没有答案的问题…")}/></label><label>{t("题材")}<input value={customGenre ? value.genre : value.genre==='未分类' ? '' : t(value.genre)} placeholder={t("未分类")} maxLength={80} onChange={e=>{setCustomGenre(true);setValue({...value,genre:e.target.value})}}/></label>
+ <div className="segment-bar" aria-label={t("常用题材")} role="group">
+  {['玄幻','仙侠','都市','科幻','悬疑','言情'].map(genre=><button key={genre} aria-pressed={value.genre===genre} onClick={()=>{setCustomGenre(false);setValue({...value,genre:value.genre===genre?'未分类':genre})}}>{t(genre)}</button>)}
+ </div>
+ <div className="field-row"><label>{t("预计卷数")}<input type="number" min={1} max={99} aria-invalid={!validVolumes} value={value.volumeCount||""} onChange={e=>setValue({...value,volumeCount:Number(e.target.value)})}/></label><label>{t("每卷章节")}<input type="number" inputMode="numeric" value={value.chapterCount||""} min={1} max={1995} aria-invalid={!validChapters} onChange={e=>setValue({...value,chapterCount:Number(e.target.value)})} onBlur={()=>{if(validChapters)setValue(old=>({...old,chapterCount:rounded}))}}/></label></div>{validVolumes&&validChapters?<p className="plan-total">{t("全书预计")} {value.volumeCount*rounded} {t("章 · 共")} {value.volumeCount*rounded/15} {t("个单元")}</p>:<p className="invalid-input" role="alert">{t("卷数为 1–99，每卷 1–1995 章，自动向上取整到 15 章的倍数。")}</p>}
+ {message&&<p role="status" className="hint">{message}</p>}</div><footer className="sheet-actions"><button className="button secondary" disabled={thinking||busy||!validVolumes||!validChapters} onClick={()=>void ideate()}><Sparkles size={17}/>{thinking?t("龙娘正在构思"):t("让龙娘来构思")}</button><button className="button" disabled={busy||thinking||!validVolumes||!validChapters||!value.title.trim()} onClick={()=>create({...value,chapterCount:rounded})}><Plus size={17}/>{t("开始这个故事")}</button></footer></section></div>;
+}

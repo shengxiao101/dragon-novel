@@ -1,0 +1,1 @@
+import {createHash} from 'node:crypto';import {canonicalJson} from './python-json.js';export const sha256Text=t=>createHash('sha256').update(t,'utf8').digest('hex');export const digestJson=(v,o)=>sha256Text(canonicalJson(v,o));export const shortDigest=(s,n=12)=>typeof s==='string'?s.slice(0,n):'';

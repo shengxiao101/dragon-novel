@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/review-report.schema.json",
+  "title": "ReviewReport 契约",
+  "description": "章节硬门禁与软质量检查报告。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "review_id",
+    "chapter",
+    "reviewed_text_hash",
+    "hard_failures",
+    "soft_findings",
+    "evidence",
+    "revision_instructions"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "review_id": { "type": "string", "minLength": 1 },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "reviewed_text_hash": { "$ref": "#/$defs/hash" },
+    "hard_failures": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "soft_findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence" }
+    },
+    "revision_instructions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "message", "evidence_ids"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "evidence_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "quote"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 },
+        "location": { "type": ["string", "null"], "minLength": 1 }
+      }
+    }
+  }
+}

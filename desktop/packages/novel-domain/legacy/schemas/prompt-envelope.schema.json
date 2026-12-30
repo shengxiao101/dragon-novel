@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/prompt-envelope.schema.json",
+  "title": "PromptEnvelope 契约",
+  "description": "可审计的模型 Prompt：消息、上下文区块、预算和内容 hash。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "request_id",
+    "model",
+    "messages",
+    "sections",
+    "budget",
+    "context_hash",
+    "prompt_hash"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "request_id": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "messages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/message" }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "budget": { "$ref": "#/$defs/budget" },
+    "context_hash": { "$ref": "#/$defs/hash" },
+    "prompt_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "content"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["system", "user", "assistant", "tool"]
+        },
+        "content": { "type": "string" },
+        "name": { "type": ["string", "null"], "minLength": 1 }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "source",
+        "reason",
+        "priority",
+        "mandatory",
+        "estimated_tokens",
+        "included",
+        "content_hash"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "priority": { "type": "integer" },
+        "mandatory": { "type": "boolean" },
+        "estimated_tokens": { "type": "integer", "minimum": 0 },
+        "included": { "type": "boolean" },
+        "content_hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allocated", "used", "truncated", "fallback_tokenizer"],
+      "properties": {
+        "allocated": { "type": "integer", "minimum": 0 },
+        "used": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" },
+        "fallback_tokenizer": { "type": "boolean" }
+      }
+    }
+  }
+}

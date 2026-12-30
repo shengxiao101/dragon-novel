@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">龙娘代写</string>
+    <string name="title_activity_main">龙娘代写</string>
+    <string name="startup_error_title">暂时无法打开龙娘代写</string>
+    <string name="startup_error_message">应用界面未能启动。请确认系统的 Android System WebView 或 Chrome 已启用并更新，然后重试。作品仍保存在本机。</string>
+    <string name="startup_retry">重试</string>
+</resources>

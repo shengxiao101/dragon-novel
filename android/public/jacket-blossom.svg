@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" preserveAspectRatio="none">
+ <g fill="#fff5d9"><circle cx="26" cy="46" r="1.5"/><circle cx="143" cy="82" r="1"/><circle cx="144" cy="28" r="1.5"/><circle cx="69" cy="23" r="1"/><path d="M18 67l1 5 3 1-3 1-1 5-1-5-3-1 3-1Z M162 46l1 3 3 1-3 1-1 4-1-4-3-1 3-1Z"/></g>
+ 
+ <defs><g id="flower"><path fill="#fce3dd" d="M0 0C-23 3-14-20-3-5C-7-25 12-22 6-4C24-15 23 7 7 4C20 21-3 25 1 7C-11 24-22 5 0 0"/><circle r="3.5" fill="#d29674"/></g></defs>
+ <circle cx="72" cy="163" r="42" fill="#f8c8b1" opacity=".66"/>
+ <g fill="none" stroke="#ffe4cb" stroke-width=".8"><circle cx="72" cy="163" r="46"/><path d="M0 145Q24 115 42 84T114 0M180 60Q144 125 155 220"/></g>
+ <path fill="#532943" d="M0 158Q45 195 106 179L130 153L115 175L147 163L180 129V152Q135 188 57 189L0 177ZM35 183L57 155L78 150L60 158L51 172L92 163L47 177Z"/>
+ <use href="#flower" transform="translate(36 177) scale(.84)"/><use href="#flower" transform="translate(57 152) scale(.46)"/>
+ <use href="#flower" transform="translate(73 168) scale(.68)"/><use href="#flower" transform="translate(113 177) scale(.45)"/>
+ <use href="#flower" transform="translate(142 156) scale(.83)"/><use href="#flower" transform="translate(166 160) scale(.48)"/>
+ <path fill="#ffe0d6" d="M28 136Q18 147 32 150ZM96 141Q103 138 106 148ZM89 202Q99 189 105 200ZM123 69Q132 77 136 65Z"/>
+
+</svg>

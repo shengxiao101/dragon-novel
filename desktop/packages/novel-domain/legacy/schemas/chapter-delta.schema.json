@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/chapter-delta.schema.json",
+  "title": "ChapterDelta 契约",
+  "description": "一章正文完成后，从最终正文提取的、带证据的状态变更集合；先于任何写回。变更必须可追溯到正文证据，未经验证与授权的变更不写入 Story Bible 或 memory。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "chapter",
+    "source",
+    "proposed_changes"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "source": {
+      "description": "最终正文文件路径，如 main/138_x.md。",
+      "type": "string",
+      "minLength": 1
+    },
+    "proposed_changes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "issues"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "passed", "failed"]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "message"],
+            "properties": {
+              "code": { "type": "string", "minLength": 1 },
+              "message": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "authorization": {
+      "description": "是否已获作者授权写回；false 时只能作为审阅材料。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approved"],
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "field", "new", "evidence"],
+      "properties": {
+        "target": {
+          "description": "写回目标。memory 分区用形如 state/current、relations/relationships、knowledge/character-knowledge 的路径或分区名；story-bible 用对象 ID。",
+          "type": "string",
+          "minLength": 1
+        },
+        "field": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["set", "append", "clear", "flag"]
+        },
+        "old": { "type": "string" },
+        "new": { "type": "string", "minLength": 1 },
+        "evidence": {
+          "description": "正文证据，可为引文、章节位置或 main/ 文件引用。",
+          "type": "string",
+          "minLength": 1
+        },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

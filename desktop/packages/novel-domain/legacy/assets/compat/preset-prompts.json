@@ -1,0 +1,560 @@
+{
+  "name": "preset-prompts",
+  "title": "Chat Completion 提示词管理器字段目录",
+  "generatedFrom": {
+    "tavernVersion": "1.18.0",
+    "primarySource": "public/scripts/PromptManager.js",
+    "primarySourceLines": 2144,
+    "secondarySources": [
+      "public/scripts/openai.js",
+      "public/index.html"
+    ]
+  },
+  "fields": [
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 183,
+      "path": "data.prompts[].identifier",
+      "type": "string",
+      "default": "'' (用户新建时为 uuidv4；缺失时由 sanitizeServiceSettings 补 uuidv4)",
+      "area": "提示词目录",
+      "ui": "只读文本",
+      "stage": "导入",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-01",
+      "confidence": "high",
+      "note": "Prompt 类字段声明在 PromptManager.js:91，构造函数赋值在 183。它是 prompts[] 与 prompt_order[].order[].identifier 之间的唯一关联键，必须逐字符一致。新建提示词时用 getUuidv4() 生成（PromptManager.js:622）；缺失时兜底补 uuid 见 PromptManager.js:1023。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 186,
+      "path": "data.prompts[].name",
+      "type": "string",
+      "default": "''（用户新建为空串；内置 main 为 'Main Prompt'）",
+      "area": "提示词目录",
+      "ui": "单行文本",
+      "stage": "仅展示",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-02",
+      "confidence": "high",
+      "note": "声明在 109，赋值在 186。仅用于 UI 显示名，不参与编译与注入；重置系统提示词时会覆写为 'Main Prompt' / 'Nsfw Prompt' / 'Jailbreak Prompt' / 'Enhance Definitions'（PromptManager.js:528-543）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 185,
+      "path": "data.prompts[].content",
+      "type": "string",
+      "default": "''（内置 main 为 'Write {{char}}'s next reply in a fictional chat between {{charIfNotGroup}} and {{user}}.'）",
+      "area": "提示词目录",
+      "ui": "文本域",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-03",
+      "confidence": "high",
+      "note": "声明在 103，赋值在 185。marker=true 的条目 content 为空且编辑框被禁用（PromptManager.js:575、1376）。空 content 的注入条目在编译期被丢弃（openai.js:813 的 `&& prompt.content`）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 184,
+      "path": "data.prompts[].role",
+      "type": "string",
+      "default": "'system'",
+      "area": "提示词目录",
+      "ui": "下拉",
+      "stage": "发送",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-04",
+      "confidence": "high",
+      "note": "声明在 97，赋值在 184。取值枚举 system / user / assistant，见 public/index.html:7298-7300。缺省兜底 'system' 见 PromptManager.js:624 与 1374。同 depth 同 order 下的角色优先级顺序为 system → user → assistant（openai.js:838）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 187,
+      "path": "data.prompts[].system_prompt",
+      "type": "boolean",
+      "default": "false",
+      "area": "提示词目录",
+      "ui": "只读/开关",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-05",
+      "confidence": "high",
+      "note": "声明在 115，赋值在 187。addPrompt 新建时写死 false（PromptManager.js:993）。它决定该条目走「系统提示词」路径还是「用户相对提示词」路径（openai.js:1232-1246）；同时是禁止删除的判据（isPromptDeletionAllowed，PromptManager.js:1074）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 163,
+      "path": "data.prompts[].marker",
+      "type": "boolean",
+      "default": "false",
+      "area": "提示词目录",
+      "ui": "只读",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-06",
+      "confidence": "high",
+      "note": "字段声明在 163；注意它不在 Prompt 构造函数（182-195）的解构列表中，因此构造时不赋值。addPrompt 新建时写死 false（PromptManager.js:995）。marker=true 表示该条目的 content 由外部来源（角色卡、世界书、聊天历史等）在编译期填充，UI 上不可编辑（575、1376），且默认不可开关（isPromptToggleAllowed，1111）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 994,
+      "path": "data.prompts[].enabled",
+      "type": "boolean",
+      "default": "false",
+      "area": "提示词目录",
+      "ui": "开关",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-07",
+      "confidence": "medium",
+      "note": "字段声明在 PromptManager.js:85（类字段声明），但不在构造函数赋值列表中；唯一写入点是 addPrompt 的 newPrompt 字面量（994）。编译路径 getPromptCollection（1521-1538）读取的是 prompt_order[].order[].enabled（entry.enabled），而不是本字段。低置信度原因：本字段在当前版本疑为历史遗留，未在编译或渲染路径被读取；兼容层应照抄保留但不得依赖它决定启用状态。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 190,
+      "path": "data.prompts[].injection_position",
+      "type": "number",
+      "default": "0",
+      "area": "相对位置",
+      "ui": "下拉",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-08",
+      "confidence": "high",
+      "note": "声明在 127，赋值在 190。取值即 INJECTION_POSITION 枚举：0=RELATIVE（相对位置，跟随 prompt_order 顺序），1=ABSOLUTE（In-chat，按 injection_depth 注入聊天）。UI 读回默认 0 见 PromptManager.js:1377；下拉选项见 public/index.html:7327-7328。ABSOLUTE 的条目在 openai.js:1189-1192 被从常规序列中排除。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 189,
+      "path": "data.prompts[].injection_depth",
+      "type": "number",
+      "default": "4",
+      "area": "相对位置",
+      "ui": "数字输入",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-09",
+      "confidence": "high",
+      "note": "声明在 133，赋值在 189。默认值常量 DEFAULT_DEPTH = 4，定义于 PromptManager.js:31；UI 读回兜底见 1378，表单默认 value=\"4\" 见 public/index.html:7336（min=0 max=9999）。语义：0=最后一条消息之后，1=最后一条消息之前，依此类推（index.html:7337）。仅 injection_position=1 时生效。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 193,
+      "path": "data.prompts[].injection_order",
+      "type": "number",
+      "default": "100",
+      "area": "相对位置",
+      "ui": "数字输入",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-10",
+      "confidence": "high",
+      "note": "声明在 139，赋值在 193（`injection_order ?? DEFAULT_ORDER`）。默认值常量 DEFAULT_ORDER = 100，定义于 PromptManager.js:32；表单默认 value=\"100\" 见 public/index.html:7344（min=0 max=9999）。编译期同 depth 分组内按 order 从低到高排列（openai.js:825-833），同 order 内角色序为 system → user → assistant（openai.js:838）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 194,
+      "path": "data.prompts[].injection_trigger",
+      "type": "string[]",
+      "default": "[]",
+      "area": "触发条件",
+      "ui": "多选下拉",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-11",
+      "confidence": "high",
+      "note": "声明在 157，赋值在 194（`injection_trigger ?? []`）。取值枚举 normal / continue / impersonate / swipe / regenerate / quiet，见 public/index.html:7309-7314。语义：空数组=全部生成类型都触发；非空=仅当生成类型命中数组元素时触发（shouldTrigger，PromptManager.js:1549-1553）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 191,
+      "path": "data.prompts[].forbid_overrides",
+      "type": "boolean",
+      "default": "false",
+      "area": "提示词目录",
+      "ui": "开关",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-12",
+      "confidence": "high",
+      "note": "声明在 145，赋值在 191。UI 读回兜底 `?? false` 见 573 与 1387。仅对 overridablePrompts（main / jailbreak，PromptManager.js:320-323）可见。语义：true 时角色卡覆盖不生效，见 openai.js:1489 与 1499（`forbid_overrides !== true` 才应用覆盖）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 192,
+      "path": "data.prompts[].extension",
+      "type": "boolean",
+      "default": "false",
+      "area": "提示词目录",
+      "ui": "只读",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-13",
+      "confidence": "high",
+      "note": "声明在 151，赋值在 192（`extension ?? false`）。由扩展在注册提示词时置 true（openai.js:1455）。带 extension=true 且带 position 的条目在 openai.js:1296-1298 走「相对插入 main」路径。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 188,
+      "path": "data.prompts[].position",
+      "type": "string|number",
+      "default": "undefined（未赋值）",
+      "area": "提示词目录",
+      "ui": "不暴露",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-14",
+      "confidence": "medium",
+      "note": "声明在 121，赋值在 188。仅扩展提示词使用：值 'start'/'end' 或数字索引，表示相对 main 提示词的插入位置（openai.js:1256-1298）。低置信度原因：PromptManager 的编辑表单与导入校验均不读写本字段，只在 openai.js 的编译路径出现，兼容层可保留但不建议在预设屏暴露。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 1008,
+      "path": "data.prompt_order",
+      "type": "array",
+      "default": "[]",
+      "area": "顺序配置",
+      "ui": "列表（拖拽排序）",
+      "stage": "导入",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-15",
+      "confidence": "high",
+      "note": "服务设置默认值在 openai.js:417 由 `...promptManagerDefaultPromptOrders` 展开，其字面量 `{prompt_order: []}` 定义于 PromptManager.js:2083-2085。兜底赋值见 PromptManager.js:1008。对应 oai_settings 的读写项见 openai.js:370。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 1237,
+      "path": "data.prompt_order[].character_id",
+      "type": "string|number",
+      "default": "100001（对话补全服务）；100000（PromptManager 基类默认值）",
+      "area": "顺序配置",
+      "ui": "不暴露",
+      "stage": "导入",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-16",
+      "confidence": "high",
+      "note": "写入点 addPromptOrderForCharacter，PromptManager.js:1237。查找时统一做字符串化比较 `String(list.character_id) === String(character.id)`（1208、1226）。PromptManager 基类默认值为 100000（PromptManager.js:336），对话补全初始化配置覆盖为 100001（openai.js:687-690）；character 策略下为角色卡 id。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 1238,
+      "path": "data.prompt_order[].order",
+      "type": "array",
+      "default": "promptManagerDefaultPromptOrder（12 条，见 PromptManager.js:2087-2136）",
+      "area": "顺序配置",
+      "ui": "列表（拖拽排序）",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-17",
+      "confidence": "high",
+      "note": "写入点 PromptManager.js:1238（`JSON.parse(JSON.stringify(promptOrder))` 深拷贝）。读取点 1208。为空的 order 会被替换为默认顺序（1014、1140、1174）。数组顺序即编译时的相对位置顺序（getPromptCollection，1521-1538）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 965,
+      "path": "data.prompt_order[].order[].identifier",
+      "type": "string",
+      "default": "无（必须与 prompts[].identifier 对应）",
+      "area": "顺序配置",
+      "ui": "只读",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-18",
+      "confidence": "high",
+      "note": "appendPrompt 写入形如 `{ identifier: prompt.identifier, enabled: false }`（PromptManager.js:965）；默认顺序表中每条也有 identifier（2089、2093…）。编译时按它查 prompts（1522）。悬空引用会在 sanitize 阶段被剔除（1026-1033）。"
+    },
+    {
+      "source": "public/scripts/PromptManager.js",
+      "line": 965,
+      "path": "data.prompt_order[].order[].enabled",
+      "type": "boolean",
+      "default": "true（默认顺序表中除 enhanceDefinitions 外均为 true；appendPrompt 新追加条目为 false）",
+      "area": "顺序配置",
+      "ui": "开关",
+      "stage": "编译",
+      "backend": "仅 chat completion",
+      "acceptance": "PRE-19",
+      "confidence": "high",
+      "note": "UI 开关写回点 PromptManager.js:449（`promptOrderEntry.enabled = !promptOrderEntry.enabled`）；读取点 951 与 1523。注意默认顺序表中 enhanceDefinitions 为 false（PromptManager.js:2113-2114）。这是真正的启用开关，而非 prompts[].enabled。"
+    }
+  ],
+  "identifiers": [
+    {
+      "identifier": "main",
+      "name": "Main Prompt",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "line": 2008,
+      "note": "content 为 'Write {{char}}'s next reply in a fictional chat between {{charIfNotGroup}} and {{user}}.'（2007）。可被角色卡覆盖（overridablePrompts，320-323）。"
+    },
+    {
+      "identifier": "nsfw",
+      "name": "Auxiliary Prompt",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "line": 2015,
+      "note": "content 为空串（2014）。quick-edit 暴露为 nsfw（508-510）。"
+    },
+    {
+      "identifier": "dialogueExamples",
+      "name": "Chat Examples",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2018,
+      "note": "无 role 字段，运行时由 UI 兜底为 'system'（1374）。内容由外部填充，属于 forced-toggle 名单（1109）。"
+    },
+    {
+      "identifier": "jailbreak",
+      "name": "Post-History Instructions",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "line": 2028,
+      "note": "content 为空串（2027）。可被角色卡覆盖（320-323）。"
+    },
+    {
+      "identifier": "chatHistory",
+      "name": "Chat History",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2031,
+      "note": "无 role 字段。forced-toggle 名单（1108）。"
+    },
+    {
+      "identifier": "worldInfoAfter",
+      "name": "World Info (after)",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2037,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1089、1105）。编译期由 openai.js:1368 填充。"
+    },
+    {
+      "identifier": "worldInfoBefore",
+      "name": "World Info (before)",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2043,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1088、1104）。编译期由 openai.js:1367 填充。"
+    },
+    {
+      "identifier": "enhanceDefinitions",
+      "name": "Enhance Definitions",
+      "role": "system",
+      "system_prompt": true,
+      "marker": false,
+      "line": 2049,
+      "note": "content 见 2052。默认顺序表中唯一 enabled=false 的条目（2113-2114）。属于 systemPrompts 名单（317）。"
+    },
+    {
+      "identifier": "charDescription",
+      "name": "Char Description",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2057,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1084、1101）。"
+    },
+    {
+      "identifier": "charPersonality",
+      "name": "Char Personality",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2063,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1085、1102）。"
+    },
+    {
+      "identifier": "scenario",
+      "name": "Scenario",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2069,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1086、1103）。"
+    },
+    {
+      "identifier": "personaDescription",
+      "name": "Persona Description",
+      "role": null,
+      "system_prompt": true,
+      "marker": true,
+      "line": 2075,
+      "note": "无 role 字段。forced-edit 与 forced-toggle 名单（1087、1106）。编译期在 openai.js:1425 填充。"
+    }
+  ],
+  "importFormat": {
+    "controlObj": {
+      "version": "number",
+      "type": "string",
+      "data.prompts": "array",
+      "data.prompt_order": "array|null"
+    },
+    "definitionLine": 1833,
+    "validateFunctionLine": 1877,
+    "notes": [
+      "controlObj 字面量定义于 PromptManager.js:1833-1840，validateObject 递归比对键名与 typeof，见 1877-1893。",
+      "data.prompt_order 在 controlObj 中为 null（1838），validateObject 对 null 值放行「键不存在」的情况（1880），因此导出文件中 prompt_order 可以缺省。",
+      "data.prompts 必须存在且为数组（1837）。",
+      "version 必须是 number 类型，导出时为 1（1834）。",
+      "type 必须是 string 类型（1835）。导出取值：'full'（全量导出，PromptManager.js:653）与 'character'（角色导出，PromptManager.js:671）。",
+      "type 的实际分支作用：character 策略下只有 type === 'character' 才会导入 prompt_order（PromptManager.js:1857-1861）；global 策略下无条件导入（1852-1855）。",
+      "合并策略 mergeKeepNewer 以 identifier 为键、后写覆盖（PromptManager.js:1820-1831）。"
+    ]
+  },
+  "constants": {
+    "INJECTION_POSITION": {
+      "RELATIVE": 0,
+      "ABSOLUTE": 1,
+      "line": 37,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "DEFAULT_DEPTH": {
+      "value": 4,
+      "line": 31,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "DEFAULT_ORDER": {
+      "value": 100,
+      "line": 32,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "promptOrder.strategy": {
+      "default": "global",
+      "values": [
+        "global",
+        "character"
+      ],
+      "line": 335,
+      "source": "public/scripts/PromptManager.js",
+      "notes": [
+        "global：所有角色共用一份 prompt_order，character_id 固定为 dummyId。初始化时 activeCharacter 直接置为 { id: dummyId }（PromptManager.js:438）。",
+        "character：每个角色各自一份 prompt_order，character_id 为角色卡 id（1133-1140）。",
+        "其它值会抛 'Prompt order strategy not supported.'（645、1157、1176、1863）。"
+      ]
+    },
+    "promptOrder.dummyId": {
+      "value": 100000,
+      "line": 336,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "chatCompletion.promptOrder.dummyId": {
+      "value": 100001,
+      "line": 689,
+      "source": "public/scripts/openai.js"
+    },
+    "configuration.version": {
+      "value": 1,
+      "line": 328,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "warningTokenThreshold": {
+      "value": 1500,
+      "line": 339,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "dangerTokenThreshold": {
+      "value": 500,
+      "line": 340,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "sortableDelay": {
+      "value": 30,
+      "line": 338,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "systemPrompts": {
+      "value": [
+        "main",
+        "nsfw",
+        "jailbreak",
+        "enhanceDefinitions"
+      ],
+      "line": 313,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "overridablePrompts": {
+      "value": [
+        "main",
+        "jailbreak"
+      ],
+      "line": 320,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "promptSources": {
+      "value": [
+        "charDescription",
+        "charPersonality",
+        "scenario",
+        "personaDescription",
+        "worldInfoBefore",
+        "worldInfoAfter"
+      ],
+      "line": 301,
+      "source": "public/scripts/PromptManager.js"
+    },
+    "roleEnum": {
+      "values": [
+        "system",
+        "user",
+        "assistant"
+      ],
+      "line": 7298,
+      "source": "public/index.html"
+    },
+    "injectionTriggerEnum": {
+      "values": [
+        "normal",
+        "continue",
+        "impersonate",
+        "swipe",
+        "regenerate",
+        "quiet"
+      ],
+      "line": 7309,
+      "source": "public/index.html"
+    },
+    "injectionPositionEnum": {
+      "values": [
+        "0 = Relative",
+        "1 = In-chat"
+      ],
+      "line": 7327,
+      "source": "public/index.html"
+    },
+    "injectionDepthBounds": {
+      "value": "min=0 max=9999 value=4",
+      "line": 7336,
+      "source": "public/index.html"
+    },
+    "injectionOrderBounds": {
+      "value": "min=0 max=9999 value=100",
+      "line": 7344,
+      "source": "public/index.html"
+    },
+    "defaultPromptOrder": {
+      "value": [
+        "main",
+        "worldInfoBefore",
+        "personaDescription",
+        "charDescription",
+        "charPersonality",
+        "scenario",
+        "enhanceDefinitions",
+        "nsfw",
+        "worldInfoAfter",
+        "dialogueExamples",
+        "chatHistory",
+        "jailbreak"
+      ],
+      "line": 2087,
+      "source": "public/scripts/PromptManager.js",
+      "note": "promptManagerDefaultPromptOrder 数组中仅 enhanceDefinitions 的 enabled 为 false（2113-2114），其余均为 true。"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+import {normalizeError,errorFromRecord,isNormalOutcome} from '../../packages/app-errors/index.mjs'
+import {reportError} from './notification-store.mjs'
+export type AppRecord = Record<string, any>
+export type DragonEvent={projectId:string;requestId?:string;type:string;sequence:number;data:any}
+type DragonBridge={desktop:boolean;updateKind?:string;installUpdate?:(input:any)=>Promise<string>;openRepo?:(repo:string)=>Promise<void>;call:(method:string,input?:any)=>Promise<any>;onEvent:(fn:(event:DragonEvent)=>void)=>()=>void;importProject:()=>Promise<any>;backupProject:(projectId:string)=>Promise<any>;openFile:(kind:string)=>Promise<{name:string;text:string;base64?:string}|null>;saveFile:(value:{name:string;text:string})=>Promise<boolean>;window:(action:string)=>void}
+declare global{interface Window{dragon?:DragonBridge}}
+const browser:DragonBridge={
+  desktop:false,
+  async call(method,input={}){const response=await fetch('http://127.0.0.1:4179/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({method,input})});const data=await response.json();if(data.error)throw errorFromRecord(data.error);return data.result},
+  onEvent(fn){const source=new EventSource('http://127.0.0.1:4179/events');source.onmessage=event=>fn(JSON.parse(event.data));return()=>source.close()},
+  async importProject(){throw Error('请在桌面版中使用作品目录导入')},
+  async backupProject(){throw Error('请在桌面版中备份完整作品')},
+  openFile(kind){return new Promise((resolve,reject)=>{const input=document.createElement('input');input.type='file';input.accept=kind==='character'?'.json,.png':'.json';input.onchange=async()=>{try{const file=input.files?.[0];if(!file){resolve(null);return}if(file.name.toLowerCase().endsWith('.png')){const reader=new FileReader();reader.onerror=()=>reject(reader.error??Error('无法读取文件'));reader.onabort=()=>resolve(null);reader.onload=()=>resolve({name:file.name,text:'',base64:String(reader.result).split(',')[1]});reader.readAsDataURL(file)}else resolve({name:file.name,text:await file.text()})}catch(error){reject(error)}};input.oncancel=()=>resolve(null);input.click()})},
+  async saveFile(value){const url=URL.createObjectURL(new Blob([value.text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=value.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true},window(){}
+}
+const bridge=window.dragon??browser
+const readFailures=new Map<string,{message:string;id:string}>()
+async function guarded<T>(method:string,fn:()=>Promise<T>,context:AppRecord={}):Promise<T>{const scope=`${method}:${context.projectId??''}`,read=/\.read$|^library\.list$|^prompt-audit\.(?:list|preview)$|^characters\.(?:sources|source|import-state)$/.test(method);try{const result:any=await fn();if(result?.ok===false)throw Object.assign(new Error(result.reason??'操作失败'),result);if(read)readFailures.delete(scope);if(result?.outcome==='partial'&&result.error)reportError(result.error,{method,...context});return result}catch(error){if(isNormalOutcome(error)||/正文版本|编辑缓冲版本|本章曾被删除/.test((error as Error).message))throw error;const record=normalizeError(error,{method,...context});if(read&&record.code!=='ENGINE_EXITED'){const previous=readFailures.get(scope);if(previous?.message===record.message)record.id=previous.id;else{if(readFailures.size>=128)readFailures.delete(readFailures.keys().next().value!);readFailures.set(scope,{message:record.message,id:record.id})}}reportError(record);throw errorFromRecord(record)}}
+export const api:DragonBridge={...bridge,call:(method,input)=>guarded(method,()=>bridge.call(method,input),{...(input?.input??{}),projectId:input?.projectId}),importProject:()=>guarded('importProject',()=>bridge.importProject()),backupProject:id=>guarded('backupProject',()=>bridge.backupProject(id)),openFile:kind=>guarded('openFile',()=>bridge.openFile(kind)),saveFile:value=>guarded('saveFile',()=>bridge.saveFile(value))}
+export async function request(method:string,input?:any){const result=await api.call(method,input);if(result?.ok===false)throw Error(result.reason??'操作失败');return result}
+export const workflow=(projectId:string,input:AppRecord,requestId:string=crypto.randomUUID())=>request('workflow.write',{projectId,input,requestId})

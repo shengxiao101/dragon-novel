@@ -1,0 +1,10 @@
+.model-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:12px;background:var(--surface);border-radius:16px}
+.model-picker .picker-select{display:flex;flex-wrap:wrap;justify-content:space-between}
+.model-picker .catalog{max-height:min(36dvh,22rem);overscroll-behavior:contain}
+.model-picker .check-row{align-items:center;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}
+.model-picker .check-row span{min-width:0;overflow-wrap:anywhere}
+.model-picker .check-row small{display:block;font-size:.78rem;color:var(--muted);font-weight:400}
+.model-details .model-heading{text-align:left;justify-content:space-between;padding-block:12px;gap:8px}
+.model-details .provider-summary small{font-weight:400;color:var(--muted)}
+.model-policy summary{cursor:pointer;color:var(--purple);padding-block:12px}
+.model-details .field-row small{color:var(--muted);font-weight:400}

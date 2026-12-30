@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 235" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="far" x2="0" y2="1"><stop stop-color="#a09acc"/><stop offset="1" stop-color="#d3c6ea" stop-opacity=".14"/></linearGradient>
+ <linearGradient id="near" x2=".45" y2="1"><stop stop-color="#6a6299"/><stop offset="1" stop-color="#9186bc" stop-opacity=".22"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/><stop offset=".98" stop-color="white" stop-opacity="0"/></linearGradient>
+ <path id="spark" d="M0 -9Q1 -1 6 0Q1 1 0 9Q-1 1 -6 0Q-1 -1 0 -9"/>
+ <path id="fir" d="M0 0l-4 14 2-1-5 9 3-1-6 10 6-1-8 10 14-3 9 2-7-10 5 1-6-11 4 2-6-10 2 1Z"/>
+</defs>
+<circle cx="354" cy="106" r="79" fill="#fff5e5" opacity=".82"/>
+<g stroke="#b59862" stroke-width=".8" fill="none" opacity=".74"><circle cx="354" cy="106" r="85"/><circle cx="354" cy="106" r="89" stroke-dasharray="36 6 2 8 130 120"/></g>
+<g fill="#c8a76c"><use href="#spark" transform="translate(245 50)"/><use href="#spark" transform="translate(234 39) scale(.52)"/><use href="#spark" transform="translate(418 42)"/><use href="#spark" transform="translate(165 114) scale(.6)"/></g>
+<g fill="#fff"><use href="#spark" transform="translate(490 90)"/><use href="#spark" transform="translate(207 137)"/><circle cx="261" cy="36" r="2"/><circle cx="246" cy="77" r="2"/></g>
+<path fill="url(#far)" d="M0 165L69 181 140 146 151 151 180 131 189 137 215 116 225 119 260 93 273 105 281 104 299 122 333 139 357 129 405 148 465 114 476 117 502 101 540 73V235H0Z"/>
+<path fill="url(#mist)" opacity=".85" d="M88 158Q213 136 375 142L242 151 412 154 166 160Z"/>
+<path fill="url(#near)" opacity=".66" d="M0 124L26 137 45 158 85 155 135 192 165 190 202 172 220 174 254 154 270 155 307 131 328 151 374 174 394 176 461 148 499 149 540 117V235H0Z"/>
+<path fill="url(#mist)" opacity=".9" d="M105 200Q217 176 400 187L240 192 387 198 164 202Z"/>
+<g fill="#716399" opacity=".48"><use href="#fir" transform="translate(230 187) scale(.59)"/><use href="#fir" transform="translate(248 168) scale(.92 1.15)"/><use href="#fir" transform="translate(259 183) scale(.63 .94)"/><use href="#fir" transform="translate(279 155) scale(.84 1.52)"/><use href="#fir" transform="translate(303 159) scale(1.2 1.7)"/><use href="#fir" transform="translate(288 170) scale(.74 1.42)"/><path d="M0 189Q133 253 245 207L278 200 295 204 320 193 393 218 505 179 540 143V235H0Z"/></g>
+</svg>

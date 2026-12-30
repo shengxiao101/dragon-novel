@@ -1,0 +1,1261 @@
+{
+  "inputs": {
+    "packages/prompt-compiler/src/lib/text-length.js": {
+      "bytes": 241,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/novel-contracts/context-planning-scope.mjs": {
+      "bytes": 358,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/novel-contracts/preparation-blueprints.mjs": {
+      "bytes": 1603,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/preparation-blueprints.js": {
+      "bytes": 69,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/preparation-blueprints.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/preparation-blueprints.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/python-json.js": {
+      "bytes": 16874,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/json.js": {
+      "bytes": 338,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/python-json.js",
+          "kind": "import-statement",
+          "original": "./python-json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/python-json.js",
+          "kind": "import-statement",
+          "original": "./python-json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/hashing.js": {
+      "bytes": 298,
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/python-json.js",
+          "kind": "import-statement",
+          "original": "./python-json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/unit-memory-text.js": {
+      "bytes": 534,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/novel-contracts/character-fields.mjs": {
+      "bytes": 229,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/character-schema.js": {
+      "bytes": 6539,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/novel-contracts/character-fields.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/character-fields.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/character-volume-coverage.js": {
+      "bytes": 2735,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/character-schema.js",
+          "kind": "import-statement",
+          "original": "./character-schema.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/model-response.mjs": {
+      "bytes": 6059,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/runtime/model-failure.js": {
+      "bytes": 18875,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/model-response.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/model-response.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/volume-workflow-state.js": {
+      "bytes": 16491,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/preparation-blueprints.js",
+          "kind": "import-statement",
+          "original": "../lib/preparation-blueprints.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/unit-memory-text.js",
+          "kind": "import-statement",
+          "original": "../lib/unit-memory-text.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/character-volume-coverage.js",
+          "kind": "import-statement",
+          "original": "./character-volume-coverage.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/runtime/model-failure.js",
+          "kind": "import-statement",
+          "original": "../runtime/model-failure.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/creation-origin.js": {
+      "bytes": 497,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-context-profile.js": {
+      "bytes": 2072,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/novel-contracts/content-inspection.mjs": {
+      "bytes": 882,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/novel-contracts/blueprint-contract.mjs": {
+      "bytes": 9801,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/content-inspection.mjs",
+          "kind": "import-statement",
+          "original": "./content-inspection.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/blueprint-projections.mjs": {
+      "bytes": 2705,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/blueprint-contract.mjs",
+          "kind": "import-statement",
+          "original": "./blueprint-contract.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/blueprint-projections.js": {
+      "bytes": 88,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/blueprint-projections.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/blueprint-projections.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unit-memory-scope.js": {
+      "bytes": 1834,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-profile.js",
+          "kind": "import-statement",
+          "original": "./unified-context-profile.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-context-sources.js": {
+      "bytes": 16127,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/context-planning-scope.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/context-planning-scope.mjs"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/preparation-blueprints.js",
+          "kind": "import-statement",
+          "original": "../lib/preparation-blueprints.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/volume-workflow-state.js",
+          "kind": "import-statement",
+          "original": "./volume-workflow-state.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/runtime/model-failure.js",
+          "kind": "import-statement",
+          "original": "../runtime/model-failure.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/creation-origin.js",
+          "kind": "import-statement",
+          "original": "../lib/creation-origin.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/character-schema.js",
+          "kind": "import-statement",
+          "original": "./character-schema.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-profile.js",
+          "kind": "import-statement",
+          "original": "./unified-context-profile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/blueprint-projections.js",
+          "kind": "import-statement",
+          "original": "./blueprint-projections.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unit-memory-scope.js",
+          "kind": "import-statement",
+          "original": "./unit-memory-scope.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/character-quantity.mjs": {
+      "bytes": 841,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/preparation-output-schema.js": {
+      "bytes": 546,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/story-bible/phase-editor.js": {
+      "bytes": 21589,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/authoring-task-contract.js": {
+      "bytes": 3020,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/story-bible/phase-editor.js",
+          "kind": "import-statement",
+          "original": "../story-bible/phase-editor.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/portrait-policy.mjs": {
+      "bytes": 7225,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/portrait-task-contract.js": {
+      "bytes": 110,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/portrait-policy.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/portrait-policy.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/preparation-character-contract.js": {
+      "bytes": 4425,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/blueprint-contract.js": {
+      "bytes": 65,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/blueprint-contract.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/blueprint-contract.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/planning-card-contract.mjs": {
+      "bytes": 3528,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/content-inspection.mjs",
+          "kind": "import-statement",
+          "original": "./content-inspection.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/lib/planning-card-contract.js": {
+      "bytes": 69,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/planning-card-contract.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/planning-card-contract.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/prompt-task-contract.js": {
+      "bytes": 16052,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/character-quantity.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/character-quantity.mjs"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/preparation-output-schema.js",
+          "kind": "import-statement",
+          "original": "./preparation-output-schema.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/preparation-blueprints.js",
+          "kind": "import-statement",
+          "original": "../lib/preparation-blueprints.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/preparation-character-contract.js",
+          "kind": "import-statement",
+          "original": "./preparation-character-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/blueprint-contract.js",
+          "kind": "import-statement",
+          "original": "../lib/blueprint-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/planning-card-contract.js",
+          "kind": "import-statement",
+          "original": "../lib/planning-card-contract.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/prose-validation-contract.js": {
+      "bytes": 3223,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/character-schema.js",
+          "kind": "import-statement",
+          "original": "./character-schema.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/prose-rewrite.mjs": {
+      "bytes": 1163,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/model-response.mjs",
+          "kind": "import-statement",
+          "original": "./model-response.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/task-contract-registry.js": {
+      "bytes": 14579,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/preparation-output-schema.js",
+          "kind": "import-statement",
+          "original": "./preparation-output-schema.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/preparation-blueprints.js",
+          "kind": "import-statement",
+          "original": "../lib/preparation-blueprints.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/authoring-task-contract.js",
+          "kind": "import-statement",
+          "original": "./authoring-task-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/portrait-task-contract.js",
+          "kind": "import-statement",
+          "original": "./portrait-task-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/prompt-task-contract.js",
+          "kind": "import-statement",
+          "original": "./prompt-task-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/prose-validation-contract.js",
+          "kind": "import-statement",
+          "original": "./prose-validation-contract.js"
+        },
+        {
+          "path": "packages/novel-contracts/prose-rewrite.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/prose-rewrite.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/preparation-variants.js": {
+      "bytes": 6300,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/prompt-json.js": {
+      "bytes": 335,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-generation-rules.js": {
+      "bytes": 1523,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-task-contract.js": {
+      "bytes": 9410,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/character-quantity.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/character-quantity.mjs"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/task-contract-registry.js",
+          "kind": "import-statement",
+          "original": "./task-contract-registry.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/preparation-variants.js",
+          "kind": "import-statement",
+          "original": "./preparation-variants.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/preparation-blueprints.js",
+          "kind": "import-statement",
+          "original": "../lib/preparation-blueprints.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/prompt-json.js",
+          "kind": "import-statement",
+          "original": "./prompt-json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-generation-rules.js",
+          "kind": "import-statement",
+          "original": "./unified-generation-rules.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-context-assembler.js": {
+      "bytes": 4189,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/text-length.js",
+          "kind": "import-statement",
+          "original": "../lib/text-length.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-sources.js",
+          "kind": "import-statement",
+          "original": "./unified-context-sources.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-task-contract.js",
+          "kind": "import-statement",
+          "original": "./unified-task-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-generation-rules.js",
+          "kind": "import-statement",
+          "original": "./unified-generation-rules.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/task-contract-registry.js",
+          "kind": "import-statement",
+          "original": "./task-contract-registry.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-profile.js",
+          "kind": "import-statement",
+          "original": "./unified-context-profile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/volume-workflow-state.js",
+          "kind": "import-statement",
+          "original": "./volume-workflow-state.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unit-memory-scope.js",
+          "kind": "import-statement",
+          "original": "./unit-memory-scope.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/field-catalog.js": {
+      "bytes": 241266,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/worldbook-decorators.js": {
+      "bytes": 6586,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/worldbook-activate.js": {
+      "bytes": 119665,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/compat/field-catalog.js",
+          "kind": "import-statement",
+          "original": "./field-catalog.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/worldbook-decorators.js",
+          "kind": "import-statement",
+          "original": "./worldbook-decorators.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/worldbook-decorators.js",
+          "kind": "import-statement",
+          "original": "./worldbook-decorators.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/worldbook-import.js": {
+      "bytes": 318,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/story-bible/tavern-preset/env.js": {
+      "bytes": 57,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/story-bible/tavern-preset/divergences.js": {
+      "bytes": 8823,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/preset-formats.js": {
+      "bytes": 62955,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/compat/field-catalog.js",
+          "kind": "import-statement",
+          "original": "./field-catalog.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/prompt-order.js": {
+      "bytes": 2552,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/local-macro-dependencies.js": {
+      "bytes": 895,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/compat/preset-compile.js": {
+      "bytes": 135691,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/story-bible/tavern-preset/env.js",
+          "kind": "import-statement",
+          "original": "../story-bible/tavern-preset/env.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/story-bible/tavern-preset/divergences.js",
+          "kind": "import-statement",
+          "original": "../story-bible/tavern-preset/divergences.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/field-catalog.js",
+          "kind": "import-statement",
+          "original": "./field-catalog.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-formats.js",
+          "kind": "import-statement",
+          "original": "./preset-formats.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/prompt-order.js",
+          "kind": "import-statement",
+          "original": "./prompt-order.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/local-macro-dependencies.js",
+          "kind": "import-statement",
+          "original": "./local-macro-dependencies.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/compilation-service.js": {
+      "bytes": 21610,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/compat/worldbook-activate.js",
+          "kind": "import-statement",
+          "original": "../compat/worldbook-activate.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/worldbook-import.js",
+          "kind": "import-statement",
+          "original": "../compat/worldbook-import.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "../compat/preset-compile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "../compat/preset-compile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/validation-result-channel.js": {
+      "bytes": 2875,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/response-result-channel.js": {
+      "bytes": 3311,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/preparation-output-schema.js",
+          "kind": "import-statement",
+          "original": "./preparation-output-schema.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/validation-result-channel.js",
+          "kind": "import-statement",
+          "original": "./validation-result-channel.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/session-message-layout.mjs": {
+      "bytes": 1232,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/session-message-layout.js": {
+      "bytes": 112,
+      "imports": [
+        {
+          "path": "packages/novel-contracts/session-message-layout.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/session-message-layout.mjs"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/runtime/text-completion.js": {
+      "bytes": 2394,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/constant-macro-proof.js": {
+      "bytes": 854,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/generation-worldbook.js": {
+      "bytes": 2718,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/cache-aware-placement.js": {
+      "bytes": 3771,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/generation-worldbook.js",
+          "kind": "import-statement",
+          "original": "./generation-worldbook.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-preset-layout.js": {
+      "bytes": 20166,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/constant-macro-proof.js",
+          "kind": "import-statement",
+          "original": "./constant-macro-proof.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "../compat/preset-compile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/worldbook-activate.js",
+          "kind": "import-statement",
+          "original": "../compat/worldbook-activate.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/text-length.js",
+          "kind": "import-statement",
+          "original": "../lib/text-length.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/cache-aware-placement.js",
+          "kind": "import-statement",
+          "original": "./cache-aware-placement.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-context-budget.js": {
+      "bytes": 6378,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "../compat/preset-compile.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/novel-contracts/prompt-layout-policy.mjs": {
+      "bytes": 652,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/context-reference-policy.js": {
+      "bytes": 1128,
+      "imports": [],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/reference-message-layout.js": {
+      "bytes": 13948,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/lib/text-length.js",
+          "kind": "import-statement",
+          "original": "../lib/text-length.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/volume-workflow-state.js",
+          "kind": "import-statement",
+          "original": "./volume-workflow-state.js"
+        },
+        {
+          "path": "packages/novel-contracts/prompt-layout-policy.mjs",
+          "kind": "import-statement",
+          "original": "../../../novel-contracts/prompt-layout-policy.mjs"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/context-reference-policy.js",
+          "kind": "import-statement",
+          "original": "./context-reference-policy.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-request-compiler.js": {
+      "bytes": 7371,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/compilation-service.js",
+          "kind": "import-statement",
+          "original": "./compilation-service.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "../compat/preset-compile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/response-result-channel.js",
+          "kind": "import-statement",
+          "original": "./response-result-channel.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/session-message-layout.js",
+          "kind": "import-statement",
+          "original": "./session-message-layout.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/runtime/text-completion.js",
+          "kind": "import-statement",
+          "original": "../runtime/text-completion.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-preset-layout.js",
+          "kind": "import-statement",
+          "original": "./unified-preset-layout.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-budget.js",
+          "kind": "import-statement",
+          "original": "./unified-context-budget.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/reference-message-layout.js",
+          "kind": "import-statement",
+          "original": "./reference-message-layout.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/host/unified-prompt-builder.js": {
+      "bytes": 24269,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-assembler.js",
+          "kind": "import-statement",
+          "original": "./unified-context-assembler.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-sources.js",
+          "kind": "import-statement",
+          "original": "./unified-context-sources.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-task-contract.js",
+          "kind": "import-statement",
+          "original": "./unified-task-contract.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/json.js",
+          "kind": "import-statement",
+          "original": "../lib/json.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/hashing.js",
+          "kind": "import-statement",
+          "original": "../lib/hashing.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-context-profile.js",
+          "kind": "import-statement",
+          "original": "./unified-context-profile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-request-compiler.js",
+          "kind": "import-statement",
+          "original": "./unified-request-compiler.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/prompt-json.js",
+          "kind": "import-statement",
+          "original": "./prompt-json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/src/entry.mjs": {
+      "bytes": 316,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/host/unified-prompt-builder.js",
+          "kind": "import-statement",
+          "original": "./host/unified-prompt-builder.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/host/unified-request-compiler.js",
+          "kind": "import-statement",
+          "original": "./host/unified-request-compiler.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/compat/preset-compile.js",
+          "kind": "import-statement",
+          "original": "./compat/preset-compile.js"
+        },
+        {
+          "path": "packages/prompt-compiler/src/lib/python-json.js",
+          "kind": "import-statement",
+          "original": "./lib/python-json.js"
+        }
+      ],
+      "format": "esm"
+    },
+    "packages/prompt-compiler/entry.mjs": {
+      "bytes": 32,
+      "imports": [
+        {
+          "path": "packages/prompt-compiler/src/entry.mjs",
+          "kind": "import-statement",
+          "original": "./src/entry.mjs"
+        }
+      ],
+      "format": "esm"
+    }
+  },
+  "outputs": {
+    "packages/prompt-compiler/dist/index.mjs": {
+      "imports": [
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        },
+        {
+          "path": "node:crypto",
+          "kind": "import-statement",
+          "external": true
+        }
+      ],
+      "exports": [
+        "buildMacroEnvironment",
+        "canonicalJson",
+        "compilePrompt",
+        "compileUnifiedRequest",
+        "createPromptSnapshot",
+        "normalizeTaskDescriptor",
+        "taskDescriptor"
+      ],
+      "entryPoint": "packages/prompt-compiler/entry.mjs",
+      "inputs": {
+        "packages/prompt-compiler/src/lib/text-length.js": {
+          "bytesInOutput": 168
+        },
+        "packages/novel-contracts/context-planning-scope.mjs": {
+          "bytesInOutput": 280
+        },
+        "packages/novel-contracts/preparation-blueprints.mjs": {
+          "bytesInOutput": 2493
+        },
+        "packages/prompt-compiler/src/lib/preparation-blueprints.js": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/src/lib/json.js": {
+          "bytesInOutput": 42
+        },
+        "packages/prompt-compiler/src/lib/python-json.js": {
+          "bytesInOutput": 4005
+        },
+        "packages/prompt-compiler/src/lib/hashing.js": {
+          "bytesInOutput": 136
+        },
+        "packages/prompt-compiler/src/lib/unit-memory-text.js": {
+          "bytesInOutput": 482
+        },
+        "packages/novel-contracts/character-fields.mjs": {
+          "bytesInOutput": 220
+        },
+        "packages/prompt-compiler/src/host/character-schema.js": {
+          "bytesInOutput": 3509
+        },
+        "packages/novel-contracts/model-response.mjs": {
+          "bytesInOutput": 3582
+        },
+        "packages/prompt-compiler/src/runtime/model-failure.js": {
+          "bytesInOutput": 1451
+        },
+        "packages/prompt-compiler/src/host/volume-workflow-state.js": {
+          "bytesInOutput": 1365
+        },
+        "packages/prompt-compiler/src/lib/creation-origin.js": {
+          "bytesInOutput": 54
+        },
+        "packages/prompt-compiler/src/host/unified-context-profile.js": {
+          "bytesInOutput": 1935
+        },
+        "packages/novel-contracts/content-inspection.mjs": {
+          "bytesInOutput": 91
+        },
+        "packages/novel-contracts/blueprint-contract.mjs": {
+          "bytesInOutput": 7908
+        },
+        "packages/novel-contracts/blueprint-projections.mjs": {
+          "bytesInOutput": 2195
+        },
+        "packages/prompt-compiler/src/host/blueprint-projections.js": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/src/host/unit-memory-scope.js": {
+          "bytesInOutput": 1743
+        },
+        "packages/prompt-compiler/src/host/unified-context-sources.js": {
+          "bytesInOutput": 14074
+        },
+        "packages/novel-contracts/character-quantity.mjs": {
+          "bytesInOutput": 1250
+        },
+        "packages/prompt-compiler/src/host/preparation-output-schema.js": {
+          "bytesInOutput": 542
+        },
+        "packages/prompt-compiler/src/story-bible/phase-editor.js": {
+          "bytesInOutput": 30794
+        },
+        "packages/prompt-compiler/src/host/authoring-task-contract.js": {
+          "bytesInOutput": 4708
+        },
+        "packages/novel-contracts/portrait-policy.mjs": {
+          "bytesInOutput": 12351
+        },
+        "packages/prompt-compiler/src/host/portrait-task-contract.js": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/src/host/preparation-character-contract.js": {
+          "bytesInOutput": 7495
+        },
+        "packages/prompt-compiler/src/lib/blueprint-contract.js": {
+          "bytesInOutput": 0
+        },
+        "packages/novel-contracts/planning-card-contract.mjs": {
+          "bytesInOutput": 1236
+        },
+        "packages/prompt-compiler/src/lib/planning-card-contract.js": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/src/host/prompt-task-contract.js": {
+          "bytesInOutput": 25107
+        },
+        "packages/prompt-compiler/src/host/prose-validation-contract.js": {
+          "bytesInOutput": 5566
+        },
+        "packages/novel-contracts/prose-rewrite.mjs": {
+          "bytesInOutput": 1082
+        },
+        "packages/prompt-compiler/src/host/task-contract-registry.js": {
+          "bytesInOutput": 17699
+        },
+        "packages/prompt-compiler/src/host/preparation-variants.js": {
+          "bytesInOutput": 1576
+        },
+        "packages/prompt-compiler/src/host/prompt-json.js": {
+          "bytesInOutput": 261
+        },
+        "packages/prompt-compiler/src/host/unified-generation-rules.js": {
+          "bytesInOutput": 2203
+        },
+        "packages/prompt-compiler/src/host/unified-task-contract.js": {
+          "bytesInOutput": 9742
+        },
+        "packages/prompt-compiler/src/host/unified-context-assembler.js": {
+          "bytesInOutput": 4070
+        },
+        "packages/prompt-compiler/src/compat/field-catalog.js": {
+          "bytesInOutput": 319182
+        },
+        "packages/prompt-compiler/src/compat/worldbook-decorators.js": {
+          "bytesInOutput": 1136
+        },
+        "packages/prompt-compiler/src/compat/worldbook-activate.js": {
+          "bytesInOutput": 73043
+        },
+        "packages/prompt-compiler/src/compat/worldbook-import.js": {
+          "bytesInOutput": 401
+        },
+        "packages/prompt-compiler/src/story-bible/tavern-preset/env.js": {
+          "bytesInOutput": 67
+        },
+        "packages/prompt-compiler/src/story-bible/tavern-preset/divergences.js": {
+          "bytesInOutput": 5187
+        },
+        "packages/prompt-compiler/src/compat/preset-formats.js": {
+          "bytesInOutput": 14380
+        },
+        "packages/prompt-compiler/src/compat/prompt-order.js": {
+          "bytesInOutput": 1848
+        },
+        "packages/prompt-compiler/src/compat/local-macro-dependencies.js": {
+          "bytesInOutput": 561
+        },
+        "packages/prompt-compiler/src/compat/preset-compile.js": {
+          "bytesInOutput": 76277
+        },
+        "packages/prompt-compiler/src/host/compilation-service.js": {
+          "bytesInOutput": 11165
+        },
+        "packages/prompt-compiler/src/host/validation-result-channel.js": {
+          "bytesInOutput": 1576
+        },
+        "packages/prompt-compiler/src/host/response-result-channel.js": {
+          "bytesInOutput": 2236
+        },
+        "packages/novel-contracts/session-message-layout.mjs": {
+          "bytesInOutput": 1002
+        },
+        "packages/prompt-compiler/src/host/session-message-layout.js": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/src/runtime/text-completion.js": {
+          "bytesInOutput": 2292
+        },
+        "packages/prompt-compiler/src/host/constant-macro-proof.js": {
+          "bytesInOutput": 713
+        },
+        "packages/prompt-compiler/src/host/generation-worldbook.js": {
+          "bytesInOutput": 1253
+        },
+        "packages/prompt-compiler/src/host/cache-aware-placement.js": {
+          "bytesInOutput": 2637
+        },
+        "packages/prompt-compiler/src/host/unified-preset-layout.js": {
+          "bytesInOutput": 15726
+        },
+        "packages/prompt-compiler/src/host/unified-context-budget.js": {
+          "bytesInOutput": 1845
+        },
+        "packages/novel-contracts/prompt-layout-policy.mjs": {
+          "bytesInOutput": 788
+        },
+        "packages/prompt-compiler/src/host/context-reference-policy.js": {
+          "bytesInOutput": 1219
+        },
+        "packages/prompt-compiler/src/host/reference-message-layout.js": {
+          "bytesInOutput": 14527
+        },
+        "packages/prompt-compiler/src/host/unified-request-compiler.js": {
+          "bytesInOutput": 6405
+        },
+        "packages/prompt-compiler/src/host/unified-prompt-builder.js": {
+          "bytesInOutput": 23050
+        },
+        "packages/prompt-compiler/src/entry.mjs": {
+          "bytesInOutput": 0
+        },
+        "packages/prompt-compiler/entry.mjs": {
+          "bytesInOutput": 0
+        }
+      },
+      "bytes": 753676
+    }
+  }
+}

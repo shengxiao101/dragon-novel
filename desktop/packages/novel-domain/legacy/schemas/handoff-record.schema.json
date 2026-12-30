@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/handoff-record.schema.json",
+  "title": "Handoff Record（交接记录）",
+  "x-contract-version": 3,
+  "x-rules": [
+    "所有必需检查通过后才能签发 ready；maker 读取时还要核对当前文件——ready 不是永久通行证",
+    "任何有关对象改变，都使依赖它的交接摘要失配并提示重新审阅",
+    "只读审计不得自动修改 status"
+  ],
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "contract_version", "volume", "state_basis", "status",
+    "required_roles", "authoring_policy", "illustration", "audit"
+  ],
+  "properties": {
+    "contract_version": { "type": "integer", "minimum": 1 },
+    "volume": { "type": "string", "pattern": "^volume-[0-9]{2,}$" },
+    "status": { "enum": ["ready", "blocked", "needs-review", "stale"] },
+    "state_basis": {
+      "enum": ["initial", "volume-start", "volume-range-start", "committed-ending", "planned-ending"]
+    },
+    "branch": { "type": ["string", "null"] },
+    "commit_id": { "type": ["string", "null"] },
+    "inputs": {
+      "type": "object",
+      "description": "创建时的有效输入摘要（来源快照 + 逐文件指纹）。",
+      "additionalProperties": true
+    },
+    "required_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["entity_id", "object_id", "object_digest"],
+        "properties": {
+          "entity_id": { "type": "string", "minLength": 1 },
+          "object_id": { "type": "string", "minLength": 1 },
+          "object_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "card_tier": { "enum": ["primary", "secondary"] },
+          "adoption": { "enum": ["candidate", "compatible", "adopted", "excluded"] }
+        }
+      }
+    },
+    "authoring_policy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["revision", "digest"],
+      "properties": {
+        "revision": { "type": "integer", "minimum": 1 },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "applied_override_ids": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "description": "卷纲/单元/章节产物清单与摘要。",
+      "additionalProperties": true
+    },
+    "illustration": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["required", "verified", "waived"],
+      "properties": {
+        "required": { "type": "array", "items": { "type": "string" } },
+        "verified": { "type": "array", "items": { "type": "string" } },
+        "waived": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "covered": { "type": "array", "items": { "type": "string" } },
+        "errors": { "type": "array", "items": { "type": "object" } },
+        "warnings": { "type": "array", "items": { "type": "object" } },
+        "excluded": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "明确排除项：『没检查』不能显示成『全部通过』。"
+        }
+      }
+    }
+  }
+}

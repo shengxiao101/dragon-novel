@@ -1,0 +1,9 @@
+:lang(en) .topbar .top-title strong {font-size:17px; letter-spacing:0; white-space:nowrap}
+:lang(en) .topbar .bookplate {letter-spacing:.12em}
+:lang(en) .bottom-nav button {letter-spacing:0; font-size:11px}
+:lang(en) .sheet .button {white-space:normal; overflow-wrap:anywhere; line-height:1.25}
+:lang(en) .shelf-hero h1 {letter-spacing:-.025em; line-height:1.22}
+:lang(en) .short-step {font-size:10px; letter-spacing:0}
+@media (max-width:370px) { :lang(en) .topbar .bookplate {display:none} }
+
+

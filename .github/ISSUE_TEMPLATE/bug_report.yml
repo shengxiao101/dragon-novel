@@ -1,0 +1,59 @@
+name: 缺陷报告 / Bug Report
+description: 报告桌面端或安卓端的异常行为 / Report a bug on Desktop or Android
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索已有 Issues。**切勿上传** API Key、未脱敏数据库、包含私人稿件的作品 ZIP 备份或签名密钥。
+        如涉及安全漏洞，请勿公开提交，改用 [安全漏洞私密报告通道](https://github.com/shengxiao101/dragon-novel/security/advisories/new)。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 运行平台 / Platform
+      options:
+        - Windows x64（安装版 Setup）
+        - Windows x64（便携版 Portable）
+        - Linux x64（AppImage）
+        - Linux x64（tar.gz 便携包）
+        - Android（APK）
+        - 从源码构建 / Source build
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本与系统版本 / App & OS Version
+      placeholder: "例如：桌面端 0.1.0 (Windows 11 24H2) 或 Android 0.2.0-beta.39 (Android 15)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / What happened?
+      description: 简述你遇到的现象以及预期行为。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 观察到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏后的报错信息或截图 / Sanitized error details
+      description: 请先移除 API Key、私人接口地址、作品正文或个人文件路径。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认 / Privacy check
+      options:
+        - label: 我已确认以上内容不包含 API Key、个人隐私或未脱敏作品库 / No API keys or private data included
+          required: true

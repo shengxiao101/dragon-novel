@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/story-bible.schema.json",
+  "title": "Story Bible Frontmatter Contract",
+  "x-id-placeholder-pattern": "(^|[-_])(XX|XXX|OBJECT-ID|OBJECT|示例|例子|测试)([-_]|$)",
+  "x-contract-version": 3,
+  "x-identity-fields": {
+    "entity_id": "跨卷不变的实体 ID（如 CHAR-A）。它只是**引用**：身份的权威在 _meta/实体登记表.json，卡片不能靠写一个 entity_id 创建或改变身份。",
+    "id": "文件对象的唯一 ID（如 CHAR-A-V01），全库不得重复；每卷**不复用**同一个 id，否则上下文依赖表与 maker 索引按唯一 ID 建表会互相覆盖。",
+    "scope": "global=整书恒定对象（放类型根目录）；volume=只在特定卷成立（放 <类型目录>/volume-NN/）。缺省按 volume 处理——\"放在根目录\"本身不构成全局作用域的证据。",
+    "volume": "卡片作用域卷号，形如 volume-01。宽度不设两位上限（09→10、99→100 都必须成立）。",
+    "state_basis": "本卷状态从哪个时点推出来。planned-ending 只是预规划，不得当作已发生事实。",
+    "derived_from": "来源沿革（provenance）。**不触发**旧卷正文的运行时加载；需要加载的依赖请写 depends_on。",
+    "usage_refs": "本卷卷纲/章节计划使用的本卷对象；解析前必须先验证本卷采用资格与冲突规则。",
+    "adoption": "副卡采用状态机 candidate → compatible → adopted（也可 excluded）。普通采用不强制晋升 primary。"
+  },
+  "type": "object",
+  "required": ["id", "type", "status", "source", "last_reviewed"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(SB|WB|CHAR|FAC|LOC|ITEM|ARC|VOL)-[A-Z0-9\\u4e00-\\u9fff]+(?:-[A-Z0-9\\u4e00-\\u9fff]+)*$"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "story-bible-index",
+        "terminology",
+        "world-domain",
+        "project-brief",
+        "story-architecture",
+        "technique-config",
+        "master-outline",
+        "plot-arc",
+        "plot-tracking",
+        "narrative-ledger-index",
+        "character",
+        "faction",
+        "location",
+        "item-or-ability",
+        "truth",
+        "volume-outline",
+        "volume-beats",
+        "mystery-ledger",
+        "progression-ledger",
+        "conflict-ledger",
+        "episode-ledger",
+        "chapter-card",
+        "foreshadowing-ledger",
+        "reader-promise",
+        "multi-party-conflict",
+        "mystery",
+        "progression",
+        "resource-loop",
+        "relationship-ledger"
+      ]
+    },
+    "status": {
+      "enum": ["confirmed", "draft", "needs-review", "deprecated"]
+    },
+    "source": {
+      "type": "string"
+    },
+    "last_reviewed": {
+      "type": "string",
+      "format": "date"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "可选：对象版本号（如 0.1.0），长跑中每次重要变更递增，配合 changelog 追踪演化轨迹。缺省视为未启用版本管理。"
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "note": { "type": "string", "minLength": 1 }
+        },
+        "required": ["date", "note"],
+        "additionalProperties": false
+      },
+      "description": "可选：变更记录，每项为 {date, note}；date 用 ISO 日期，note 一句说明改了什么。与 version 配套。"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "allowed_pov": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "可选：允许在语义召回中看到本对象的 POV 角色 ID 列表（CHAR-*）。缺省=不限制。创作侧 runtime/canon_recall.py 把它写进 SemanticIndex 文档的 metadata 并据此过滤，但此前它只出现在创作侧文档里、设定侧从不产出，第三道过滤因此恒为 null（等于不过滤）。登记在此后，设定侧校验与文档才与消费方对齐。"
+    },
+    "activation": {
+      "type": "object",
+      "description": "可选的 Story Bible 动态激活条件；缺失时保持旧项目语义。",
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "characters": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "locations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "events": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "volume_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "chapter_range": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "always_on": { "type": "boolean" },
+        "never": {
+          "type": "boolean",
+          "description": "true=无条件压制本条，等价于正文行内 @@never。创作侧 runtime/activation.py 会读取该键；未登记时写它的卡片会被 ACTIVATION_UNKNOWN_FIELD 拒绝，运行时的压制分支因此永远走不到。"
+        },
+        "recursive": { "type": "boolean" },
+        "priority": { "type": "integer" },
+        "scan_span": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "仅作向后兼容保留：真正的 scan_span 是 ContextRequest 的请求级字段（一次编译只有一份历史扫描文本）。写在 activation 上不生效，校验会给出 ACTIVATION_SCAN_SPAN_INERT 提醒。"
+        },
+        "secondary_keywords": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "次键，仅当主键命中后才评估。"
+        },
+        "selective_logic": {
+          "type": "string",
+          "enum": ["AND_ANY", "ALL", "NOT_ANY", "NOT_ALL"],
+          "description": "多键之间的选择逻辑；缺省 AND_ANY。"
+        },
+        "inclusion_group": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "互斥组，同组只允许出一条。"
+        },
+        "group_override": {
+          "type": "boolean",
+          "description": "true=组内无条件胜出。"
+        },
+        "recursion_max_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "本条向外扩散的最大层数；缺省复用全局。"
+        },
+        "prevent_recursion": {
+          "type": "boolean",
+          "description": "true=本条命中后不再向外触发依赖。"
+        },
+        "exclude_recursion": {
+          "type": "boolean",
+          "description": "true=本条不允许被递归拉起，只能靠直接命中。"
+        },
+        "recursion_delay": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "本条最早在第几层递归才可被拉起。"
+        },
+        "sticky_chapters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "激活后 N 章内持续激活；默认 0。"
+        },
+        "cooldown_chapters": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "停止后 N 章内不再激活；默认 0。"
+        },
+        "delay_until_chapter": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "第 N 章之前一律压制（后置揭露/防剧透）。"
+        },
+        "ignore_budget": {
+          "type": "boolean",
+          "description": "true=预算裁剪时豁免。"
+        },
+        "placement": {
+          "type": "string",
+          "enum": ["volume_head", "task_adjacent", "named_slot"],
+          "description": "注入位置策略。"
+        },
+        "slot_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "placement=named_slot 时必填。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "replaced_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deprecation_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card_tier": {
+      "type": "string",
+      "enum": ["primary", "secondary"],
+      "description": "主卡/副卡分层。primary=本项目自建，是唯一权威；secondary=从酒馆（SillyTavern）角色卡/世界卡导入的素材，服从主卡，冲突时改副卡。缺省视为 primary（旧项目不受影响）。"
+    },
+    "entity_id": {
+      "type": "string",
+      "pattern": "^(SB|WB|CHAR|FAC|LOC|ITEM|ARC|VOL)-[A-Z0-9\\u4e00-\\u9fff]+(?:-[A-Z0-9\\u4e00-\\u9fff]+)*$",
+      "description": "跨卷不变的稳定实体 ID（如 CHAR-A）。它是受校验的**引用**，不是第二份可存放动态状态的角色对象；同一 entity_id 在同一个 volume 下只允许一个有效状态对象。"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["global", "volume"],
+      "description": "时间范围：global=整书恒定，volume=只在特定卷成立。缺省按 volume 处理。"
+    },
+    "volume": {
+      "type": "string",
+      "pattern": "^volume-[0-9]{2,}$",
+      "description": "卡片作用域卷号（如 volume-01）。与对象所在目录的卷号必须一致；宽度不设两位上限。"
+    },
+    "state_basis": {
+      "type": "string",
+      "enum": ["initial", "volume-start", "volume-range-start", "committed-ending", "planned-ending"],
+      "description": "本卷状态的依据时点。committed-ending=上一卷**已提交**正文的卷末状态；planned-ending=预规划草案（明确是计划，不能作为正文事实）。"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "来源沿革（如 [CHAR-B-V01]）。它**不触发**运行时加载；只有 depends_on 才表示当前创作所需依赖。两者混用会把历代状态全部带进上下文。"
+    },
+    "usage_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "本卷卷纲/章节计划实际使用的本卷对象 ID。可以引用经过兼容、确认并取得本卷采用资格的副卡；解析前必须验证本卷采用资格与冲突规则，不能交给通用依赖展开直接加载。"
+    },
+    "source_refs": {
+      "type": "array",
+      "description": "来源片段定位（来源 ID + 指针），把卡上的每段内容指回原文件。",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string", "minLength": 1 },
+          "pointer": { "type": "string", "minLength": 1 }
+        },
+        "required": ["source_id", "pointer"],
+        "additionalProperties": false
+      }
+    },
+    "adoption": {
+      "type": "object",
+      "description": "副卡本卷采用状态机：candidate → compatible → adopted，也可转为 excluded。自动拆分产物一律从 candidate 起步。",
+      "properties": {
+        "status": { "type": "string", "enum": ["candidate", "compatible", "adopted", "excluded"] },
+        "volume": { "type": "string", "pattern": "^volume-[0-9]{2,}$" },
+        "against": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true,
+          "description": "本次采用所依据的本卷主对象 ID。"
+        },
+        "evidence": { "type": "string", "minLength": 1 },
+        "adopted_at": { "type": "string", "format": "date" }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    },
+    "visual_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "仅影响视觉的输入摘要（外观、衣着、模型、工作流、提示词、种子、尺寸）。与整张卡摘要分开保存：目标/关系等非视觉文字更新不该必然浪费算力重画。"
+    },
+    "secondary_compat": {
+      "type": "object",
+      "description": "仅副卡使用：最近一次对主卡做兼容调整的结论。主卡角色（P2）与世界观（P3）齐备后由 scripts/sync_secondary_cards.py 写入。",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending", "adjusted", "kept", "deprecated"],
+          "description": "pending=尚未调整（副卡不得标记 confirmed）；adjusted=已对齐主卡。"
+        },
+        "against": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true,
+          "description": "本次对齐所依据的主卡对象 ID。"
+        },
+        "adjusted_at": { "type": "string", "format": "date" },
+        "notes": { "type": "string", "minLength": 1 }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": ["confirmed", "needs-review", "deprecated"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "deprecated" } } },
+      "then": {
+        "anyOf": [
+          { "required": ["replaced_by"] },
+          { "required": ["deprecation_reason"] }
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

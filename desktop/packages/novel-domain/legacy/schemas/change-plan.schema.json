@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-setting-skill/change-plan.schema.json",
+  "title": "Novel Setting Change Plan Contract",
+  "type": "object",
+  "required": [
+    "version",
+    "mode",
+    "scope",
+    "read_set",
+    "write_set",
+    "change_set",
+    "approval_required",
+    "approval",
+    "validation",
+    "plan_digest"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "mode": { "enum": ["incremental-edit", "handoff", "innovation"] },
+    "scope": { "type": "object" },
+    "read_set": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "write_set": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "change_set": { "type": "array" },
+    "approval_required": { "const": true },
+    "approval": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending", "approved", "rejected"] },
+        "approved_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      },
+      "additionalProperties": true
+    },
+    "validation": { "type": "array" },
+    "preconditions": {
+      "$comment": "写集目标在计划生成时的内容摘要；null 表示计划生成时该文件不存在。",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/safeRelativePath" },
+      "additionalProperties": { "$ref": "#/$defs/sha256OrNull" }
+    },
+    "source_preconditions": {
+      "$comment": "已审阅草案读到的来源正文指纹（不含选择规则，兼容字段）。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceFingerprint" }
+    },
+    "source_snapshot": {
+      "$comment": "来源快照：版本 + 选择规则 + 路径集合 + 逐文件指纹；带选择规则才能重新枚举来源范围。",
+      "type": "object",
+      "required": ["version", "selector", "fingerprints"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "selector": { "type": "object" },
+        "paths": { "type": "array", "items": { "$ref": "#/$defs/safeRelativePath" } },
+        "fingerprints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sourceFingerprint" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "plan_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "safeRelativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\\\]*(?:/[^\\\\]*)*$",
+      "$comment": "项目根内的相对路径：禁止绝对路径、上跳与反斜杠分隔符。"
+    },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "sha256OrNull": {
+      "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }]
+    },
+    "sourceFingerprint": {
+      "type": "object",
+      "required": ["path", "state", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/safeRelativePath" },
+        "state": {
+          "enum": ["file", "missing", "unreadable", "no-root"],
+          "$comment": "file=正常读取；missing=不存在；unreadable=存在但读不了；no-root=调用方未给项目根。"
+        },
+        "sha256": {
+          "anyOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "const": "" }
+          ],
+          "$comment": "state 为 file 时必须是 64 位小写十六进制摘要，其余状态为空串。"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

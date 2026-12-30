@@ -1,0 +1,183 @@
+import {_electron as electron} from 'playwright'
+import assert from 'node:assert/strict'
+import {mkdtempSync,mkdirSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join,resolve} from 'node:path'
+import {createServer} from 'node:http'
+const home=mkdtempSync(join(tmpdir(),'dragon-settings-')),requests=[]
+let hold=false,catalogStarted,largeCatalog=false
+const server=createServer(async(req,res)=>{
+ let raw='';for await(const part of req)raw+=part
+ requests.push({path:req.url,method:req.method,key:req.headers.authorization,body:raw?JSON.parse(raw):null})
+ if(req.headers.authorization==='Bearer reject-key'){res.writeHead(401);res.end('{}');return}
+ if(req.method==='GET'){
+  if(hold){catalogStarted?.();return}
+  res.setHeader('content-type','application/json')
+  if(req.url==='/v1/models/model-c'){res.end(JSON.stringify({id:'model-c',context_window:2097152,max_output_tokens:262144}));return}
+  if(req.url!=='/v1/models'){res.writeHead(404);res.end('{}');return}
+  const data=[{id:'model-b'},{id:'model-a',context_window:1048576,max_output_tokens:393216},{id:'model-a'}]
+  if(largeCatalog)data.push(...Array.from({length:145},(_,i)=>({id:`more-${String(i).padStart(3,'0')}`})))
+  res.end(JSON.stringify({data}));return
+ }
+ res.writeHead(200,{'content-type':'text/event-stream'});res.end('data: '+JSON.stringify({choices:[{...(req.url.endsWith('/chat/completions')?{delta:{content:'OK'}}:{text:'OK'}),finish_reason:'stop'}]})+'\n\ndata: [DONE]\n\n')
+})
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+const url=`http://127.0.0.1:${server.address().port}/v1`,env={...process.env,DRAGON_DATA_HOME:join(home,'library'),DRAGON_SMOKE:'1'}
+delete env.ELECTRON_RUN_AS_NODE;delete env.DRAGON_DEV_URL
+const packaged=process.argv.includes('--packaged'),args=[`--user-data-dir=${join(home,'profile')}`]
+let app
+try{
+ app=await electron.launch({...packaged?{executablePath:resolve('artifacts/win-unpacked/龙娘代写.exe'),args}:{args:['.',...args]},env,timeout:45000})
+ const page=await app.firstWindow(),errors=[];page.setDefaultTimeout(15000);console.log('供应商 UI：窗口已建立');page.on('pageerror',e=>errors.push(e.message));page.on('dialog',dialog=>dialog.accept())
+ const read=()=>page.evaluate(()=>window.dragon.call('settings.read'))
+ const choose=async(label,text)=>{await page.getByLabel(label,{exact:true}).click();await page.getByRole('option',{name:text,exact:true}).click()}
+ await page.getByRole('heading',{name:/故事的下一页/}).waitFor()
+ await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByRole('button',{name:'模型连接',exact:true}).click()
+ const dialog=page.getByRole('dialog',{name:'设置',exact:true})
+ await dialog.getByRole('heading',{name:'添加你的第一个供应商'}).waitFor()
+ await dialog.getByRole('button',{name:'添加供应商',exact:true}).first().click()
+ await dialog.getByLabel('供应商名称',{exact:true}).fill('我的中转站')
+ await dialog.getByLabel('API 地址',{exact:true}).fill(url)
+ await dialog.getByLabel('API Key',{exact:true}).fill('draft-secret')
+ await dialog.getByRole('button',{name:'获取模型',exact:true}).click()
+ await dialog.getByRole('region',{name:'可添加的模型'}).waitFor();console.log('供应商 UI：目录已获取')
+ assert.equal((await read()).profiles.length,0,'获取目录不能隐式保存')
+ assert.equal(await dialog.getByRole('checkbox',{name:'model-a',exact:true}).count(),1)
+ assert.equal(await dialog.getByRole('checkbox',{name:'model-a',exact:true}).isChecked(),true)
+ assert.equal(await dialog.getByRole('checkbox',{name:'model-b',exact:true}).isChecked(),true)
+ await dialog.getByRole('checkbox',{name:'model-b',exact:true}).uncheck()
+ const heading=dialog.locator('.provider-card-heading').first()
+ await heading.click();await heading.click()
+ const restoredSelection=await Promise.all(['model-a','model-b'].map(name=>dialog.getByRole('checkbox',{name,exact:true}).isChecked()))
+ if(!restoredSelection[0])await dialog.getByRole('checkbox',{name:'model-a',exact:true}).check()
+ assert.equal(await dialog.getByRole('button',{name:'添加所选模型（1）',exact:true}).isEnabled(),true)
+ await dialog.getByRole('checkbox',{name:'model-b',exact:true}).check()
+ await dialog.getByRole('button',{name:'添加所选模型（2）',exact:true}).click()
+ assert.equal(await dialog.getByLabel('接口协议',{exact:true}).count(),1)
+ assert.equal(await dialog.getByLabel('接口协议',{exact:true}).evaluate(element=>{
+  const root=element.closest('.provider-fields'),key=root.querySelector('input[type=password]'),toolbar=root.querySelector('.provider-model-toolbar')
+  return !!(key.compareDocumentPosition(element)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(element.compareDocumentPosition(toolbar)&Node.DOCUMENT_POSITION_FOLLOWING)
+ }),true)
+ const modelA=dialog.getByRole('region',{name:'模型 model-a',exact:true})
+ await modelA.locator('.provider-model-toggle').click();await modelA.locator('summary').click()
+ assert.equal(await modelA.getByLabel('上下文上限',{exact:true}).inputValue(),'1048576')
+ assert.equal(await modelA.getByLabel('输出预算',{exact:true}).inputValue(),'393216')
+ assert.equal(await modelA.getByText('来自 API',{exact:true}).count(),2)
+ const outputBudget=modelA.getByLabel('输出预算',{exact:true})
+ await outputBudget.fill('');assert.equal(await outputBudget.inputValue(),'')
+ assert.equal(await dialog.getByRole('button',{name:'保存供应商',exact:true}).isDisabled(),true)
+ await modelA.getByLabel('输出预算',{exact:true}).fill('24576')
+ await choose('接口协议','Text Completions')
+ await modelA.getByRole('button',{name:'测试模型',exact:true}).click();await modelA.getByText(/已通过 ·/).waitFor()
+ assert.equal(requests.at(-1).path,'/v1/completions');assert.equal(typeof requests.at(-1).body.prompt,'string');assert.equal(requests.at(-1).body.messages,undefined)
+ await dialog.getByRole('button',{name:'保存供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).profiles.length===2)
+ await page.waitForFunction(()=>document.querySelector('.provider-fields input[type=password]')?.value==='')
+ console.log('供应商 UI：供应商已保存');let settings=await read();const vendorId=settings.providers[0].id,a=settings.profiles.find(p=>p.model==='model-a').id,b=settings.profiles.find(p=>p.model==='model-b').id
+ assert.equal(settings.defaults.global,a);assert.equal(settings.providers.length,1);assert.ok(settings.profiles.every(p=>p.keyConfigured));assert.doesNotMatch(JSON.stringify(settings),/draft-secret/)
+ assert.equal(settings.providers[0].protocol,'text-completion');assert.ok(settings.profiles.every(p=>p.protocol==='text-completion'))
+ assert.equal(settings.profiles.find(p=>p.id===a).contextLimit,1048576);assert.equal(settings.profiles.find(p=>p.id===a).outputReserve,24576)
+ assert.equal(settings.profiles.find(p=>p.id===a).limitSources.outputReserve,'manual');assert.equal(settings.profiles.find(p=>p.id===b).limitSources.contextLimit,'default')
+ assert.equal(settings.profiles.find(p=>p.id===b).contextLimit,1000000);assert.equal(settings.profiles.find(p=>p.id===b).outputReserve,250000)
+ await choose('接口协议','Chat Completions');await dialog.getByRole('button',{name:'保存供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).profiles.every(profile=>profile.protocol==='chat-completion'))
+ await choose('校验模型','我的中转站 / model-b');await dialog.getByRole('button',{name:'保存用途分配'}).click()
+ await page.waitForFunction(async id=>(await window.dragon.call('settings.read')).defaults.review===id,b)
+ if(await dialog.locator('.provider-model-toggle').first().getAttribute('aria-expanded')!=='true')await dialog.locator('.provider-model-toggle').first().click()
+ await dialog.getByLabel('模型 ID',{exact:true}).fill('model-unsaved')
+ const before=(await read()).revision
+ await dialog.getByRole('region',{name:'模型 model-unsaved',exact:true}).getByRole('button',{name:'测试模型',exact:true}).click()
+ await dialog.getByText(/已通过 ·/).waitFor();assert.equal((await read()).revision,before)
+ assert.equal(requests.at(-1).body.model,'model-unsaved');assert.equal(requests.at(-1).key,'Bearer draft-secret')
+ await dialog.getByLabel('模型 ID',{exact:true}).fill('model-a')
+ await dialog.getByRole('button',{name:'放弃修改',exact:true}).click()
+ await dialog.getByLabel('API Key',{exact:true}).fill('other-account')
+ await dialog.getByRole('button',{name:'获取模型',exact:true}).click()
+ await dialog.getByRole('region',{name:'可添加的模型'}).waitFor()
+ await dialog.getByRole('button',{name:'放弃修改',exact:true}).click()
+ await dialog.getByLabel('模型 ID',{exact:true}).fill('another')
+ await dialog.getByLabel('模型 ID',{exact:true}).fill('model-a')
+ const resetContext=await modelA.getByLabel('上下文上限',{exact:true}).inputValue()
+ assert.deepEqual({restoredSelection,resetContext},{restoredSelection:[true,false],resetContext:'1000000'})
+ await dialog.getByRole('button',{name:'放弃修改',exact:true}).click()
+ await dialog.getByLabel('API Key',{exact:true}).fill('reject-key')
+ const calls=requests.length
+ await dialog.getByRole('button',{name:'获取模型',exact:true}).click()
+ await page.locator('.error-card').filter({hasText:'获取模型失败'}).waitFor();assert.equal(requests.length,calls+1)
+ assert.equal(await dialog.getByLabel('API Key',{exact:true}).inputValue(),'reject-key')
+ await dialog.getByRole('button',{name:'放弃修改',exact:true}).click()
+ console.log('供应商 UI：开始取消测试');hold=true;const started=new Promise(resolve=>{catalogStarted=resolve})
+ await dialog.getByRole('button',{name:'获取模型',exact:true}).click();await started
+ console.log('供应商 UI：待取消请求已到达');await dialog.getByRole('button',{name:'取消请求',exact:true}).click()
+ await page.waitForFunction(()=>!document.querySelector('.provider-progress'));hold=false;server.closeAllConnections()
+ assert.equal((await read()).revision,before)
+ await dialog.getByLabel('供应商名称',{exact:true}).fill('折叠保留的草稿')
+ await dialog.locator('.provider-card-heading').first().click();await dialog.locator('.provider-card-heading').first().click()
+ assert.equal(await dialog.getByLabel('供应商名称',{exact:true}).inputValue(),'折叠保留的草稿')
+ await dialog.getByRole('button',{name:'放弃修改',exact:true}).click()
+ await dialog.getByRole('button',{name:'添加供应商',exact:true}).first().click()
+ assert.equal(await dialog.getByLabel('API Key',{exact:true}).inputValue(),'')
+ await dialog.getByLabel('供应商名称',{exact:true}).fill('独立账户')
+ await dialog.getByLabel('API 地址',{exact:true}).fill(url)
+ await dialog.getByLabel('API Key',{exact:true}).fill('another-secret')
+ await dialog.getByRole('button',{name:'手动添加',exact:true}).click()
+ await dialog.getByLabel('模型 ID',{exact:true}).fill('model-c')
+ await dialog.getByRole('button',{name:'保存供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).providers.length===2)
+ settings=await read();assert.equal(settings.defaults.global,a);assert.equal(settings.defaults.review,b)
+ assert.equal(settings.profiles.find(p=>p.model==='model-c').contextLimit,2097152);assert.equal(settings.profiles.find(p=>p.model==='model-c').outputReserve,262144)
+ await dialog.getByRole('button',{name:'通用规则',exact:true}).click()
+ await dialog.getByLabel('所有创作任务共用的规则',{exact:true}).fill('保留作者意图')
+ await dialog.getByRole('button',{name:'保存通用规则',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).generalGenerationRules==='保留作者意图')
+ await dialog.getByRole('button',{name:'模型连接',exact:true}).click()
+ await dialog.getByLabel('供应商名称',{exact:true}).fill('独立账户已更新')
+ await dialog.getByRole('button',{name:'保存供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).providers.some(p=>p.name==='独立账户已更新'))
+ await choose('校验模型','独立账户已更新 / model-c');await dialog.getByRole('button',{name:'保存用途分配'}).click()
+ const c=(await read()).profiles.find(p=>p.model==='model-c').id
+ await page.waitForFunction(async id=>(await window.dragon.call('settings.read')).defaults.review===id,c)
+ await dialog.getByRole('button',{name:'删除供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).providers.length===1)
+ settings=await read();assert.equal(settings.defaults.global,a);assert.equal(settings.defaults.review,undefined)
+ await dialog.locator('.provider-card-heading').first().click()
+ await dialog.getByRole('button',{name:'获取模型',exact:true}).click();await dialog.getByRole('region',{name:'可添加的模型'}).waitFor()
+ assert.equal((await read()).profiles.length,2)
+ const refreshedModel=dialog.getByRole('region',{name:'模型 model-a',exact:true})
+ if(await refreshedModel.locator('.provider-model-toggle').getAttribute('aria-expanded')!=='true')await refreshedModel.locator('.provider-model-toggle').click()
+ if(await refreshedModel.locator('details').getAttribute('open')===null)await refreshedModel.locator('summary').click()
+ assert.equal(await refreshedModel.getByLabel('输出预算',{exact:true}).inputValue(),'393216')
+ assert.equal((await read()).profiles.find(profile=>profile.id===a).outputReserve,24576,'refresh updates the draft, not saved settings')
+ assert.equal(await dialog.getByRole('checkbox',{name:/^model-a\s+已添加$/}).isChecked(),true)
+ assert.equal(await dialog.getByRole('checkbox',{name:/^model-a\s+已添加$/}).isDisabled(),true)
+ assert.equal(await dialog.getByRole('checkbox',{name:/^model-b\s+已添加$/}).isChecked(),true)
+ assert.equal(await dialog.getByRole('button',{name:'添加所选模型',exact:true}).isDisabled(),true)
+ if(!packaged){mkdirSync('test-results',{recursive:true});await page.screenshot({path:'test-results/15-provider-settings.png',timeout:8000}).catch(error=>console.log('隐藏桌面截图未完成：'+error.message.split('\n')[0]))}
+ await dialog.getByRole('button',{name:'关闭弹窗',exact:true}).click()
+ await page.getByRole('alertdialog').getByRole('button',{name:'放弃修改'}).click()
+ await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByRole('button',{name:'模型连接',exact:true}).click()
+ await dialog.locator('.provider-card').first().waitFor();assert.equal(await dialog.locator('.provider-card').count(),1)
+ await dialog.locator('.provider-card-heading').click()
+ assert.equal(await dialog.getByLabel('API Key',{exact:true}).inputValue(),'')
+ assert.equal((await read()).providers[0].id,vendorId);
+ largeCatalog=true;await dialog.getByRole('button',{name:'获取模型',exact:true}).click()
+ await dialog.getByRole('region',{name:'可添加的模型'}).waitFor()
+ assert.equal(await dialog.getByRole('button',{name:/^添加所选模型（\d+）$/}).innerText(),'添加所选模型（126）')
+ await dialog.getByRole('button',{name:'清空选择',exact:true}).click()
+ await dialog.getByLabel('搜索模型',{exact:true}).fill('more-144')
+ await dialog.getByRole('checkbox',{name:'more-144',exact:true}).check()
+ await dialog.getByRole('button',{name:'添加所选模型（1）',exact:true}).click()
+ await dialog.getByRole('button',{name:'保存供应商',exact:true}).click()
+ await page.waitForFunction(async()=>(await window.dragon.call('settings.read')).profiles.some(p=>p.model==='more-144'))
+ largeCatalog=false
+ hold=true;const closingStarted=new Promise(resolve=>{catalogStarted=resolve});await dialog.getByRole('button',{name:'获取模型',exact:true}).click();await closingStarted
+ await dialog.getByRole('button',{name:'关闭弹窗',exact:true}).click()
+ assert.ok(await dialog.isVisible())
+ await dialog.getByRole('button',{name:'取消请求',exact:true}).click()
+ await page.waitForFunction(()=>!document.querySelector('.provider-progress'))
+ hold=false;server.closeAllConnections()
+ await dialog.getByRole('button',{name:'关闭弹窗',exact:true}).click()
+ await dialog.waitFor({state:'hidden'})
+ assert.deepEqual(errors,[])
+ console.log('供应商卡片 UI 通过：获取/多选/去重/手动添加、加密密钥复用、测试草稿不保存、取消、失败保留输入、折叠保留草稿、用途分配、跨标签版本同步、删除引用及重开。')
+}catch(error){console.error(error);if(app){const page=await app.firstWindow();console.log(await page.locator('.settings-layout').innerText().catch(()=>''));console.log(await page.locator('.settings-tabs').evaluate(e=>e.outerHTML).catch(()=>''));}throw error}finally{await app?.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));rmSync(home,{recursive:true,force:true})}

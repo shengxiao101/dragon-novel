@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/context-packet.schema.json",
+  "title": "ChapterContextPacket 契约",
+  "description": "Prompt Compiler 输出给写作侧的章级上下文包：把请求解析成结构化的 canon、当前状态、POV 知情、活跃剧情线与检索结果，并按 POV 过滤掉不该被角色知道的内容。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "chapter",
+    "contract",
+    "current_state",
+    "knowledge",
+    "constraints"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "volume_id": { "type": "string", "minLength": 1 },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pov", "objective"],
+      "properties": {
+        "pov": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/entity_ref" }
+        },
+        "location": { "$ref": "#/$defs/entity_ref" },
+        "objective": { "type": "string", "minLength": 1 }
+      }
+    },
+    "canon": {
+      "description": "本章需要带上的不可变设定（世界规则、身份、关系骨架等）；来自 story-bible 或 memory 的固定角色层。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/context_item" }
+    },
+    "truth": {
+      "description": "A2 真相区：story-bible 的 truth 对象经 perspective 过滤后的可见结果。author=全量真相；writer=真相原文+由调用方负责的不得泄露约束；pov=仅当前角色 knowledge 已关联且已知的真相。visibility 字段标记它是因哪种视角进入。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/truth_item" }
+    },
+    "current_state": {
+      "description": "截至上一章的动态状态：位置、伤情、物品、情绪、关系刻度等。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/context_item" }
+    },
+    "knowledge": {
+      "description": "POV 过滤后的知情区。POV 角色 know 的真相清单与 does_not_know 的隐瞒清单；does_not_know 只说明缺失，不泄漏内容。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["knows", "does_not_know"],
+      "properties": {
+        "knows": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/knowledge_entry" }
+        },
+        "does_not_know": {
+          "type": "array",
+          "items": {
+            "description": "只允许客观描述『尚未被告知/尚未确认』，不得携带真相内容本身。",
+            "$ref": "#/$defs/knowledge_entry"
+          }
+        }
+      }
+    },
+    "active_threads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/context_item" }
+    },
+    "recent_continuity": {
+      "description": "最近已完成章节的压缩摘要或引用，按时间倒序。",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chapter"],
+        "properties": {
+          "chapter": { "type": "integer", "minimum": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "retrieved_context": {
+      "description": "规则检索/语义检索命中的更早内容引用（跨章伏笔、历史事件）。",
+      "type": "array",
+      "items": { "$ref": "#/$defs/context_item" }
+    },
+    "constraints": {
+      "description": "本章硬约束，如『不得揭露林夜真实身份』；最高优先于正文。",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allocated", "used"],
+      "properties": {
+        "allocated": { "type": "integer", "minimum": 0 },
+        "used": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean", "default": false },
+        "dropped": {
+          "description": "预算裁剪调试记录：为让上下文包不超 allocated，按对象/片段整条丢弃的内容（绝不字符串砍尾）。",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "section", "reason"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "section": { "type": "string", "minLength": 1 },
+              "reason": { "type": "string", "enum": ["budget"] },
+              "score": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entity_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "context_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["canon", "state", "thread", "episode", "knowledge", "rule", "note"]
+        },
+        "text": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "priority": { "type": "integer" },
+        "activation_depth": { "type": "integer", "minimum": 0 },
+        "score": { "type": "number", "minimum": 0 },
+        "truncated": { "type": "boolean", "default": false }
+      }
+    },
+    "knowledge_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "certainty": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unknown"]
+        },
+        "evidence": { "type": "string", "minLength": 1 }
+      }
+    },
+    "truth_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "visibility"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "visibility": {
+          "type": "string",
+          "enum": ["author", "writer", "pov"]
+        },
+        "evidence": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

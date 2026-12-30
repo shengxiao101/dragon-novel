@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/chapter-design.schema.json",
+  "title": "ChapterDesign 契约",
+  "description": "章节生成前的作者确认设计，不是正文事实。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "chapter",
+    "pov",
+    "reader_expectation",
+    "immediate_goal",
+    "opposition",
+    "choice",
+    "cost",
+    "required_state_change",
+    "forbidden_revelations",
+    "scene_beats",
+    "ending_effect",
+    "status"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "chapter": { "type": "integer", "minimum": 1 },
+    "pov": { "type": "string", "minLength": 1 },
+    "reader_expectation": { "type": "string", "minLength": 1 },
+    "immediate_goal": { "type": "string", "minLength": 1 },
+    "opposition": { "type": "string", "minLength": 1 },
+    "choice": { "type": "string", "minLength": 1 },
+    "cost": { "type": "string", "minLength": 1 },
+    "required_state_change": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entity", "field", "before", "after", "verification"],
+          "properties": {
+            "entity": { "type": "string", "minLength": 1 },
+            "field": { "type": "string", "minLength": 1 },
+            "before": { "type": "string", "minLength": 1 },
+            "after": { "type": "string", "minLength": 1 },
+            "verification": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "forbidden_revelations": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["purpose", "cause", "turn"],
+            "properties": {
+              "purpose": { "type": "string", "minLength": 1 },
+              "cause": { "type": "string", "minLength": 1 },
+              "turn": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    },
+    "scene_beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "ending_effect": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "confirmed", "needs-review"]
+    },
+    "character_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "本章角色过滤使用的**头像基名**（SillyTavern getCharaFilename() 的取值，即头像文件名去掉扩展名）。世界书的 characterFilter.names 存的就是它。显式写明时优先于任何推断；省略时由 Host 按 character_name 查角色卡得到。"
+    },
+    "character_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "本章角色的**显示名**。Host 用它查角色记录、进而取得头像键。它本身不是头像键，只在解析失败时作为**降级**比对值，并且必然被标成 character_filter_degraded。"
+    },
+    "character_identity_strict": {
+      "type": "boolean",
+      "description": "严格模式：拿不到已确认的头像键时**拒绝这次生成**（CHARACTER_KEY_UNCONFIRMED），而不是退化成显示名比对。默认关闭。"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+html:has(.card-actions-dialog[open]) { overflow: hidden; }
+.card-actions-dialog {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(100dvh, var(--viewport-height, 100dvh));
+  padding: 9px max(16px, var(--safe-right)) calc(12px + var(--safe-bottom)) max(16px, var(--safe-left));
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 -8px 32px #20152929;
+  overscroll-behavior: contain;
+}
+.card-actions-dialog::backdrop { background: #20152d70; }
+.card-actions-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  padding-inline-start: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.card-actions-dialog h2 { overflow-wrap: anywhere; }
+.card-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  width: 100%;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--purple);
+  background: transparent;
+  text-align: start;
+}
+.card-action.danger { color: var(--danger); }
+.card-action:hover { background: var(--soft); }
+[aria-haspopup=dialog].book-card,
+[aria-haspopup=dialog].material-card,
+[aria-haspopup=dialog].journal-card,
+.content-card[aria-haspopup=dialog],
+.provider-title[aria-haspopup=dialog],
+.model-heading[aria-haspopup=dialog] {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.content-card[aria-haspopup=dialog] :is(input,textarea,select) { user-select: auto; }

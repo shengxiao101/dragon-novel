@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/novel-maker-skill/context-request.schema.json",
+  "title": "ContextRequest 契约",
+  "description": "写作侧向 Prompt Compiler 提出的一次章节上下文请求：写哪一章、以谁为 POV、涉及哪些实体与剧情线、需要多少预算。只描述请求，不包含任何正文事实。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "chapter",
+    "pov",
+    "cast",
+    "objective"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "volume_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pov": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entity_ref" }
+    },
+    "cast": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity_ref" }
+    },
+    "location": {
+      "anyOf": [
+        { "$ref": "#/$defs/entity_ref" },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/entity_ref" }
+        }
+      ]
+    },
+    "active_threads": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entity_ref" }
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "queries": {
+      "type": "array",
+      "description": "本轮语义检索意图（软关联），如『苏璃是从哪一章开始怀疑林夜的』。确定性层不消费它；语义层（M4）用它对 memory 情节层做 bigram+BM25 检索。",
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "semantic_top_k": {
+      "description": "语义检索返回条数上限；0 表示关闭语义检索轮（默认 3）。检索只发生在『已完成章节』区间，且不会返回 knowledge/Bible 内容，避免 POV 保密泄漏。",
+      "type": "integer",
+      "minimum": 0,
+      "default": 3
+    },
+    "semantic_exclude_ids": {
+      "description": "可选：额外排除的语料 ID（通常不必填，编译器自动排除已确定性注入的 ID）。",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "perspective": {
+      "description": "真相消费视角（A2）：author/planner=作者层，可看到全部请求真相；writer=写作层，可看到真相但必须遵守不可提前泄露约束；pov=只允许看到当前角色已知的真相（knowledge 已关联且已知者含 POV），未知真相只以掩码存在。默认 pov。",
+      "type": "string",
+      "enum": ["pov", "writer", "author"],
+      "default": "pov"
+    },
+    "truth_ids": {
+      "description": "可选：显式要求纳入的 Bible 真相对象 ID（SB-TRUTH-*）。必须显式列出——编译器不会从 knowledge 条目的（truth: ID）关联自动收集。缺省时不注入任何 truth 对象；已由 knowledge 关联但未请求的真相只以脱敏指针出现在 knowledge.does_not_know。",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "history": {
+      "description": "需要带上的最近已完成章节数；默认 3。",
+      "type": "integer",
+      "minimum": 0,
+      "default": 3
+    },
+    "budget_tokens": {
+      "description": "给上下文包的 token 预算上限；0 表示不设限（不推荐）。",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "entity_ref": {
+      "description": "稳定实体 ID（CHAR-* / LOC-* / THREAD-* 等）或带类型与别名的引用。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "alias": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

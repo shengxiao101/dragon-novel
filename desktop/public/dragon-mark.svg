@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="enamel" x1="35" y1="16" x2="224" y2="249" gradientUnits="userSpaceOnUse"><stop stop-color="#bca9e5"/><stop offset=".48" stop-color="#9278bc"/><stop offset="1" stop-color="#665084"/></linearGradient>
+    <linearGradient id="silver" x1="77" y1="45" x2="162" y2="211" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9cbea"/></linearGradient>
+    <linearGradient id="feather" x1="175" y1="61" x2="99" y2="185" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3ecff"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(72 35) rotate(53) scale(166 185)" gradientUnits="userSpaceOnUse"><stop stop-color="#f6efff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="65" fill="url(#enamel)"/>
+  <rect x="6" y="6" width="244" height="244" rx="65" fill="url(#glow)"/>
+  <rect x="7.5" y="7.5" width="241" height="241" rx="63.5" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+  <!-- A silver dragon curls around the quill; the horns keep the silhouette distinct. -->
+  <path d="M103 55C84 49 74 31 79 17C81 35 98 34 110 43C116 31 124 24 137 22C127 31 128 41 136 47C105 48 82 66 73 94C55 150 87 200 143 208C105 216 69 196 55 164C37 123 49 81 78 62C71 56 65 44 67 32C73 44 88 44 103 55Z" fill="url(#silver)"/>
+  <path d="M88 190C103 171 98 144 114 113C132 80 160 62 197 56C201 88 187 110 166 123L177 121C161 146 140 161 112 165L88 190Z" fill="url(#feather)"/>
+  <path d="M79 203C106 158 141 112 181 76" stroke="#70528f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M79 203L101 167" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M118 144L119 121M138 119L140 99M128 133L150 128M150 105L171 99" stroke="#a78bc6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M185 165L189 177L201 181L189 185L185 197L181 185L169 181L181 177Z" fill="#f7edff"/>
+  <circle cx="203" cy="147" r="3" fill="#ede1ff" fill-opacity=".65"/>
+</svg>

@@ -1,0 +1,1 @@
+export function resolveBookReferences(root,books){const resolved=[],failures=[];for(const b of books??[]){if(b==null)continue;if(!b.entries||typeof b.entries!=='object')throw Object.assign(Error('世界书必须是完整快照'),{code:'WORLD_BOOK_SNAPSHOT_REQUIRED'});resolved.push(b)}return {books:resolved,failures}}

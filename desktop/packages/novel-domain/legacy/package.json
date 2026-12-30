@@ -1,0 +1,6 @@
+{
+  "name": "@dragon/novel-domain-snapshot",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true
+}

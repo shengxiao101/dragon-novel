@@ -1,0 +1,27 @@
+import {chromium} from 'playwright';
+import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {goToPage,installUiFixture} from './ui-fixture.mjs';
+const path=process.env.CHROME_PATH??'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const browser=await chromium.launch({headless:true,...(existsSync(path)?{executablePath:path}:{})});
+const cases=[['narrow',320,710,1],['compact',360,800,1],['k80-window-393',393,873,1],['k80-window-412',412,915,1],['k80-window-480',480,1067,1],['large-font',393,873,1.5],['font-200',393,873,2],['split-window',320,480,1],['landscape',873,393,1],['tablet',800,1100,1]];
+const results=[];mkdirSync('test-results/compat',{recursive:true});
+try{for(const [name,width,height,font]of cases){
+ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:name==='k80-window-412'?3:1,isMobile:true,hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));await installUiFixture(page);await page.goto('http://127.0.0.1:5188');
+ if(font!==1)await page.evaluate(f=>document.documentElement.style.fontSize=`${16*f}px`,font);
+ const fit=async(stage)=>{const size=await page.evaluate(()=>({body:document.body.scrollWidth,window:innerWidth}));assert.ok(size.body<=size.window+1,`${name}/${stage}: horizontal overflow ${JSON.stringify(size)}`)};
+ await page.getByRole('button',{name:/雾海来信/}).click();await page.getByRole('button',{name:'生成候选',exact:true}).waitFor();await fit('creation');
+ for(const label of ['打开导航','切换主题','设置']){const box=await page.getByRole('button',{name:label,exact:true}).boundingBox();assert.ok(box.width>=44&&box.height>=44,`${name}: touch target ${label}`)}
+ await page.screenshot({path:`test-results/compat/${name}-creation.png`,scale:'css'});
+ await page.getByRole('button',{name:'打开导航',exact:true}).click();const drawer=page.getByRole('dialog',{name:'我的创作空间'});await drawer.waitFor();await fit('drawer');
+ const bounds=await drawer.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<width&&bounds.y+bounds.height<=height+1,`${name}: drawer fits visible window`);
+ const last=drawer.getByRole('button',{name:'创作记录',exact:true});await last.scrollIntoViewIfNeeded();const lastBox=await last.boundingBox();assert.ok(lastBox.y>=0&&lastBox.y+lastBox.height<=height+1&&lastBox.height>=44,`${name}: last destination outside the window`);
+ if(name==='k80-window-412'||name==='narrow'||name==='landscape'||name==='font-200'){await drawer.locator('.drawer-scroll').evaluate(el=>{el.scrollTop=0});await page.screenshot({path:`test-results/compat/${name}-drawer.png`,scale:'css'});}
+ await drawer.getByRole('button',{name:'创作记录',exact:true}).click();await page.getByRole('heading',{name:'创作记录',exact:true}).waitFor();
+ await goToPage(page,'正文书房');const editor=page.getByRole('textbox',{name:'章节正文'});await editor.fill('海风穿过灯塔的窗，银龙将信封展开。');await page.waitForFunction(()=>window.__testBridge.chapter.text.includes('信封'));await fit('editor');if(name==='k80-window-412'){await page.setViewportSize({width:height,height:width});await fit('rotation');assert.equal(await editor.inputValue(),'海风穿过灯塔的窗，银龙将信封展开。');await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).scrollBehavior),'auto');}
+ await page.getByRole('button',{name:'专注写作',exact:true}).click();await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('dragonViewport'),{keyboard:true})));await page.setViewportSize({width,height:Math.min(height,440)});await page.waitForTimeout(100);
+ const room=await page.locator('.writing-room.focused').boundingBox();assert.ok(room.height<=Math.min(height,440)+1);await fit('keyboard');await page.screenshot({path:`test-results/compat/${name}-keyboard.png`,scale:'css'});
+ await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('dragonViewport'),{keyboard:false})));await page.setViewportSize({width,height});await page.getByRole('button',{name:'退出专注',exact:true}).click();await page.getByRole('button',{name:'设置',exact:true}).click();await page.getByRole('button',{name:'模型连接',exact:true}).click();await page.getByRole('button',{name:'添加模型连接',exact:true}).click();await fit('settings');
+ await page.getByPlaceholder('https://example.com/v1').fill('https://example.com/v1');await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('dragonViewport'),{keyboard:true})));await page.setViewportSize({width,height:Math.min(height,440)});await page.waitForTimeout(100);const sheet=await page.locator('.sheet').boundingBox();assert.ok(sheet.y>=-1&&sheet.y+sheet.height<=Math.min(height,440)+1,`${name}: sheet outside visible viewport`);await fit('settings-keyboard');
+ await page.evaluate(()=>window.dispatchEvent(Object.assign(new Event('dragonViewport'),{keyboard:false})));await page.setViewportSize({width,height});await page.getByRole('button',{name:'关闭',exact:true}).click();await page.getByRole('button',{name:'切换主题',exact:true}).click();await page.getByRole('button',{name:'打开导航',exact:true}).click();await drawer.waitFor();await fit('dark');await page.screenshot({path:`test-results/compat/${name}-dark.png`,scale:'css'});assert.deepEqual(errors,[]);results.push({name,width,height,font,status:'passed'});console.log(`${name}: drawer/layout/touch/editor/keyboard/sheet/dark passed`);await page.close();
+}writeFileSync('test-results/compat/results.json',JSON.stringify(results,null,2));}finally{await browser.close()}

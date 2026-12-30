@@ -1,0 +1,54 @@
+name: Android
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'shared/**', '.github/workflows/android.yml']
+  pull_request:
+    paths: ['android/**', 'shared/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: android/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install required Android SDK packages
+        shell: bash
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' < <(yes)
+      - run: node --test ../shared/language.test.mjs ../shared/updates.test.mjs
+      - run: npm ci
+      - run: node ../shared/verify.mjs
+      - run: npm run build
+      - run: node --test --test-name-pattern='所有桌面基线|公开编译|预览隐去|模型目录|移动导入|P0–P6|新任务使用|P2 参考|生成投影' tests/compiler.test.mjs
+      - run: node tools/build-test-fixtures.mjs
+      - name: Native regression checks and APKs
+        working-directory: android/android
+        run: |
+          bash gradlew :app:testDebugUnitTest --tests '*NativeTransportTest' --tests '*EngineIntegrationTest.globalPresets*' --tests '*EngineIntegrationTest.defaultsAndOrderedRules*' --tests '*FullPortTest.*chapter titles*' :app:assembleDebug :app:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug
+          path: android/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-unsigned
+          path: android/android/app/build/outputs/apk/release/*-unsigned.apk
+          if-no-files-found: error

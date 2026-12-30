@@ -1,0 +1,6 @@
+.dragon-update-notice {position:fixed;right:22px;bottom:22px;z-index:99;display:flex;align-items:center;gap:11px;max-width:calc(100vw - 32px);padding:10px 12px 10px 17px;background:var(--paper);border:1px solid var(--line);color:var(--purple-dark,var(--purple));border-radius:15px;box-shadow:0 8px 32px #46266420}
+.dragon-update-notice.mobile-notice {right:16px;bottom:calc(86px + var(--safe-bottom,0px))}
+.dragon-update-notice button {display:flex;align-items:center;gap:12px;border:none;background:none;color:var(--text,var(--ink));padding:6px 2px;cursor:pointer;font:inherit;font-size:14px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+.dragon-update-notice span {color:var(--purple-dark,var(--purple));font-size:13px;white-space:nowrap}
+.dragon-update-notice button:last-child {color:var(--muted);padding:8px}
+.dragon-update-notice button:hover {color:var(--purple)}
