@@ -14,6 +14,17 @@ const env = {...process.env, DRAGON_DATA_HOME:join(home,'作品 库'), DRAGON_SM
 delete env.DRAGON_DEV_URL
 delete env.ELECTRON_RUN_AS_NODE
 
+async function waitForNativeTitle(application, expected, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs
+  let actual = ''
+  while (Date.now() < deadline) {
+    actual = await application.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].getTitle())
+    if (actual === expected) return
+    await new Promise(resolve => setTimeout(resolve, 50))
+  }
+  assert.equal(actual, expected)
+}
+
 async function launch(run) {
   const application = await electron.launch({
     executablePath, env, chromiumSandbox:true, timeout:45000,
@@ -26,8 +37,7 @@ async function launch(run) {
     assert.equal(await application.evaluate(()=>process.platform),process.platform)
     if (linux) assert.equal(await application.evaluate(({app})=>app.commandLine.hasSwitch('no-sandbox')),false)
     await page.waitForFunction(()=>['龙娘代写','龍娘代寫','Dragon Novel'].includes(document.title))
-    const nativeTitle=()=>application.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].getTitle())
-    assert.equal(await nativeTitle(),await page.title())
+    await waitForNativeTitle(application, await page.title())
     await page.locator('.top-actions .icon-button').last().click()
     await page.locator('.settings-tabs button.active').filter({hasText:/^(基础设置|基礎設定|General)$/}).waitFor()
     const choice=page.locator('.language-choice .dragon-select')
@@ -38,7 +48,7 @@ async function launch(run) {
       await page.locator('.dragon-select-option').nth(['zh-CN','zh-TW','en'].indexOf(language)).click()
       await page.locator('.dragon-select-menu').waitFor({state:'detached'})
       await page.waitForFunction(expected=>document.title===expected,title)
-      assert.equal(await nativeTitle(), title)
+      await waitForNativeTitle(application, title)
     }
     await page.keyboard.press('Escape')
     await choice.waitFor({state:'detached'})
@@ -59,6 +69,10 @@ try {
   const saved = await launch(page=>page.evaluate(input=>window.dragon.call('chapter.read',input),input))
   assert.equal(saved.text,'第一章　雨后。')
   console.log(process.platform,'packaged desktop startup and chapter persistence OK')
+} catch (error) {
+  const summary = String(error?.stack || error?.message || error).replace(/\r?\n/g, ' | ')
+  console.error('::error::smoke-packaged failed: ' + summary.slice(0, 1000))
+  throw error
 } finally {
   rmSync(home,{recursive:true,force:true,maxRetries:5,retryDelay:250})
 }

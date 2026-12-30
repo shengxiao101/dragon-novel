@@ -33,19 +33,25 @@ jobs:
       - run: node ../shared/verify.mjs --built
       - run: node --test tests/desktop-credentials.test.mjs tests/desktop-shutdown.test.mjs tests/provider-settings.test.mjs
       - name: Verify both Linux packages and reopen a local chapter
+        env:
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
         run: |
           set -euo pipefail
           out="$(mktemp -d)"
+          echo '==> Extract and smoke-test Linux tar.gz'
           tar -xzf artifacts/DragonNovel-Linux-*-x64.tar.gz -C "$out"
           exe="$(find "$out" -type f -name dragon-novel -print -quit)"
           test -x "$exe"
           test -x "$(dirname "$exe")/chrome_crashpad_handler"
-          xvfb-run -a node tools/smoke-packaged.mjs "$exe"
+          xvfb-run -a -s "-screen 0 1280x960x24" node tools/smoke-packaged.mjs "$exe"
+          echo '==> Extract and smoke-test Linux AppImage'
           image="$(realpath artifacts/DragonNovel-Linux-*-x64.AppImage)"
+          chmod +x "$image"
           (cd "$out" && "$image" --appimage-extract >/dev/null)
           test -x "$out/squashfs-root/AppRun"
           cmp "$(dirname "$exe")/resources/app.asar" "$out/squashfs-root/resources/app.asar"
-          xvfb-run -a node tools/smoke-packaged.mjs "$out/squashfs-root/dragon-novel"
+          xvfb-run -a -s "-screen 0 1280x960x24" node tools/smoke-packaged.mjs "$out/squashfs-root/dragon-novel"
       - uses: actions/upload-artifact@v4
         with:
           name: linux

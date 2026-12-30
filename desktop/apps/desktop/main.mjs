@@ -19,8 +19,8 @@ else {
 app.on('second-instance',()=>{if(window?.isMinimized())window.restore();window?.show();window?.focus()})
 app.whenReady().then(async()=>{
 if(process.platform==='win32')app.setAppUserModelId('com.dragonnovel.desktop')
-const systemLocale=app.getSystemLocale().replaceAll('_','-')
-let language=/^zh-(Hant|TW|HK|MO)\b/i.test(systemLocale)?'zh-TW':/^zh\b/i.test(systemLocale)?'zh-CN':'en'
+const systemLocale=(app.getSystemLocale()||'en-US').replaceAll('_','-')
+let language=/^zh-Hans\b/i.test(systemLocale)?'zh-CN':/^zh-(Hant|TW|HK|MO)\b/i.test(systemLocale)?'zh-TW':/^zh\b/i.test(systemLocale)?'zh-CN':'en'
 const tr=text=>nativeText(language,text)
 function updateLanguage(code){
   if(!['zh-CN','zh-TW','en'].includes(code))return

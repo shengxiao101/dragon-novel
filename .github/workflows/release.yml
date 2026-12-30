@@ -44,8 +44,11 @@ jobs:
           apks=(unsigned/*-unsigned.apk)
           [[ ${#apks[@]} -eq 1 && -f "${apks[0]}" ]] || { echo 'Expected exactly one unsigned APK'; exit 1; }
           unsigned_apk="${apks[0]}"
-          sdkmanager 'build-tools;36.0.0' < <(yes)
-          tools="$ANDROID_HOME/build-tools/36.0.0"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" 'build-tools;36.0.0' < <(yes)
+          tools="$sdk_root/build-tools/36.0.0"
           umask 077
           key="$RUNNER_TEMP/dragon-release.jks"
           trap 'rm -f "$key"' EXIT
