@@ -17,7 +17,7 @@
  */
 
 import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
-import { join, win32 as winPath } from 'node:path'
+import path, { join, win32 as winPath } from 'node:path'
 
 import { atomicWriteText } from '../lib/fsx.js'
 import { sha256FileSync } from '../lib/hashing.js'
@@ -103,7 +103,7 @@ export function sha256(path) {
  * @returns {string} 平台形式的绝对路径。
  */
 function joinRelative(root, relative) {
-  return winPath.join(root, ...relative.split('/'))
+  return path.join(root, ...relative.split('/'))
 }
 
 /**
@@ -116,18 +116,18 @@ function joinRelative(root, relative) {
  * @returns {string} 解析后的绝对路径。
  */
 function resolveWithLinks(candidate) {
-  const absolute = winPath.isAbsolute(candidate) ? winPath.normalize(candidate) : winPath.resolve(candidate)
-  if (pathExists(absolute)) return winPath.resolve(realPathOr(absolute))
+  const absolute = path.isAbsolute(candidate) ? path.normalize(candidate) : path.resolve(candidate)
+  if (pathExists(absolute)) return path.resolve(realPathOr(absolute))
   const tail = []
   let current = absolute
   for (;;) {
-    const parent = winPath.dirname(current)
+    const parent = path.dirname(current)
     if (parent === current) break
-    tail.unshift(winPath.basename(current))
+    tail.unshift(path.basename(current))
     current = parent
-    if (pathExists(current)) return winPath.resolve(realPathOr(current), ...tail)
+    if (pathExists(current)) return path.resolve(realPathOr(current), ...tail)
   }
-  return winPath.resolve(absolute)
+  return path.resolve(absolute)
 }
 
 /**
@@ -262,10 +262,10 @@ function isInteger(value) {
  * @returns {boolean} true 表示在根内。
  */
 function isInside(candidate, root) {
-  const relative = winPath.relative(root, candidate)
+  const relative = path.relative(root, candidate)
   if (relative === '') return true
-  if (winPath.isAbsolute(relative)) return false
-  return relative.split(winPath.sep)[0] !== '..'
+  if (path.isAbsolute(relative)) return false
+  return relative.split(path.sep)[0] !== '..'
 }
 
 /**
@@ -275,10 +275,10 @@ function isInside(candidate, root) {
  * @returns {string|null} `/` 分隔的相对路径，或 `null`。
  */
 function relativePosixOf(candidate, root) {
-  const relative = winPath.relative(root, candidate)
+  const relative = path.relative(root, candidate)
   if (relative === '') return ''
-  if (winPath.isAbsolute(relative) || relative.split(winPath.sep)[0] === '..') return null
-  return relative.split(winPath.sep).join('/')
+  if (path.isAbsolute(relative) || relative.split(path.sep)[0] === '..') return null
+  return relative.split(path.sep).join('/')
 }
 
 /**
@@ -514,7 +514,7 @@ export function writeManifest(storyBible, output = null, force = false) {
   if (!isInside(target, storyBibleResolved) || isInside(target, sourceRoot)) {
     throw new ManifestError(`来源清单输出路径必须位于 story-bible 且不能位于 _sources：${target}`)
   }
-  const targetParent = winPath.dirname(target)
+  const targetParent = path.dirname(target)
   if (hasReparseComponent(targetParent, storyBibleResolved)) {
     throw new ManifestError(`来源清单目录包含符号链接或 Junction：${targetParent}`)
   }

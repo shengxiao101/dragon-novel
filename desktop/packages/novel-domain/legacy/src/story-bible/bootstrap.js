@@ -24,7 +24,7 @@
  */
 
 import { closeSync, existsSync, fstatSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, rmdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs'
-import { dirname, isAbsolute, join, relative, resolve, sep, win32 } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { digestJson, sha256FileSync } from '../lib/hashing.js'
@@ -475,7 +475,7 @@ function posixForm(absolute) {
  * @returns {string} POSIX 形式相对路径。
  */
 function relativeToPosix(root, absolute) {
-  return relative(root, absolute).split(win32.sep).join('/')
+  return relative(root, absolute).split(sep).join('/')
 }
 
 /**

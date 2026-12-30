@@ -60,13 +60,19 @@ async function launch(run) {
 
 try {
   const input = await launch(page=>page.evaluate(async()=>{
-    const api = window.dragon
-    const work = await api.call('library.create',{title:'桌面验证 · 春雨',chapterCount:15})
+    const invoke = async (method, payload) => {
+      try { return await window.dragon.call(method, payload) }
+      catch (err) { throw new Error(`${method} failed: ${err instanceof Error ? err.message : JSON.stringify(err)}`) }
+    }
+    const work = await invoke('library.create',{title:'桌面验证 · 春雨',chapterCount:15})
     const input = {projectId:work.id,volume:'volume-01',number:1}
-    await api.call('chapter.save',{...input,text:'第一章　雨后。',expectedVersion:null})
+    await invoke('chapter.save',{...input,text:'第一章　雨后。',expectedVersion:null})
     return input
   }))
-  const saved = await launch(page=>page.evaluate(input=>window.dragon.call('chapter.read',input),input))
+  const saved = await launch(page=>page.evaluate(async input=>{
+    try { return await window.dragon.call('chapter.read',input) }
+    catch (err) { throw new Error(`chapter.read failed: ${err instanceof Error ? err.message : JSON.stringify(err)}`) }
+  },input))
   assert.equal(saved.text,'第一章　雨后。')
   console.log(process.platform,'packaged desktop startup and chapter persistence OK')
 } catch (error) {

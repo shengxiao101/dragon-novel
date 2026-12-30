@@ -44,7 +44,7 @@ import {
   statSync,
   unlinkSync,
 } from 'node:fs'
-import { basename, dirname, join, resolve, win32 as winPath } from 'node:path'
+import path, { basename, dirname, join, resolve } from 'node:path'
 
 import { digestJson, sha256FileSync as sha256 } from '../lib/hashing.js'
 import { jsonDumps, parseJson } from '../lib/json.js'
@@ -196,7 +196,7 @@ function isMapping(value) {
  * @returns {string} `/` 分隔的相对路径。
  */
 function posixRelative(target, root) {
-  return winPath.relative(root, target).split(winPath.sep).join('/')
+  return path.relative(root, target).split(path.sep).join('/')
 }
 
 /**
@@ -205,7 +205,7 @@ function posixRelative(target, root) {
  * @returns {string} `/` 分隔的路径。
  */
 function posixPath(target) {
-  return String(target).split(winPath.sep).join('/')
+  return String(target).split(path.sep).join('/')
 }
 
 /**

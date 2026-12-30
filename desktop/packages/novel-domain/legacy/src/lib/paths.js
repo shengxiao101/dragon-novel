@@ -24,7 +24,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from 'node:fs'
-import { resolve, win32 as winPath, posix as posixPath } from 'node:path'
+import path, { resolve, win32 as winPath, posix as posixPath } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { NovelError, PATH_ESCAPE, PATH_INVALID, PATH_OUTSIDE_ROOT, PATH_REPARSE } from './errors.js'
 
@@ -54,10 +54,10 @@ export function resolveInside(candidate, root) {
  * @returns {boolean} whether `left` is inside `right`.
  */
 function isInside(left, right) {
-  const relative = winPath.relative(right, left)
+  const relative = path.relative(right, left)
   if (relative === '') return true
-  if (winPath.isAbsolute(relative)) return false
-  return relative.split(winPath.sep)[0] !== '..'
+  if (path.isAbsolute(relative)) return false
+  return relative.split(path.sep)[0] !== '..'
 }
 
 /**
@@ -106,16 +106,16 @@ function probe(candidate, memo) {
  */
 export function hasReparseComponent(candidate, root, options = {}) {
   const memo = options.memo
-  const absoluteCandidate = winPath.isAbsolute(candidate) ? candidate : winPath.resolve(candidate)
-  const absoluteBoundary = winPath.isAbsolute(root) ? root : winPath.resolve(root)
+  const absoluteCandidate = path.isAbsolute(candidate) ? candidate : path.resolve(candidate)
+  const absoluteBoundary = path.isAbsolute(root) ? root : path.resolve(root)
   if (!isInside(absoluteCandidate, absoluteBoundary)) return true
   if (probe(absoluteBoundary, memo)) return true
-  const relative = winPath.relative(absoluteBoundary, absoluteCandidate)
+  const relative = path.relative(absoluteBoundary, absoluteCandidate)
   if (relative === '') return false
   let current = absoluteBoundary
-  for (const part of relative.split(winPath.sep)) {
+  for (const part of relative.split(path.sep)) {
     if (part === '') continue
-    current = winPath.join(current, part)
+    current = path.join(current, part)
     if (probe(current, memo)) return true
   }
   return false
@@ -254,7 +254,7 @@ export function hasDotComponent(value) {
  * @throws {NovelError} with `code: 'PATH_REPARSE'` when the root or a component is a link.
  */
 export function ensureSafeRoot(candidate) {
-  const anchor = winPath.parse(candidate).root || winPath.dirname(candidate)
+  const anchor = path.parse(candidate).root || path.dirname(candidate)
   if (isReparsePoint(candidate) || hasReparseComponent(candidate, anchor)) {
     throw new NovelError(PATH_REPARSE, `路径包含符号链接或 Junction：${candidate}`, { path: candidate })
   }
@@ -346,7 +346,7 @@ export function projectBoundaryCheck(candidate, options = {}) {
   }
   const subdirectories = options.subdirectories ?? PROJECT_CRITICAL_SUBDIRECTORIES
   for (const name of subdirectories) {
-    const child = winPath.join(root.root, name)
+    const child = path.join(root.root, name)
     if (isReparsePoint(child)) {
       return {
         ok: false,
@@ -548,7 +548,7 @@ export function resolveArgvPathValue(base, value, options = {}) {
   if (verdict.absolute !== null) {
     return { ok: true, code: null, reason: '', absolute: verdict.absolute, relative: verdict.relative }
   }
-  const absolute = winPath.resolve(base, verdict.relative.split('/').join(winPath.sep))
+  const absolute = path.resolve(base, verdict.relative.split('/').join(path.sep))
   return { ok: true, code: null, reason: '', absolute, relative: verdict.relative }
 }
 
@@ -559,7 +559,7 @@ export function resolveArgvPathValue(base, value, options = {}) {
  * @returns {string} relative path with `/` separators.
  */
 export function relativePosix(candidate, root) {
-  return winPath.relative(root, candidate).split(winPath.sep).join('/')
+  return path.relative(root, candidate).split(path.sep).join('/')
 }
 
 /**
@@ -638,7 +638,7 @@ export function resolveAndValidateProjectPath(projectRoot, relativePath, operati
     return { ...report, ok: true, code: null, reason: '', root_required: true, absolute: normalised }
   }
   const rootAbsolute = resolve(String(projectRoot))
-  let absolute = winPath.join(rootAbsolute, ...normalised.split('/'))
+  let absolute = path.join(rootAbsolute, ...normalised.split('/'))
   report.absolute = absolute
   if (hasReparseComponent(absolute, rootAbsolute)) {
     return {
@@ -647,7 +647,7 @@ export function resolveAndValidateProjectPath(projectRoot, relativePath, operati
       reason: `${label}：路径经由符号链接/Junction 落到项目根之外：${relativePath}；请先移除该链接或改用真实目录`,
     }
   }
-  const parentSegment = winPath.dirname(absolute)
+  const parentSegment = path.dirname(absolute)
   const parent = resolve(parentSegment === '' ? '.' : parentSegment)
   // Python judged containment with `os.path.commonpath`, which differs from a
   // string prefix test (`C:\root` prefixes `C:\root2`). Walking the resolved
@@ -734,7 +734,7 @@ export function atomicReplaceWithRecheck(projectRoot, relativePath, payload, opt
   const validation = resolveAndValidateProjectPath(projectRoot, relativePath, 'write')
   if (!validation.ok) throw new NovelError(validation.code, validation.reason)
   const target = /** @type {string} */ (validation.absolute)
-  const parentDirectory = winPath.dirname(target)
+  const parentDirectory = path.dirname(target)
   mkdirSync(parentDirectory, { recursive: true })
   // Creating directories can introduce new components (a raced-in link), so the
   // check runs again before anything is written.
@@ -926,7 +926,7 @@ export function resolveInsideSubRoot(projectRoot, relativePath, subRoot, options
   if (base.ok !== true) {
     return { ok: false, code: base.code, reason: base.reason, absolute: null, relative: null }
   }
-  const subAbsolute = winPath.join(boundary.root, subRoot)
+  const subAbsolute = path.join(boundary.root, subRoot)
   const absolute = base.absolute
   if (!isInside(absolute, subAbsolute)) {
     return {
@@ -966,7 +966,7 @@ export function looksLikeStoryBible(candidate) {
   } catch {
     return false
   }
-  return STORY_BIBLE_MARKERS.some((marker) => existsSync(winPath.join(candidate, marker)))
+  return STORY_BIBLE_MARKERS.some((marker) => existsSync(path.join(candidate, marker)))
 }
 
 /**
@@ -979,7 +979,7 @@ export function looksLikeStoryBible(candidate) {
  * @returns {string} resolved story-bible directory.
  */
 export function resolveStoryBible(candidate) {
-  const nested = winPath.join(candidate, 'story-bible')
+  const nested = path.join(candidate, 'story-bible')
   try {
     if (statSync(nested).isDirectory()) return nested
   } catch {

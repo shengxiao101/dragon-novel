@@ -39,7 +39,7 @@ import {
   statSync,
   unlinkSync,
 } from 'node:fs'
-import { basename, dirname, join, resolve, win32 as winPath } from 'node:path'
+import path, { basename, dirname, join, resolve } from 'node:path'
 
 import { digestJson, sha256FileSync as sha256 } from '../lib/hashing.js'
 import {
@@ -133,10 +133,10 @@ function isDir(target) {
  * @returns {boolean} 是否包含。
  */
 function isInsidePath(left, right) {
-  const relative = winPath.relative(right, left)
+  const relative = path.relative(right, left)
   if (relative === '') return true
-  if (winPath.isAbsolute(relative)) return false
-  return relative.split(winPath.sep)[0] !== '..'
+  if (path.isAbsolute(relative)) return false
+  return relative.split(path.sep)[0] !== '..'
 }
 
 /**
@@ -146,7 +146,7 @@ function isInsidePath(left, right) {
  * @returns {string} `/` 分隔的相对路径。
  */
 function posixRelative(target, root) {
-  return winPath.relative(root, target).split(winPath.sep).join('/')
+  return path.relative(root, target).split(path.sep).join('/')
 }
 
 /**
@@ -155,7 +155,7 @@ function posixRelative(target, root) {
  * @returns {string} `/` 分隔的路径。
  */
 function posixPath(target) {
-  return String(target).split(winPath.sep).join('/')
+  return String(target).split(path.sep).join('/')
 }
 
 /**
