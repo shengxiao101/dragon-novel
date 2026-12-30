@@ -37,7 +37,8 @@ jobs:
           LANG: en_US.UTF-8
           LC_ALL: en_US.UTF-8
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'rc=$?; echo "::error::linux verify failed at line $LINENO (exit $rc): $BASH_COMMAND"; ls -la artifacts 2>&1 | tr "\n" " " | sed "s/^/::error::artifacts: /"; echo ""; exit $rc' ERR
           out="$(mktemp -d)"
           echo '==> Extract and smoke-test Linux tar.gz'
           tar -xzf artifacts/DragonNovel-Linux-*-x64.tar.gz -C "$out"

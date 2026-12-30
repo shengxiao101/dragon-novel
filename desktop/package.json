@@ -82,6 +82,9 @@
     "toolsets": {
       "appimage": "1.0.3"
     },
+    "appImage": {
+      "artifactName": "DragonNovel-Linux-${version}-x64.${ext}"
+    },
     "linux": {
       "syncDesktopName": true,
       "target": [
