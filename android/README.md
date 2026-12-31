@@ -4,6 +4,10 @@ Android 10（API 29）及以上的原生移动端长篇创作应用。基于 **C
 
 [仓库首页](../README.md) · [引擎架构设计](./docs/adr/001-android-engine.md) · [共享规则同步](../shared/README.md) · [构建与发布](../docs/release.md)
 
+<p align="center">
+  <img src="../docs/screenshots/android-showcase.png" alt="龙娘代写 · 原生 Android 端三屏一览" width="100%" />
+</p>
+
 ## 核心优势
 
 - **与桌面端 100% 同源的规则内核**：通过 QuickJS 运行与桌面端哈希锁定的同一套纯提示词编译、上下文组装、阶段门禁、候选用量与校验规则，在手机和电脑上获得完全一致的长篇创作体验。

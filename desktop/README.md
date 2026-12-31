@@ -4,6 +4,10 @@ Windows 与 Linux x64 本地优先长篇小说 AI 创作桌面应用（Electron 
 
 [仓库首页](../README.md) · [功能与操作指南](./docs/features.md) · [提示词与缓存引擎](./docs/prompt-compiler.md) · [架构与开发说明](./docs/architecture.md) · [构建与发布](../docs/release.md)
 
+<p align="center">
+  <img src="../docs/screenshots/prose-room.png" alt="龙娘代写 · 桌面端正文书房" width="100%" />
+</p>
+
 ## 核心优势
 
 - **独立创作引擎进程**：创作调度、SQLite 持久化与网络流式传输运行在独立 `utilityProcess` 中，与界面进程解耦，配合心跳监控、退出保护与单实例锁，长篇连写不卡界面、不丢草稿。
