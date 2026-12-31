@@ -33,10 +33,11 @@ try {
   await choice.waitFor()
   await shot('basic')
   await page.getByRole('button',{name:'深色',exact:true}).click()
-  if(await page.locator('#release-source').count()){
-    await page.getByRole('button',{name:'检查更新',exact:true}).click()
-    await page.getByText('请先填写 GitHub 仓库地址').waitFor()
-    await page.locator('#release-source').fill('https://github.com/dragon/example')
+  assert.equal(await page.locator('#release-source').count(),0)
+  if(!mobile){
+    await page.locator('.repo-row button').click()
+    assert.equal(await page.evaluate(()=>window.opened),'shengxiao101/dragon-novel')
+    await page.evaluate(()=>{window.opened=''})
   }
   await page.getByRole('button',{name:'检查更新',exact:true}).click()
   const auto=page.getByRole('button',{name:'自动更新',exact:true})

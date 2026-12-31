@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs'
-import {repository} from './updates.mjs'
+import {DEFAULT_REPOSITORY,repository} from './updates.mjs'
 export function updateBuild(desktop=false) {
-  const repo = repository(process.env.VITE_RELEASE_REPO || process.env.GITHUB_REPOSITORY || '')
+  const repo = repository(process.env.VITE_RELEASE_REPO || process.env.GITHUB_REPOSITORY || DEFAULT_REPOSITORY) || DEFAULT_REPOSITORY
   const version = JSON.parse(readFileSync('package.json','utf8')).version
   return {
     name:'dragon-release-channel',

@@ -1,4 +1,6 @@
 // Used by the settings UI and independently by the packaged desktop host.
+export const DEFAULT_REPOSITORY = 'shengxiao101/dragon-novel'
+
 export function repository(value) {
   if (typeof value !== 'string') return ''
   const slug = value.trim().replace(/^https:\/\/github\.com\//i,'').replace(/\/$/,'').replace(/\.git$/i,'')

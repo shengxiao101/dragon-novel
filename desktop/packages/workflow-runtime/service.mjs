@@ -266,7 +266,7 @@ export async function createDesktopService({home,credentials,onEvent=()=>{},gene
     'prose-progress.read':input=>{rootOf(input.projectId);return proseProgress.read(input)},
     'library.ideate':input=>projectlessModelCall('library.ideate',input,bookIdeation.generate),
     'library.cancel-ideation':input=>bookIdeation.cancel(input),
-    'library.list':()=>({works:library().works.map(work=>unavailableProjects.has(work.id)?{...work,unavailable:true,issue:unavailableProjects.get(work.id)}:{...work,progress:index.progress(work.id)}),phases:PREPARATION_PHASES,version:'0.1.0'}),
+    'library.list':()=>({works:library().works.map(work=>unavailableProjects.has(work.id)?{...work,unavailable:true,issue:unavailableProjects.get(work.id)}:{...work,progress:index.progress(work.id)}),phases:PREPARATION_PHASES,version:'0.1.1'}),
     'library.read':input=>{const work=library().works.find(w=>w.id===input.projectId);if(!work)throw Error('作品不存在');return {...work,version:hash(work)}},
     'library.update':input=>{
       const doc=library(),work=doc.works.find(w=>w.id===input.projectId)

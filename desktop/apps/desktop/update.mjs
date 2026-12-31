@@ -96,9 +96,9 @@ async function prepareLinux(file,old,stage) {
 export async function stageUpdate({app,root,input,request,confirm,isIdle,commit,stop}) {
   if(!app.isPackaged||process.env.DRAGON_DEV_URL||process.arch!=='x64'||!['linux','win32'].includes(process.platform))
     return '请在正式安装包中使用自动更新'
-  const {latest,repository}=await import(pathToFileURL(join(root,'dist/updates.mjs')).href)
+  const {DEFAULT_REPOSITORY,latest,repository}=await import(pathToFileURL(join(root,'dist/updates.mjs')).href)
   const {repo:fixed}=JSON.parse(await readFile(join(root,'dist/release.json'),'utf8'))
-  const repo=fixed||repository(input.repo)
+  const repo=repository(fixed)||DEFAULT_REPOSITORY
   if(!repo||repo!==input.repo)throw Error('Invalid source')
   if(!await isIdle())return '请先保存修改并等待创作结束'
   const asset=await latest(repo,kind,app.getVersion(),request)

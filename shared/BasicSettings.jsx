@@ -1,14 +1,12 @@
 import React,{useState,useRef,useEffect,useSyncExternalStore} from 'react'
 import {Languages,Sun,Moon,RefreshCw,Star,X,ExternalLink,Download,Palette,LoaderCircle} from 'lucide-react'
 import {t} from './language.mjs'
-import {repository} from './updates.mjs'
-import {snapshot,subscribe,setSource,setAuto,check,current} from './update-state.mjs'
+import {snapshot,subscribe,setAuto,check,current} from './update-state.mjs'
 import './basic.css'
 
 export function BasicSettings({dark,onTheme,children,kind,blocked,install,openRepo}) {
-  const {repo,fixed,auto,busy,update,error,checked}=useSyncExternalStore(subscribe,snapshot)
-  const [source,setInput]=useState(repo), [message,setMessage]=useState(''), [working,setWorking]=useState(false)
-  const normalized=repository(source)
+  const {repo,auto,busy,update,error,checked}=useSyncExternalStore(subscribe,snapshot)
+  const [message,setMessage]=useState(''), [working,setWorking]=useState(false)
   const target=update && repo+'@'+update.version
   const [dismissed,dismiss]=useState('')
   const tail=useRef(null)
@@ -16,12 +14,12 @@ export function BasicSettings({dark,onTheme,children,kind,blocked,install,openRe
   const mobile=kind==='android'
   const disabled=busy||working
   async function visit(){
+    setMessage('')
     try{await openRepo(repo)}catch{setMessage('无法打开 GitHub 仓库')}
   }
   async function act(){
     if(disabled)return
     setMessage('')
-    if(!repo){setMessage('请先填写 GitHub 仓库地址');return}
     if(!update){await check(kind);return}
     if(blocked || document.querySelector('.editor-dirty')){setMessage('请先保存修改并等待创作结束');return}
     setWorking(true)
@@ -43,14 +41,14 @@ export function BasicSettings({dark,onTheme,children,kind,blocked,install,openRe
     </div>
     <h3>{t('软件更新')}</h3>
     <div className="basic-group">
-      {!fixed&&<div className="basic-row repo-row">
-        <label htmlFor="release-source">{t('GitHub 仓库')}</label>
-        <input id="release-source" value={source} disabled={disabled} autoCapitalize="off" autoComplete="off" spellCheck={false}
-          aria-invalid={!!source&&!normalized} placeholder="owner/repository" onBlur={()=>{if(normalized)setInput(normalized)}}
-          onChange={e=>{setInput(e.target.value);setSource(e.target.value);setMessage('')}}/>
-      </div>}
+      <div className="basic-row repo-row">
+        <span>{t('GitHub 仓库')}</span>
+        <button type="button" className="button secondary" onClick={visit}>
+          {t('前往 GitHub 仓库')}<ExternalLink size={15}/>
+        </button>
+      </div>
       <div className="basic-row"><span>{t('启动时检查更新')}</span>
-        <button className="basic-toggle" type="button" role="switch" aria-label={t('启动时检查更新')} aria-checked={auto} disabled={!repo||disabled} onClick={()=>setAuto(!auto)}/>
+        <button className="basic-toggle" type="button" role="switch" aria-label={t('启动时检查更新')} aria-checked={auto} disabled={disabled} onClick={()=>setAuto(!auto)}/>
       </div>
       {update&&dismissed!==target&&<aside className="star-note">
         <Star size={17}/><div>{t('如果喜欢龙娘代写，欢迎在 GitHub 上点一颗 Star。你的支持对我们很重要！')}
@@ -66,8 +64,8 @@ export function BasicSettings({dark,onTheme,children,kind,blocked,install,openRe
           {working?t('正在更新…'):busy?t('正在检查…'):update?t('自动更新'):t('检查更新')}
         </button>
       </div>
-      {(info||update||(!repo&&source))&&<div ref={tail} className="update-info" role="status">
-        {source&&!normalized?t('请输入 owner/repository 或 GitHub 仓库网址'):info?t(info):mobile?t('下载后请确认系统安装'):t('更新完成后将自动重启')}
+      {(info||update)&&<div ref={tail} className="update-info" role="status">
+        {info?t(info):mobile?t('下载后请确认系统安装'):t('更新完成后将自动重启')}
         {update&&<button type="button" onClick={visit}>GitHub <ExternalLink size={12}/></button>}
       </div>}
     </div>

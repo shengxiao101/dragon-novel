@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
-import {repository,newer,latest} from './updates.mjs'
+import {DEFAULT_REPOSITORY,repository,newer,latest} from './updates.mjs'
 const asset=(name)=>({name,size:42,state:'uploaded',digest:'sha256:'+'e'.repeat(64)})
 const release={tag_name:'v8.0.0',assets:[
   asset('DragonNovel-Setup-0.1.2-x64.exe'),asset('DragonNovel-Portable-0.1.2-x64.exe'),
@@ -12,6 +12,8 @@ const fetchRelease=async(url,options)=>{
   return Response.json(release)
 }
 test('only GitHub repositories can be configured',()=>{
+  assert.equal(DEFAULT_REPOSITORY,'shengxiao101/dragon-novel')
+  assert.equal(repository(DEFAULT_REPOSITORY),DEFAULT_REPOSITORY)
   for(const name of ['owner/project','https://github.com/owner/project.git','https://github.com/owner/project/'])assert.equal(repository(name),'owner/project')
   for(const bad of ['','https://github.com.evil.co/a/b','owner/..','owner/p?key=abc','user@host/path','https://example.net/a/b','owner/project/releases','../app','a/b#c','a/b%2fx'])assert.equal(repository(bad),'')
 })
